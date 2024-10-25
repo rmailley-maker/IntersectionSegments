@@ -82,8 +82,12 @@ int lte(struct Rational a, struct Rational b) {
 
 //à faire
 int eq(struct Rational a, struct Rational b) {
-	// TODO
+	simplify(&a);
+	simplify(&b);
+	return(a.numerator == b.numerator && a.denominator == b.denominator);
+
 }
+
 // à faire
 int neq(struct Rational a, struct Rational b) {
 	// TODO

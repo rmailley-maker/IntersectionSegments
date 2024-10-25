@@ -273,7 +273,7 @@ static void test_rational() {
 	set_fraction(&r2, 200, 199);
 	set_fraction(&expected, 5373, 4880);
 	printf("test division (135/122)/(200/199) = 5373/4880 : %d\n", testdiv(r,r2, expected));
-	
+
 	//test lt
 
 	set_fraction(&r, 2,3);
