@@ -11,7 +11,7 @@ long long get_numerator(struct Rational r) {
 }
 
 long long get_denominator(struct Rational r) {
-	// TODO
+	return r.denominator;
 }
 
 void set_numerator(struct Rational * r, long long new_numerator) {
@@ -20,8 +20,7 @@ void set_numerator(struct Rational * r, long long new_numerator) {
 }
 
 void set_denominator(struct Rational * r, long long new_denominator) {
-	assert(r);
-	// TODO
+	r->denominator = new_denominator;
 }
 
 /**
