@@ -89,10 +89,25 @@ static int testsimplify(struct Rational r, struct Rational expected) {
 	return r.numerator==expected.numerator && r.denominator==expected.denominator;
 }
 
+
 static int testdiff(struct Rational r1, struct Rational r2, struct Rational expected) {
 	struct Rational res = rsub(r1,r2);
 	return res.numerator == expected.numerator && res.denominator == expected.denominator;
 }
+
+static int testmul(struct Rational r1, struct Rational r2, struct Rational expected) {
+	struct Rational mul;
+	mul=rmul(r1,r2);
+	return mul.denominator==expected.denominator && mul.numerator==expected.numerator;
+}
+
+static int testadd(struct Rational r1, struct Rational r2, struct Rational expected) {
+	struct Rational add;
+	add=radd(r1,r2);
+	return add.denominator==expected.denominator && add.numerator==expected.numerator;
+}
+
+
 
 void set_fraction(struct Rational *r, long long new_numerator, long long new_denominator) {
 	r->numerator = new_numerator;
@@ -161,6 +176,39 @@ static void test_rational() {
 	set_fraction(&expected, -1300,98303);
 	printf("test difference 500/499 - 800/788 = -1300/98303 : %d", testdiff(r,r2,expected));
 
+
+	
+	r.numerator = 1;
+	r.denominator = 2;
+	r2.numerator = 2;
+	r2.denominator = 4;
+	expected.numerator = 1;
+	expected.denominator = 4;
+	printf("test multiplication 1/2 et 2/4 : %d \n",testmul(r,r2, expected) );
+
+	r.numerator = 2;
+	r.denominator = -4;
+	r2.numerator = -2;
+	r2.denominator=6;
+	expected.numerator = -1;
+	expected.denominator = -6;
+	printf("test multiplication 2/-4 et -2/6 : %d \n",testmul(r,r2, expected) );
+
+	r.numerator=2;
+	r.denominator=3;
+	r2.numerator=-8;
+	r2.denominator=9;
+	expected.numerator=-2;
+	expected.denominator=9;
+	printf("test addition 2/3 et -8/9 : %d\n",testadd(r,r2, expected) );
+
+	r.numerator=1;
+	r.denominator=3;
+	r2.numerator=256;
+	r2.denominator=8;
+	expected.numerator=97;
+	expected.denominator=3;
+	printf("test addition 1/3 et 256/8: %d\n", testadd(r,r2,expected));
 
 }
 

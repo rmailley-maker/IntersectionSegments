@@ -64,7 +64,7 @@ void simplify(struct Rational * r) {
 }
 
 int gt(struct Rational a, struct Rational b) {
-
+	//TODO
 }
 
 int lt(struct Rational a, struct Rational b) {
@@ -89,7 +89,11 @@ int neq(struct Rational a, struct Rational b) {
 
 // Pensez à simplifier le résultat.
 struct Rational radd(struct Rational a, struct Rational b) {
-	// TODO
+	struct Rational r;
+	set_denominator(&r, b.denominator*a.denominator);
+	set_numerator(&r, b.numerator*a.denominator+a.numerator*b.denominator);
+	simplify(&r);
+	return r;
 }
 
 // Pensez à simplifier le résultat.
@@ -103,7 +107,11 @@ struct Rational rsub(struct Rational a, struct Rational b) {
 
 // Pensez à simplifier le résultat.
 struct Rational rmul(struct Rational a, struct Rational b) {
-	// TODO
+	struct Rational r;
+	set_denominator(&r, b.denominator*a.denominator);
+	set_numerator(&r,b.numerator*a.numerator);
+	simplify(&r);
+	return r;
 }
 
 struct Rational inverse(struct Rational a) {
@@ -126,5 +134,9 @@ struct Rational rmin(struct Rational a, struct Rational b) {
 }
 
 void print_rational(struct Rational r) {
-	printf("%lld/%lld\n", r.numerator, r.denominator);
+	if(r.denominator==1)
+		printf("%lld\n", r.numerator);
+	else
+		printf("%lld/%lld\n", r.numerator, r.denominator);
+
 }
