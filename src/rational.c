@@ -142,7 +142,10 @@ struct Rational rmax(struct Rational a, struct Rational b) {
 
 // à faire
 struct Rational rmin(struct Rational a, struct Rational b) {
-	// TODO
+	if(lte(a,b))
+		return a;
+	else
+		return b;
 }
 
 void print_rational(struct Rational r) {

@@ -131,6 +131,11 @@ int testlte(struct Rational r1, struct Rational r2, int expected) {
 	return lte(r1,r2) == expected;
 }
 
+int testmin(struct Rational r1, struct Rational r2, struct Rational expected) {
+	struct Rational min = rmin(r1,r2);
+	return min.numerator == expected.numerator && min.denominator == expected.denominator;
+}
+
 
 
 
@@ -189,8 +194,7 @@ static void test_rational() {
 	set_fraction(&r, 3,4);
 	set_fraction(&r2, 3,4);
 
-	set_fraction(&expected, 0, 0);
-	printf("test difference 3/4 - 3/4 = 0/1 : %d \n", testdiff(r,r2,expected));
+
 
 	set_fraction(&expected, 0, 1);
 	printf("test difference 3/4 - 3/4 = 0/1 : %d\n", testdiff(r,r2,expected));
@@ -288,19 +292,49 @@ static void test_rational() {
 	set_fraction(&r2, 1, 2);
 	printf("test 2/3 < 1/2 : %d\n", testlt(r,r2,0));
 
+	set_fraction(&r,-2,3);
+	set_fraction(&r2,5,2);
+	printf("test -2/3 < 5/2 : %d\n", testlt(r,r2,1));
+
 
 	//test lte
 	set_fraction(&r, 2,3);
 	set_fraction(&r2, 3, 4);
-	printf("test 2/3 < 3/4 : %d\n", testlte(r,r2,1));
+	printf("test 2/3 <= 3/4 : %d\n", testlte(r,r2,1));
 
 	set_fraction(&r, 2,3);
 	set_fraction(&r2, 2, 3);
-	printf("test 2/3 < 2/3 : %d\n", testlte(r,r2,0));
+	printf("test 2/3 <= 2/3 : %d\n", testlte(r,r2,1));
 
 	set_fraction(&r, 2,3);
 	set_fraction(&r2, 1, 2);
-	printf("test 2/3 < 1/2 : %d\n", testlte(r,r2,0));
+	printf("test 2/3 <= 1/2 : %d\n", testlte(r,r2,0));
+
+	set_fraction(&r,-2,3);
+	set_fraction(&r2,5,2);
+	printf("test -2/3 <= 5/2 : %d\n", testlte(r,r2,1));
+
+	//test rmin
+	set_fraction(&r, 2,3);
+	set_fraction(&r2, 3, 4);
+	set_fraction(&expected,2,3);
+	printf("test min(2/3,3/4) = 2/3 : %d\n", testmin(r,r2, expected));
+
+	set_fraction(&r, 2,3);
+	set_fraction(&r2, 2, 3);
+	set_fraction(&expected, 2,3);
+	printf("test min(2/3,2/3) = 2/3 : %d\n", testmin(r,r2, expected));
+
+	set_fraction(&r, 2,3);
+	set_fraction(&r2, 1, 2);
+	set_fraction(&expected, 1,2);
+	printf("test min(2/3,1/2) = 1/2 : %d\n", testmin(r,r2, expected));
+
+
+	set_fraction(&r, -2,3);
+	set_fraction(&r2, 5, 2);
+	set_fraction(&expected, -2,3);
+	printf("test min(-2/3,5/2) = -2/3 : %d\n", testmin(r,r2, expected));
 
 }
 
