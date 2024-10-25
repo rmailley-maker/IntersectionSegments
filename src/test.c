@@ -136,6 +136,11 @@ int testmin(struct Rational r1, struct Rational r2, struct Rational expected) {
 	return min.numerator == expected.numerator && min.denominator == expected.denominator;
 }
 
+int testmax(struct Rational r1, struct Rational r2, struct Rational expected) {
+	struct Rational max = rmax(r1,r2);
+	return max.numerator==expected.numerator && max.denominator==expected.denominator;
+}
+
 
 
 
@@ -335,6 +340,27 @@ static void test_rational() {
 	set_fraction(&r2, 5, 2);
 	set_fraction(&expected, -2,3);
 	printf("test min(-2/3,5/2) = -2/3 : %d\n", testmin(r,r2, expected));
+
+	//test rmax
+	set_fraction(&r, 8, 7);
+	set_fraction(&r2, 9, 7);
+	set_fraction(&expected, 9, 7);
+	printf("test max(8/7, 9/7)=9/7 : %d\n", testmax(r, r2, expected));
+
+	set_fraction(&r, 9, 7);
+	set_fraction(&r2, 9, 7);
+	set_fraction(&expected, 9, 7);
+	printf("test max(9/7,9/7)=9/7 : %d\n", testmax(r,r2,expected));
+
+	set_fraction(&r, -9, 7);
+	set_fraction(&r2, 9, 7);
+	set_fraction(&expected, 9, 7);
+	printf(" test max(9/7, -9/7)=9/7 : %d\n", testmax(r,r2, expected));
+
+	set_fraction(&r, 2, 3);
+	set_fraction(&r2, 1, 2);
+	set_fraction(&expected, 2, 3);
+	printf("test max(2/3, 1/2)=2/3 : %d\n", testmax(r,r2, expected));
 
 }
 

@@ -137,7 +137,10 @@ struct Rational rdiv(struct Rational a, struct Rational b) {
 
 //à faire
 struct Rational rmax(struct Rational a, struct Rational b) {
-	// TODO
+	if(gte(a,b))
+		return a;
+	else
+		return b;
 }
 
 // à faire
