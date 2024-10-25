@@ -259,15 +259,15 @@ static void test_rational() {
 	//test lte
 	set_fraction(&r, 2,3);
 	set_fraction(&r2, 3, 4);
-	printf("test 2/3 < 3/4 : %d\n", testlt(r,r2,1));
+	printf("test 2/3 < 3/4 : %d\n", testlte(r,r2,1));
 
 	set_fraction(&r, 2,3);
 	set_fraction(&r2, 2, 3);
-	printf("test 2/3 < 2/3 : %d\n", testlt(r,r2,0));
+	printf("test 2/3 < 2/3 : %d\n", testlte(r,r2,0));
 
 	set_fraction(&r, 2,3);
 	set_fraction(&r2, 1, 2);
-	printf("test 2/3 < 1/2 : %d\n", testlt(r,r2,0));
+	printf("test 2/3 < 1/2 : %d\n", testlte(r,r2,0));
 
 }
 
