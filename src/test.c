@@ -84,6 +84,11 @@ static int testgcd(long long a, long long b, long long res) {
 	return (a==res);
 }
 
+static int testsimplify(struct Rational r, struct Rational expected) {
+	simplify(&r);
+	return r.numerator==expected.numerator && r.denominator==expected.denominator;
+}
+
 
 
 
@@ -97,6 +102,42 @@ static void test_rational() {
 	printf("test pgcd de 1 et 8 = 1 : %d \n", testgcd(1,8,1));
 	printf("test pgcd de -5 et 25 = 5 : %d\n", testgcd(-5,25,5));
 	printf("test pgcd de -36 et -6 = 6: %d\n", testgcd(-36,-6,6));
+
+	struct Rational r = {6,3};
+	struct Rational expected = {2,1};
+	printf("test simplify 6/3 = 2 : %d", testsimplify(r,expected));
+
+	r.numerator=2;
+	r.denominator=3;
+	expected.numerator = 2;
+	expected.denominator = 3;
+	printf("test simplify 2/3 = 2/3 : %d", testsimplify(r,expected));
+
+	r.numerator = 4;
+	r.denominator = 6;
+	expected.numerator = 2;
+	expected.denominator = 3;
+	printf("test simplify 4/6 = 2/3 : %d", testsimplify(r,expected));
+
+	r.numerator = 0;
+	r.denominator = 1;
+	expected.numerator = 0;
+	expected.denominator=1;
+	printf("test simplify 0/1 = 0/1 : %d", testsimplify(r,expected));
+
+	r.numerator = 3;
+	r.denominator = 0;
+	expected.numerator = 1;
+	expected.denominator = 0;
+	printf("test simplify 3/0 = 1/0 : %d", testsimplify(r,expected));
+
+	r.numerator = 2024;
+	r.denominator = 4;
+	expected.numerator = 506;
+	expected.denominator = 1;
+	printf("test simplify 2024/4 = 506/1 : %d", testsimplify(r,expected));
+
+
 }
 
 

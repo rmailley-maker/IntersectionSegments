@@ -49,8 +49,9 @@ static long long gcd(long long a, long long b) {
 }
 
 void simplify(struct Rational * r) {
-	assert(r);
-	// TODO
+	long long simplifier = gcd(r->numerator, r->denominator);
+	r->numerator /= simplifier;
+	r->denominator /= simplifier;
 }
 
 int gt(struct Rational a, struct Rational b) {
