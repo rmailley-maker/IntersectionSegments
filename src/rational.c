@@ -54,7 +54,7 @@ void simplify(struct Rational * r) {
 }
 
 int gt(struct Rational a, struct Rational b) {
-	// TODO
+
 }
 
 int lt(struct Rational a, struct Rational b) {
@@ -106,5 +106,5 @@ struct Rational rmin(struct Rational a, struct Rational b) {
 }
 
 void print_rational(struct Rational r) {
-	// TODO
+	printf("%lld/%lld\n", r.numerator, r.denominator);
 }

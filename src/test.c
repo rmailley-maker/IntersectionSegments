@@ -82,8 +82,10 @@ static int testgcd(long long a, long long b, long long res) {
 		a=r;
 	}
 	return (a==res);
-
 }
+
+
+
 
 static void test_rational() {
 	printf("test pgcd de 12 et 4 = 3 :%d\n",testgcd(12,4,3));
