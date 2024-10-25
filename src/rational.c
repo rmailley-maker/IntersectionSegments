@@ -90,7 +90,11 @@ int eq(struct Rational a, struct Rational b) {
 
 // à faire
 int neq(struct Rational a, struct Rational b) {
-	// TODO
+	struct Rational aSimp = a;
+	simplify(&aSimp);
+	struct Rational bSimp = b;
+	simplify(&bSimp);
+	return aSimp.numerator != bSimp.numerator || aSimp.denominator != bSimp.denominator;
 }
 
 // Pensez à simplifier le résultat.
