@@ -26,6 +26,8 @@ void set_denominator(struct Rational * r, long long new_denominator) {
 
 }
 
+
+
 /**
  * Restitue le Plus Grand Diviseur Commun de \p a et \p b .
  *
@@ -49,9 +51,16 @@ static long long gcd(long long a, long long b) {
 }
 
 void simplify(struct Rational * r) {
+	if(r->denominator == 0) {
+		r->denominator = 1;
+	}
 	long long simplifier = gcd(r->numerator, r->denominator);
 	r->numerator /= simplifier;
 	r->denominator /= simplifier;
+	if(r->denominator < 0) {
+		r->numerator*=-1;
+		r->denominator*=-1;
+	}
 }
 
 int gt(struct Rational a, struct Rational b) {
@@ -85,7 +94,11 @@ struct Rational radd(struct Rational a, struct Rational b) {
 
 // Pensez à simplifier le résultat.
 struct Rational rsub(struct Rational a, struct Rational b) {
-	// TODO
+	long long newNum = a.numerator * b.denominator - a.denominator * b.numerator;
+	long long newDen = a.denominator * b.denominator;
+	struct Rational res = {newNum,newDen};
+	simplify(&res);
+	return res;
 }
 
 // Pensez à simplifier le résultat.
@@ -93,9 +106,15 @@ struct Rational rmul(struct Rational a, struct Rational b) {
 	// TODO
 }
 
+struct Rational inverse(struct Rational a) {
+	struct Rational res = {a.denominator,a.numerator};
+	simplify(&res);
+	return res;
+}
+
 // Pensez à simplifier le résultat.
 struct Rational rdiv(struct Rational a, struct Rational b) {
-	// TODO
+	return inverse(rmul(a,b));
 }
 
 struct Rational rmax(struct Rational a, struct Rational b) {

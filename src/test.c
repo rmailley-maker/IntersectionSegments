@@ -89,7 +89,15 @@ static int testsimplify(struct Rational r, struct Rational expected) {
 	return r.numerator==expected.numerator && r.denominator==expected.denominator;
 }
 
+static int testdiff(struct Rational r1, struct Rational r2, struct Rational expected) {
+	struct Rational res = rsub(r1,r2);
+	return res.numerator == expected.numerator && res.denominator == expected.denominator;
+}
 
+void set_fraction(struct Rational *r, long long new_numerator, long long new_denominator) {
+	r->numerator = new_numerator;
+	r->denominator = new_denominator;
+}
 
 
 static void test_rational() {
@@ -103,42 +111,60 @@ static void test_rational() {
 	printf("test pgcd de -5 et 25 = 5 : %d\n", testgcd(-5,25,5));
 	printf("test pgcd de -36 et -6 = 6: %d\n", testgcd(-36,-6,6));
 
+	//Test simplification
+
 	struct Rational r = {6,3};
 	struct Rational expected = {2,1};
-	printf("test simplify 6/3 = 2 : %d", testsimplify(r,expected));
+	printf("test simplify 6/3 = 2 : %d\n", testsimplify(r,expected));
 
-	r.numerator=2;
-	r.denominator=3;
-	expected.numerator = 2;
-	expected.denominator = 3;
-	printf("test simplify 2/3 = 2/3 : %d", testsimplify(r,expected));
+	set_fraction(&r,2,3);
+	set_fraction(&expected,2,3);
+	printf("test simplify 2/3 = 2/3 : %d\n", testsimplify(r,expected));
 
-	r.numerator = 4;
-	r.denominator = 6;
-	expected.numerator = 2;
-	expected.denominator = 3;
-	printf("test simplify 4/6 = 2/3 : %d", testsimplify(r,expected));
+	set_fraction(&r,4,6);
+	set_fraction(&r,2,3);
+	printf("test simplify 4/6 = 2/3 : %d\n", testsimplify(r,expected));
 
-	r.numerator = 0;
-	r.denominator = 1;
-	expected.numerator = 0;
-	expected.denominator=1;
-	printf("test simplify 0/1 = 0/1 : %d", testsimplify(r,expected));
 
-	r.numerator = 3;
-	r.denominator = 0;
-	expected.numerator = 1;
-	expected.denominator = 0;
-	printf("test simplify 3/0 = 1/0 : %d", testsimplify(r,expected));
+	set_fraction(&r,0,1);
+	set_fraction(&expected,0,1);
+	printf("test simplify 0/1 = 0/1 : %d\n", testsimplify(r,expected));
+
+	set_fraction(&r,3,0);
+	set_fraction(&expected,1,0);
+	printf("test simplify 3/0 = 1/0 : %d\n", testsimplify(r,expected));
 
 	r.numerator = 2024;
 	r.denominator = 4;
 	expected.numerator = 506;
 	expected.denominator = 1;
-	printf("test simplify 2024/4 = 506/1 : %d", testsimplify(r,expected));
+	printf("test simplify 2024/4 = 506/1 : %d\n", testsimplify(r,expected));
+
+	//Fin test simplification
+
+	//test difference
+
+	struct Rational r2 = {0,0};
+
+	set_fraction(&r, 3,4);
+	set_fraction(&r2, 3,4);
+	set_fraction(&expected, 0, 0);
+	printf("test difference 3/4 - 3/4 = 0/1 : %d", testdiff(r,r2,expected));
+
+	set_fraction(&r, 4,6);
+	set_fraction(&r2, 5,8);
+	set_fraction(&expected, 1,24);
+	printf("test difference 4/6 - 5/8 = 1/24  %d", testdiff(r,r2,expected));
+
+	set_fraction(&r, 500, 499);
+	set_fraction(&r2, 800,788);
+	set_fraction(&expected, -1300,98303);
+	printf("test difference 500/499 - 800/788 = -1300/98303 : %d", testdiff(r,r2,expected));
 
 
 }
+
+
 
 
 int main() {
