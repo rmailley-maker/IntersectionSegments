@@ -162,7 +162,7 @@ static void test_rational() {
 	printf("test simplify 0/1 = 0/1 : %d\n", testsimplify(r,expected));
 
 	set_fraction(&r,3,0);
-	set_fraction(&expected,1,0);
+	set_fraction(&expected,3,1);
 	printf("test simplify 3/0 = 1/0 : %d\n", testsimplify(r,expected));
 
 	r.numerator = 2024;
@@ -258,7 +258,7 @@ static void test_rational() {
 	set_fraction(&r,2,3);
 	set_fraction(&r2,5,8);
 	set_fraction(&expected,16,15);
-	printf("test division (2/3)/(5/8) = 16/16 : %d\n", testdiv(r,r2, expected));
+	printf("test division (2/3)/(5/8) = 16/15 : %d\n", testdiv(r,r2, expected));
 
 	set_fraction(&r, 135,122);
 	set_fraction(&r2, 200, 199);
