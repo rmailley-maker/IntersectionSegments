@@ -141,6 +141,14 @@ int testmax(struct Rational r1, struct Rational r2, struct Rational expected) {
 	return max.numerator==expected.numerator && max.denominator==expected.denominator;
 }
 
+int testeq(struct Rational r1, struct Rational r2, int expected) {
+	return eq(r1,r2)==expected;
+}
+
+int testneq(struct Rational r1, struct Rational r2, int expected) {
+	return neq(r1,r2)==expected;
+}
+
 
 
 
@@ -282,6 +290,25 @@ static void test_rational() {
 	set_fraction(&r2, 200, 199);
 	set_fraction(&expected, 5373, 4880);
 	printf("test division (135/122)/(200/199) = 5373/4880 : %d\n", testdiv(r,r2, expected));
+
+	//test eq
+	set_fraction(&r, -2, 3);
+	set_fraction(&r2, -2, 3);
+	printf("-2/3 == -2/3: %d \n", testeq(r, r2, 1));
+
+	set_fraction(&r, 1, 2);
+	set_fraction(&r2, 2, 4);
+	printf("1/2 == 2/4: %d \n", testeq(r,r2,1));
+
+	//test neq
+	set_fraction(&r, -2, 3);
+	set_fraction(&r2, -2, 5);
+	printf("-2/3 != -2/3: %d \n", testneq(r, r2, 1));
+
+	set_fraction(&r, 1, 2);
+	set_fraction(&r2, 3, 4);
+	printf("1/2 != 3/4: %d \n", testneq(r,r2,1));
+
 
 	//test lt
 
