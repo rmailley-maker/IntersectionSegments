@@ -123,6 +123,15 @@ static int testdiv(struct Rational r1, struct Rational r2, struct Rational expec
 
 }
 
+int testlt(struct Rational r1, struct Rational r2, int expected) {
+	return lt(r1,r2) == expected;
+}
+
+int testlte(struct Rational r1, struct Rational r2, int expected) {
+	return lte(r1,r2) == expected;
+}
+
+
 
 
 void set_fraction(struct Rational *r, long long new_numerator, long long new_denominator) {
@@ -215,8 +224,8 @@ static void test_rational() {
 	r.denominator = -4;
 	r2.numerator = -2;
 	r2.denominator=6;
-	expected.numerator = -1;
-	expected.denominator = -6;
+	expected.numerator = 1;
+	expected.denominator = 6;
 	printf("test multiplication 2/-4 et -2/6 : %d \n",testmul(r,r2, expected) );
 
 	r.numerator=2;
@@ -264,9 +273,34 @@ static void test_rational() {
 	set_fraction(&r2, 200, 199);
 	set_fraction(&expected, 5373, 4880);
 	printf("test division (135/122)/(200/199) = 5373/4880 : %d\n", testdiv(r,r2, expected));
-
 	
+	//test lt
 
+	set_fraction(&r, 2,3);
+	set_fraction(&r2, 3, 4);
+	printf("test 2/3 < 3/4 : %d\n", testlt(r,r2,1));
+
+	set_fraction(&r, 2,3);
+	set_fraction(&r2, 2, 3);
+	printf("test 2/3 < 2/3 : %d\n", testlt(r,r2,0));
+
+	set_fraction(&r, 2,3);
+	set_fraction(&r2, 1, 2);
+	printf("test 2/3 < 1/2 : %d\n", testlt(r,r2,0));
+
+
+	//test lte
+	set_fraction(&r, 2,3);
+	set_fraction(&r2, 3, 4);
+	printf("test 2/3 < 3/4 : %d\n", testlt(r,r2,1));
+
+	set_fraction(&r, 2,3);
+	set_fraction(&r2, 2, 3);
+	printf("test 2/3 < 2/3 : %d\n", testlt(r,r2,0));
+
+	set_fraction(&r, 2,3);
+	set_fraction(&r2, 1, 2);
+	printf("test 2/3 < 1/2 : %d\n", testlt(r,r2,0));
 
 }
 

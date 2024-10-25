@@ -66,18 +66,18 @@ void simplify(struct Rational * r) {
 int gt(struct Rational a, struct Rational b) {
 	return(a.numerator*b.denominator>b.numerator*a.denominator);
 }
-// à faire
+
 int lt(struct Rational a, struct Rational b) {
-	// TODO
+	return rsub(a,b).numerator < 0;
 }
 
 //à faire
 int gte(struct Rational a, struct Rational b) {
 	return(a.numerator*b.denominator>=b.numerator*a.denominator);
 }
-// à faire
+
 int lte(struct Rational a, struct Rational b) {
-	// TODO
+	return rsub(a,b).numerator <= 0;
 }
 
 //à faire
@@ -124,7 +124,7 @@ struct Rational inverse(struct Rational a) {
 
 // Pensez à simplifier le résultat.
 struct Rational rdiv(struct Rational a, struct Rational b) {
-	return inverse(rmul(a,b));
+	return rmul(a,inverse(b));
 }
 
 //à faire
