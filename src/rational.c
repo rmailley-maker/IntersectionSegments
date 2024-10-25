@@ -66,7 +66,7 @@ void simplify(struct Rational * r) {
 int gt(struct Rational a, struct Rational b) {
 	return(a.numerator*b.denominator>b.numerator*a.denominator);
 }
-
+// à faire
 int lt(struct Rational a, struct Rational b) {
 	// TODO
 }
@@ -75,7 +75,7 @@ int lt(struct Rational a, struct Rational b) {
 int gte(struct Rational a, struct Rational b) {
 	return(a.numerator*b.denominator>=b.numerator*a.denominator);
 }
-
+// à faire
 int lte(struct Rational a, struct Rational b) {
 	// TODO
 }
@@ -84,7 +84,7 @@ int lte(struct Rational a, struct Rational b) {
 int eq(struct Rational a, struct Rational b) {
 	// TODO
 }
-
+// à faire
 int neq(struct Rational a, struct Rational b) {
 	// TODO
 }
@@ -132,6 +132,7 @@ struct Rational rmax(struct Rational a, struct Rational b) {
 	// TODO
 }
 
+// à faire
 struct Rational rmin(struct Rational a, struct Rational b) {
 	// TODO
 }
