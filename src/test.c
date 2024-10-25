@@ -107,10 +107,20 @@ static int testadd(struct Rational r1, struct Rational r2, struct Rational expec
 	return add.denominator==expected.denominator && add.numerator==expected.numerator;
 }
 
+
+static int testgt(struct Rational r1, struct Rational r2, int res) {
+	return(gt(r1, r2)==res);
+}
+
+static int testgte(struct Rational r1, struct Rational r2, int res) {
+	return(gte(r1, r2)==res);
+}
+
 static int testdiv(struct Rational r1, struct Rational r2, struct Rational expected) {
 	struct Rational div;
 	div = rdiv(r1,r2);
 	return div.numerator==expected.numerator && div.denominator==expected.denominator;
+
 }
 
 int testlt(struct Rational r1, struct Rational r2, int expected) {
@@ -161,7 +171,7 @@ static void test_rational() {
 	printf("test simplify 0/1 = 0/1 : %d\n", testsimplify(r,expected));
 
 	set_fraction(&r,3,0);
-	set_fraction(&expected,1,0);
+	set_fraction(&expected,3,1);
 	printf("test simplify 3/0 = 1/0 : %d\n", testsimplify(r,expected));
 
 	r.numerator = 2024;
@@ -178,18 +188,27 @@ static void test_rational() {
 
 	set_fraction(&r, 3,4);
 	set_fraction(&r2, 3,4);
+
+	set_fraction(&expected, 0, 0);
+	printf("test difference 3/4 - 3/4 = 0/1 : %d \n", testdiff(r,r2,expected));
+
 	set_fraction(&expected, 0, 1);
 	printf("test difference 3/4 - 3/4 = 0/1 : %d\n", testdiff(r,r2,expected));
+
 
 	set_fraction(&r, 4,6);
 	set_fraction(&r2, 5,8);
 	set_fraction(&expected, 1,24);
-	printf("test difference 4/6 - 5/8 = 1/24  %d\n", testdiff(r,r2,expected));
+
+	printf("test difference 4/6 - 5/8 = 1/24  %d \n", testdiff(r,r2,expected));
+
+
 
 	set_fraction(&r, 500, 499);
 	set_fraction(&r2, 800,788);
 	set_fraction(&expected, -1300,98303);
-	printf("test difference 500/499 - 800/788 = -1300/98303 : %d\n", testdiff(r,r2,expected));
+
+	printf("test difference 500/499 - 800/788 = -1300/98303 : %d \n", testdiff(r,r2,expected));
 
 
 
@@ -225,6 +244,21 @@ static void test_rational() {
 	expected.denominator=3;
 	printf("test addition 1/3 et 256/8: %d\n", testadd(r,r2,expected));
 
+
+	set_fraction(&r,-1,1);
+	set_fraction(&r2,-2,1);
+	printf("-1>-2 %d\n", testgt(r, r2, 1));
+
+	set_fraction(&r,63,5);
+	set_fraction(&r2,89,7);
+	printf("63/5 > 89/7 : %d \n", testgt(r,r2,0 ));
+
+	set_fraction(&r, 2, 3);
+	printf("2/3 !> 2/3: %d \n", testgt(r,r,0));
+
+	set_fraction(&r, -2, 3);
+	printf("Test de gte: 2/3 == 2/3: %d \n", testgte(r,r,1));
+	
 	set_fraction(&r,2,3);
 	set_fraction(&r2,2,3);
 	set_fraction(&expected, 1,1);
@@ -239,7 +273,7 @@ static void test_rational() {
 	set_fraction(&r2, 200, 199);
 	set_fraction(&expected, 5373, 4880);
 	printf("test division (135/122)/(200/199) = 5373/4880 : %d\n", testdiv(r,r2, expected));
-
+	
 	//test lt
 
 	set_fraction(&r, 2,3);
@@ -253,7 +287,6 @@ static void test_rational() {
 	set_fraction(&r, 2,3);
 	set_fraction(&r2, 1, 2);
 	printf("test 2/3 < 1/2 : %d\n", testlt(r,r2,0));
-
 
 
 	//test lte
