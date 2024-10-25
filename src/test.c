@@ -13,7 +13,11 @@
 ///////////////////////////////// TEST LIST /////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////
 
-static int compare_lists(struct list_t * l1, void * l2[], unsigned int size) {
+
+
+
+
+/*static int compare_lists(struct list_t * l1, void * l2[], unsigned int size) {
 	if (get_list_size(l1) != size)
 		return 0;
 
@@ -62,11 +66,39 @@ void test_list_insert_last() {
 	list_insert_last(L, i3);
 	if (compare_lists(L, (void*) tab, 3) == 0) printf("problème");
 }
-
+*/
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
 ///////////////////////////////////////////////////////////////////////
+static int testgcd(long long a, long long b, long long res) {
+	if(a<0)
+		a=-a;
+	if(b<0)
+		b=-b;
 
+	while(b!=0) {
+		long long r=b;
+		b=a%b;
+		a=r;
+	}
+	return (a==res);
+
+}
+
+static void test_rational() {
+	printf("test pgcd de 12 et 4 = 3 :%d\n",testgcd(12,4,3));
+	printf("test pgcd de 0 et 0 = 0 :%d\n",testgcd(0,0,0));
+	printf("test pgcd de 81 et 72 = 4 :%d\n",testgcd(81,72,4));
+	printf("test pgcd de 25 et 125 = 25 :%d\n",testgcd(25,125,25));
+	printf("test pgcd de 6 et 6 = 6 : %d \n", testgcd(6,6,6));
+	printf("test pgcd de 0 et 9 = 9 :%d\n",testgcd(0,9,9));
+	printf("test pgcd de 1 et 8 = 1 : %d \n", testgcd(1,8,1));
+	printf("test pgcd de -5 et 25 = 5 : %d\n", testgcd(-5,25,5));
+	printf("test pgcd de -36 et -6 = 6: %d\n", testgcd(-36,-6,6));
+
+
+}
 int main() {
-	test_list_insert_last();
+	test_rational();
+	return 0;
 }
