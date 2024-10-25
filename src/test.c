@@ -95,9 +95,9 @@ static void test_rational() {
 	printf("test pgcd de 1 et 8 = 1 : %d \n", testgcd(1,8,1));
 	printf("test pgcd de -5 et 25 = 5 : %d\n", testgcd(-5,25,5));
 	printf("test pgcd de -36 et -6 = 6: %d\n", testgcd(-36,-6,6));
-
-
 }
+
+
 int main() {
 	test_rational();
 	return 0;
