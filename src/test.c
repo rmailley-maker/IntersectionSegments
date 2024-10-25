@@ -107,6 +107,12 @@ static int testadd(struct Rational r1, struct Rational r2, struct Rational expec
 	return add.denominator==expected.denominator && add.numerator==expected.numerator;
 }
 
+static int testdiv(struct Rational r1, struct Rational r2, struct Rational expected) {
+	struct Rational div;
+	div = rdiv(r1,r2);
+	return div.numerator==expected.numerator && div.denominator==expected.denominator;
+}
+
 
 
 void set_fraction(struct Rational *r, long long new_numerator, long long new_denominator) {
@@ -163,21 +169,21 @@ static void test_rational() {
 
 	set_fraction(&r, 3,4);
 	set_fraction(&r2, 3,4);
-	set_fraction(&expected, 0, 0);
-	printf("test difference 3/4 - 3/4 = 0/1 : %d", testdiff(r,r2,expected));
+	set_fraction(&expected, 0, 1);
+	printf("test difference 3/4 - 3/4 = 0/1 : %d\n", testdiff(r,r2,expected));
 
 	set_fraction(&r, 4,6);
 	set_fraction(&r2, 5,8);
 	set_fraction(&expected, 1,24);
-	printf("test difference 4/6 - 5/8 = 1/24  %d", testdiff(r,r2,expected));
+	printf("test difference 4/6 - 5/8 = 1/24  %d\n", testdiff(r,r2,expected));
 
 	set_fraction(&r, 500, 499);
 	set_fraction(&r2, 800,788);
 	set_fraction(&expected, -1300,98303);
-	printf("test difference 500/499 - 800/788 = -1300/98303 : %d", testdiff(r,r2,expected));
+	printf("test difference 500/499 - 800/788 = -1300/98303 : %d\n", testdiff(r,r2,expected));
 
 
-	
+
 	r.numerator = 1;
 	r.denominator = 2;
 	r2.numerator = 2;
@@ -209,6 +215,25 @@ static void test_rational() {
 	expected.numerator=97;
 	expected.denominator=3;
 	printf("test addition 1/3 et 256/8: %d\n", testadd(r,r2,expected));
+
+	set_fraction(&r,2,3);
+	set_fraction(&r2,2,3);
+	set_fraction(&expected, 1,1);
+	printf("test division (2/3)/(2/3) = 1/1 : %d\n", testdiv(r,r2, expected));
+
+	set_fraction(&r,2,3);
+	set_fraction(&r2,5,8);
+	set_fraction(&expected,16,15);
+	printf("test division (2/3)/(5/8) = 16/16 : %d\n", testdiv(r,r2, expected));
+
+	set_fraction(&r, 135,122);
+	set_fraction(&r2, 200, 199);
+	set_fraction(&expected, 5373, 4880);
+	printf("test division (135/122)/(200/199) = 5373/4880 : %d\n", testdiv(r,r2, expected));
+
+
+
+
 
 }
 
