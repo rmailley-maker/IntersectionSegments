@@ -98,12 +98,12 @@ static int testdiff(struct Rational r1, struct Rational r2, struct Rational expe
 static int testmul(struct Rational r1, struct Rational r2, struct Rational expected) {
 	struct Rational mul;
 	mul=rmul(r1,r2);
+	print_rational(mul);
 	return mul.denominator==expected.denominator && mul.numerator==expected.numerator;
 }
 
 static int testadd(struct Rational r1, struct Rational r2, struct Rational expected) {
 	struct Rational add;
-	add=radd(r1,r2);
 	return add.denominator==expected.denominator && add.numerator==expected.numerator;
 }
 
