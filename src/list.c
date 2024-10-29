@@ -54,8 +54,10 @@ struct list_node_t * get_predecessor(const struct list_node_t * node) {
 
 //Rudy
 void set_list_node_data(struct list_node_t * node, void * new_data) {
-	assert(node);
-	// TODO
+	if(node==NULL) {
+		return;
+	}
+	node->data = new_data;
 }
 
 //Thomas

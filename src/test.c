@@ -392,6 +392,9 @@ static void test_rational() {
 
 }
 
+void test_list() {
+
+}
 
 
 
