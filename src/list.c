@@ -17,8 +17,16 @@
  * @param[in] data
  * @return le nouveau nœud créé
  */
+//Rudy
 static struct list_node_t * new_list_node(void * data) {
-	// TODO
+	struct list_node_t * node = (struct list_node_t *)malloc(sizeof(struct list_node_t));
+	if(node==NULL) {
+		return NULL;
+	}
+	node->data = data;
+	node->predecessor = NULL;
+	node->successor = NULL;
+	return node;
 }
 
 void * get_list_node_data(const struct list_node_t * node) {
@@ -26,9 +34,12 @@ void * get_list_node_data(const struct list_node_t * node) {
 	// TODO
 }
 
+//Rudy
 struct list_node_t * get_successor(const struct list_node_t* node) {
-	assert(node);
-	// TODO
+	if(node==NULL) {
+		return NULL;
+	}
+	return node->successor;
 }
 
 struct list_node_t * get_predecessor(const struct list_node_t * node) {
@@ -36,6 +47,7 @@ struct list_node_t * get_predecessor(const struct list_node_t * node) {
 	// TODO
 }
 
+//Rudy
 void set_list_node_data(struct list_node_t * node, void * new_data) {
 	assert(node);
 	// TODO
@@ -46,6 +58,8 @@ void set_successor(struct list_node_t * node, struct list_node_t * new_successor
 	// TODO
 }
 
+
+//Rudy
 void set_predecessor(struct list_node_t * node, struct list_node_t * new_predecessor) {
 	assert(node);
 	// TODO
