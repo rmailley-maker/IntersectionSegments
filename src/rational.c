@@ -11,9 +11,7 @@ long long get_numerator(struct Rational r) {
 }
 
 long long get_denominator(struct Rational r) {
-
 	return r.denominator;
-
 }
 
 void set_numerator(struct Rational * r, long long new_numerator) {
@@ -22,10 +20,8 @@ void set_numerator(struct Rational * r, long long new_numerator) {
 }
 
 void set_denominator(struct Rational * r, long long new_denominator) {
-
 	r->denominator = new_denominator;
 	simplify(r);
-
 }
 
 
@@ -95,9 +91,9 @@ int neq(struct Rational a, struct Rational b) {
 
 // Pensez à simplifier le résultat.
 struct Rational radd(struct Rational a, struct Rational b) {
-	struct Rational r;
-	set_denominator(&r, b.denominator*a.denominator);
+	struct Rational r={1,1};
 	set_numerator(&r, b.numerator*a.denominator+a.numerator*b.denominator);
+	set_denominator(&r, b.denominator*a.denominator);
 	simplify(&r);
 	return r;
 }
@@ -113,9 +109,9 @@ struct Rational rsub(struct Rational a, struct Rational b) {
 
 // Pensez à simplifier le résultat.
 struct Rational rmul(struct Rational a, struct Rational b) {
-	struct Rational r;
-	set_denominator(&r, b.denominator*a.denominator);
+	struct Rational r={1,1};
 	set_numerator(&r,b.numerator*a.numerator);
+	set_denominator(&r, b.denominator*a.denominator);
 	simplify(&r);
 	return r;
 }
