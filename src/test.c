@@ -104,6 +104,7 @@ static int testmul(struct Rational r1, struct Rational r2, struct Rational expec
 
 static int testadd(struct Rational r1, struct Rational r2, struct Rational expected) {
 	struct Rational add;
+	add=radd(r1,r2);
 	return add.denominator==expected.denominator && add.numerator==expected.numerator;
 }
 
