@@ -391,6 +391,7 @@ static void test_rational() {
 	printf("test max(2/3, 1/2)=2/3 : %d\n", testmax(r,r2, expected));
 
 }
+int
 
 void test_list() {
 
