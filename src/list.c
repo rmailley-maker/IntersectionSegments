@@ -134,8 +134,10 @@ struct list_node_t * get_list_tail(const struct list_t * L) {
 
 //Rudy
 void increase_list_size(struct list_t * L) {
-	assert(L);
-	// TODO
+	if(L==NULL) {
+		return;
+	}
+	L->size ++;
 }
 
 //Thomas

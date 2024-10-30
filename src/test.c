@@ -402,6 +402,11 @@ int test_get_list_head() {
 	const struct list_t * L=new_list();
 	return get_list_head(L)==NULL;
 }
+int test_increase_list_size() {
+	const struct list_t * L=new_list();
+	increase_list_size(L);
+	return get_list_size(L)==1;
+}
 
 void test_list() {
 	printf("\n");
@@ -409,6 +414,7 @@ void test_list() {
 	printf("-------------------Test de list_t:------------- \n");
 	printf("Test de new_list et get_list_size : %d \n", test_new_list());
 	printf("Test de get_list_head : %d \n", test_get_list_head());
+	printf("Test de increase_list_size : %d \n", test_increase_list_size());
 
 }
 
