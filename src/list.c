@@ -127,8 +127,10 @@ void increase_list_size(struct list_t * L) {
 
 //Thomas
 void decrease_list_size(struct list_t * L) {
-	assert(L);
-	//TODO
+	if(L == NULL) {
+		return;
+	}
+	L->size--;
 }
 
 //Thomas
