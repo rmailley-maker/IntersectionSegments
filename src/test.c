@@ -393,8 +393,17 @@ static void test_rational() {
 
 }
 
+int test_new_list() {
+	const struct list_t * L=new_list();
+	return get_list_size(L)==0;
+
+}
 
 void test_list() {
+	printf("\n");
+	printf("=============================================== \n");
+	printf("-------------------Test de list_t:------------- \n");
+	printf("Test de new_list et get_list_size : %d \n", test_new_list());
 
 }
 
@@ -402,5 +411,6 @@ void test_list() {
 
 int main() {
 	test_rational();
+	test_list();
 	return 0;
 }
