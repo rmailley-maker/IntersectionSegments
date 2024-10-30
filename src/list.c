@@ -110,8 +110,10 @@ int list_is_empty(const struct list_t * L) {
 
 //Rudy
 unsigned int get_list_size(const struct list_t * L) {
-	assert(L);
-	// TODO
+	if(L==NULL) {
+		return 0;
+	}
+	return L->size;
 }
 
 //Rudy
