@@ -325,7 +325,10 @@ struct list_node_t * list_find_node(struct list_t * L, void * data) {
 
 //Thomas
 void list_swap_nodes_data(struct list_node_t * node1, struct list_node_t * node2) {
-	assert(node1);
-	assert(node2);
-	// TODO
+	if(node1==NULL || node2==NULL) {
+		return;
+	}
+	void* tmp = node1->data;
+	node1->data = node2->data;
+	node2->data = tmp;
 }
