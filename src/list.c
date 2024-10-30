@@ -18,9 +18,18 @@
  * @return le nouveau nœud créé
  */
 
+
  //Rudy
+
 static struct list_node_t * new_list_node(void * data) {
-	// TODO
+	struct list_node_t * node = (struct list_node_t *)malloc(sizeof(struct list_node_t));
+	if(node==NULL) {
+		return NULL;
+	}
+	node->data = data;
+	node->predecessor = NULL;
+	node->successor = NULL;
+	return node;
 }
 
 //Thomas
@@ -30,8 +39,10 @@ void * get_list_node_data(const struct list_node_t * node) {
 
 //Rudy
 struct list_node_t * get_successor(const struct list_node_t* node) {
-	assert(node);
-	// TODO
+	if(node==NULL) {
+		return NULL;
+	}
+	return node->successor;
 }
 
 //Thomas
@@ -41,21 +52,28 @@ struct list_node_t * get_predecessor(const struct list_node_t * node) {
 
 //Rudy
 void set_list_node_data(struct list_node_t * node, void * new_data) {
-	assert(node);
-	// TODO
+	if(node==NULL) {
+		return;
+	}
+	node->data = new_data;
 }
 
 //Thomas
 void set_successor(struct list_node_t * node, struct list_node_t * new_successor) {
 	node->successor  = new_successor;
 }
-
 //Rudy
 void set_predecessor(struct list_node_t * node, struct list_node_t * new_predecessor) {
-	assert(node);
-	// TODO
-}
+	if(node==NULL) {
+		return;
+	}
+	node->predecessor = new_predecessor;
+	if(new_predecessor==NULL) {
+		return;
+	}
+	new_predecessor->successor = node;
 
+}
 /********************************************************************
  * list_t (Double-Linked List)
  ********************************************************************/
