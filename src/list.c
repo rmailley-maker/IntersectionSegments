@@ -135,8 +135,10 @@ void decrease_list_size(struct list_t * L) {
 
 //Thomas
 void set_list_size(struct list_t * L, unsigned int new_size) {
-	assert(L);
-	//TODO
+	if(L == NULL) {
+		return;
+	}
+	L->size = new_size;
 }
 
 //Thomas
