@@ -165,8 +165,25 @@ void delete_list(struct list_t * L, void (*freeData)(void *)) {
 
 //Thomas
 void view_list(const struct list_t * L, void (*viewData)(const void *)) {
-	assert(L);
-	// TODO
+	if(L == NULL || viewData == NULL) {
+		return;
+	}
+
+	if(list_is_empty(L)) {
+		return;
+	}
+
+	//Cas particulier de la première itération pour ne pas mettre de <-> avant
+	struct list_node_t *current = L->head;
+	viewData((void*)current);
+	current = current->successor;
+
+	while(current != NULL) {
+		printf(" <-> ");
+		viewData((void*)current);
+		current = current->successor;
+	}
+
 }
 
 //Rudy
