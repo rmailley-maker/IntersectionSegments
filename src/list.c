@@ -70,6 +70,7 @@ void set_successor(struct list_node_t * node, struct list_node_t * new_successor
 		return;
 	}
 	node->successor  = new_successor;
+	new_successor->predecessor = node;
 }
 //Rudy
 void set_predecessor(struct list_node_t * node, struct list_node_t * new_predecessor) {

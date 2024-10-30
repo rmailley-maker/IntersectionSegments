@@ -16,8 +16,8 @@
 
 
 
-
-/*static int compare_lists(struct list_t * l1, void * l2[], unsigned int size) {
+/*
+static int compare_lists(struct list_t * l1, void * l2[], unsigned int size) {
 	if (get_list_size(l1) != size)
 		return 0;
 
@@ -65,8 +65,8 @@ void test_list_insert_last() {
 	if (compare_lists(L, (void*) tab, 2) == 0) printf("problème");
 	list_insert_last(L, i3);
 	if (compare_lists(L, (void*) tab, 3) == 0) printf("problème");
-}
-*/
+}*/
+
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
 ///////////////////////////////////////////////////////////////////////
@@ -157,6 +157,7 @@ void set_fraction(struct Rational *r, long long new_numerator, long long new_den
 	r->numerator = new_numerator;
 	r->denominator = new_denominator;
 }
+
 
 
 static void test_rational() {
@@ -391,7 +392,7 @@ static void test_rational() {
 	printf("test max(2/3, 1/2)=2/3 : %d\n", testmax(r,r2, expected));
 
 }
-int
+
 
 void test_list() {
 
