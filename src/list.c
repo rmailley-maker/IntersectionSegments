@@ -25,8 +25,7 @@ static struct list_node_t * new_list_node(void * data) {
 
 //Thomas
 void * get_list_node_data(const struct list_node_t * node) {
-	assert(node);
-	// TODO
+	return node->data;
 }
 
 //Rudy
@@ -37,8 +36,7 @@ struct list_node_t * get_successor(const struct list_node_t* node) {
 
 //Thomas
 struct list_node_t * get_predecessor(const struct list_node_t * node) {
-	assert(node);
-	// TODO
+	return node->predecessor;
 }
 
 //Rudy
@@ -49,8 +47,7 @@ void set_list_node_data(struct list_node_t * node, void * new_data) {
 
 //Thomas
 void set_successor(struct list_node_t * node, struct list_node_t * new_successor) {
-	assert(node);
-	// TODO
+	node->successor  = new_successor;
 }
 
 //Rudy
@@ -71,7 +68,7 @@ struct list_t * new_list() {
 //Thomas
 int list_is_empty(const struct list_t * L) {
 	assert(L);
-	// TODO
+	//TODO
 }
 
 //Rudy
@@ -100,26 +97,23 @@ void increase_list_size(struct list_t * L) {
 
 //Thomas
 void decrease_list_size(struct list_t * L) {
-	assert(L);
-	// TODO
+	L->size--;
 }
 
 //Thomas
 void set_list_size(struct list_t * L, unsigned int new_size) {
-	assert(L);
-	// TODO
+	L->size = new_size;
+
 }
 
 //Thomas
 void set_list_head(struct list_t * L, struct list_node_t * new_head) {
-	assert(L);
-	// TODO
+	L->head = new_head;
 }
 
 //Thomas
 void set_list_tail(struct list_t * L, struct list_node_t * new_tail) {
-	assert(L);
-	// TODO
+	L->tail = new_tail;
 }
 
 //Rudy
