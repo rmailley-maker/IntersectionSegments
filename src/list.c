@@ -151,9 +151,10 @@ void set_list_head(struct list_t * L, struct list_node_t * new_head) {
 
 //Thomas
 void set_list_tail(struct list_t * L, struct list_node_t * new_tail) {
-	assert(L);
-	assert(new_tail);
-	//TODO
+	if(L == NULL) {
+		return;
+	}
+	L->tail = new_tail;
 }
 
 //Rudy
