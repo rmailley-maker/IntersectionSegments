@@ -235,9 +235,30 @@ void * list_remove_first(struct list_t * L) {
 
 //Thomas
 void * list_remove_last(struct list_t * L) {
-	assert(L);
-	assert(get_list_head(L) && get_list_tail(L));
-	// TODO
+
+	if(L == NULL) {
+		return NULL;
+	}
+
+	if(list_is_empty(L)) {
+		return NULL;
+	}
+
+	struct list_node_t * tail = L->tail; //on garde l'ancienne queue pour la free plus tard
+	void *data = tail->data; //On garde la donnée de l'ancienne queue pour pouvoir la return après avoir free la queue
+
+	if(tail->predecessor != NULL) { //Cas liste à + d'1 élément
+		L->tail = tail->predecessor;
+		L->tail->successor = NULL;
+	} else { //cas liste à 1 élément
+		L->tail = NULL;
+		L->head = NULL;
+	}
+
+	decrease_list_size(L);
+
+	free(tail);
+	return data;
 }
 
 //Thomas
