@@ -261,11 +261,60 @@ void * list_remove_last(struct list_t * L) {
 	return data;
 }
 
+//Fonction ajouté par Thomas
+int list_contains(struct list_t *L, struct list_node_t *node) {
+
+	struct list_node_t *current = L->head;
+	while(current != NULL) {
+		if(current == node) {
+			return 1;
+		}
+		current = current->successor;
+	}
+	return 0;
+
+}
+
 //Thomas
 void * list_remove_node(struct list_t * L, struct list_node_t * node) {
-	assert(L);
-	assert(get_list_head(L) && get_list_tail(L));
-	// TODO
+
+	if(L == NULL) {
+		return NULL;
+	}
+
+	if(node == NULL) {
+		return NULL;
+	}
+
+	if(list_is_empty(L)) {
+		return NULL;
+	}
+
+	/*Cette vérification est importante : node pourrait très bien exister, mais ne pas se trouver dans L, mais dans une
+	autre liste chaînée L2 par exemple, auquel cas les changements sur les successeurs et prédecesseurs de node
+	auraient des répercussions sur L2 et non sur L, et alors on changerait la taille de L pour rien puisque les
+	changements auront en réalité été fait dans L2*/
+
+	if(!list_contains(L,node)) {
+		return NULL;
+	}
+
+	if(node->predecessor == NULL) { //Si on supprime le premier élément de la liste chaînée
+		return list_remove_first(L); //Autant utiliser la fonction appropriée pour ça au lieu de la réecrire
+	}
+
+	if(node->successor == NULL) { //Même raisonnement pour le dernier élément de la liste
+		return list_remove_last(L);
+	}
+
+	//On relie le prédecesseur et le successeur de node entre eux
+	node->predecessor->successor = node->successor;
+	node->successor->predecessor = node->predecessor;
+
+	decrease_list_size(L);
+	void* data = node->data;
+	free(node);
+	return data;
 }
 
 //Rudy
