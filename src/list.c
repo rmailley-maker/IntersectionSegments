@@ -124,23 +124,28 @@ void increase_list_size(struct list_t * L) {
 
 //Thomas
 void decrease_list_size(struct list_t * L) {
-	L->size--;
+	assert(L);
+	//TODO
 }
 
 //Thomas
 void set_list_size(struct list_t * L, unsigned int new_size) {
-	L->size = new_size;
-
+	assert(L);
+	//TODO
 }
 
 //Thomas
 void set_list_head(struct list_t * L, struct list_node_t * new_head) {
-	L->head = new_head;
+	assert(L);
+	assert(new_head);
+	//TODO
 }
 
 //Thomas
 void set_list_tail(struct list_t * L, struct list_node_t * new_tail) {
-	L->tail = new_tail;
+	assert(L);
+	assert(new_tail);
+	//TODO
 }
 
 //Rudy
