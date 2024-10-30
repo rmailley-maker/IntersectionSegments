@@ -70,6 +70,9 @@ void set_successor(struct list_node_t * node, struct list_node_t * new_successor
 		return;
 	}
 	node->successor  = new_successor;
+	if(new_successor==NULL) {
+		return;
+	}
 	new_successor->predecessor = node;
 }
 //Rudy
@@ -95,8 +98,7 @@ struct list_t * new_list() {
 
 //Thomas
 int list_is_empty(const struct list_t * L) {
-	assert(L);
-	//TODO
+	return L->head == NULL;
 }
 
 //Rudy
