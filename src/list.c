@@ -126,7 +126,10 @@ struct list_node_t * get_list_head(const struct list_t * L) {
 
 //Rudy
 struct list_node_t * get_list_tail(const struct list_t * L) {
-	//TODO
+	if(L==NULL) {
+		return NULL;
+	}
+	return L->tail;
 }
 
 //Rudy
