@@ -34,6 +34,9 @@ static struct list_node_t * new_list_node(void * data) {
 
 //Thomas
 void * get_list_node_data(const struct list_node_t * node) {
+	if(node == NULL) {
+		return NULL;
+	}
 	return node->data;
 }
 
@@ -47,6 +50,9 @@ struct list_node_t * get_successor(const struct list_node_t* node) {
 
 //Thomas
 struct list_node_t * get_predecessor(const struct list_node_t * node) {
+	if(node == NULL) {
+		return NULL;
+	}
 	return node->predecessor;
 }
 
@@ -60,6 +66,9 @@ void set_list_node_data(struct list_node_t * node, void * new_data) {
 
 //Thomas
 void set_successor(struct list_node_t * node, struct list_node_t * new_successor) {
+	if(node == NULL) {
+		return;
+	}
 	node->successor  = new_successor;
 }
 //Rudy
