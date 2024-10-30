@@ -93,7 +93,14 @@ void set_predecessor(struct list_node_t * node, struct list_node_t * new_predece
 
 //Rudy
 struct list_t * new_list() {
-	// TODO
+	struct list_t *L= (struct list_t *)malloc(sizeof(struct list_t));
+	if(L==NULL) {
+		return NULL;
+	}
+	L->head = NULL;
+	L->tail = NULL;
+	L->size = 0;
+	return L;
 }
 
 //Thomas
