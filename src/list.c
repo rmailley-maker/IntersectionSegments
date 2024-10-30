@@ -143,9 +143,10 @@ void set_list_size(struct list_t * L, unsigned int new_size) {
 
 //Thomas
 void set_list_head(struct list_t * L, struct list_node_t * new_head) {
-	assert(L);
-	assert(new_head);
-	//TODO
+	if(L == NULL) {
+		return;
+	}
+	L->head = new_head;
 }
 
 //Thomas
