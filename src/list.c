@@ -118,8 +118,10 @@ unsigned int get_list_size(const struct list_t * L) {
 
 //Rudy
 struct list_node_t * get_list_head(const struct list_t * L) {
-	assert(L);
-	// TODO
+	if(L==NULL) {
+		return NULL;
+	}
+	return L->head;
 }
 
 //Rudy
