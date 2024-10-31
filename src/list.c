@@ -231,8 +231,19 @@ void list_insert_first(struct list_t * L, void * data) {
 
 //Rudy
 void list_insert_last(struct list_t * L, void * data) {
-	assert(L);
-	// TODO
+	if(L==NULL) {
+		return;
+	}
+	struct list_node_t * new_node = new_list_node(data);
+	if(L->tail == NULL) {
+		L->tail = new_node;
+		L->head = new_node;
+	}
+	else {
+		new_node->predecessor=L->tail;
+		L->tail = new_node;
+	}
+	increase_list_size(L);
 }
 
 //Rudy

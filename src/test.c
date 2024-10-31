@@ -60,11 +60,46 @@ void test_list_insert_last() {
 	tab[0] = i1; tab[1] = i2; tab[2] = i3;
 
 	list_insert_last(L, i1);
-	if (compare_lists(L, (void*) tab, 1) == 0) printf("problème");
+	if (compare_lists(L, (void*) tab, 1) == 0) printf("problème 1 \n");
 	list_insert_last(L, i2);
-	if (compare_lists(L, (void*) tab, 2) == 0) printf("problème");
+	if (compare_lists(L, (void*) tab, 2) == 0) printf("problème 2 \n");
 	list_insert_last(L, i3);
-	if (compare_lists(L, (void*) tab, 3) == 0) printf("problème");
+	if (compare_lists(L, (void*) tab, 3) == 0) printf("problème 3 \n");
+}
+
+void test_list_insert_first() {
+	int * i1 = malloc(sizeof(int));
+	int * i2 = malloc(sizeof(int));
+	int * i3 = malloc(sizeof(int));
+	*i1 = 1;
+	*i2 = 2;
+	*i3 = 3;
+
+	struct list_t * L = new_list();
+	int * tab[3];
+	tab[0] = i1;
+
+	list_insert_first(L, i1);
+	if(compare_lists(L, (void*) tab, 1)==0) {
+		printf("problème 1 \n");
+	}
+
+	tab[0]=i2;
+	tab[1]=i1;
+
+	list_insert_first(L, i2);
+	if(compare_lists(L, (void*) tab, 2)==0) {
+		printf("problème 2 \n");
+	}
+
+	tab[0]=i3;
+	tab[1]=i2;
+	tab[2]=i1;
+
+	list_insert_first(L, i3);
+	if(compare_lists(L, (void*) tab, 3)==0) {
+		printf("problème 3 \n");
+	}
 }
 
 ///////////////////////////////////////////////////////////////////////
@@ -415,6 +450,10 @@ void test_list() {
 	printf("Test de new_list et get_list_size : %d \n", test_new_list());
 	printf("Test de get_list_head : %d \n", test_get_list_head());
 	printf("Test de increase_list_size : %d \n", test_increase_list_size());
+	printf("Test de list_insert_first (affiche problème) : \n");
+	test_list_insert_first();
+	printf("Test de list_insert_last (affiche problème) : \n");
+	test_list_insert_last();
 
 }
 
