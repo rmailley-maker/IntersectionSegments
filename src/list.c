@@ -214,8 +214,19 @@ void view_list(const struct list_t * L, void (*viewData)(const void *)) {
 
 //Rudy
 void list_insert_first(struct list_t * L, void * data) {
-	assert(L);
-	// TODO
+	if(L==NULL) {
+		return;
+	}
+	struct list_node_t * new_node = new_list_node(data);
+	if(L->head == NULL) {
+		L->head = new_node;
+		L->tail = new_node;
+	}
+	else {
+		new_node->successor = L->head;
+		L->head = new_node;
+	}
+	increase_list_size(L);
 }
 
 //Rudy
