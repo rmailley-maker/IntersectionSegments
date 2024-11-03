@@ -206,7 +206,7 @@ void view_list(const struct list_t * L, void (*viewData)(const void *)) {
 
 	while(current != NULL) {
 		printf(" <-> ");
-		viewData((void*)current);
+		viewData(current->data);
 		current = current->successor;
 	}
 
