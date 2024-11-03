@@ -93,7 +93,14 @@ void set_predecessor(struct list_node_t * node, struct list_node_t * new_predece
 
 //Rudy
 struct list_t * new_list() {
-	// TODO
+	struct list_t *L= (struct list_t *)malloc(sizeof(struct list_t));
+	if(L==NULL) {
+		return NULL;
+	}
+	L->head = NULL;
+	L->tail = NULL;
+	L->size = 0;
+	return L;
 }
 
 //Thomas
@@ -103,26 +110,34 @@ int list_is_empty(const struct list_t * L) {
 
 //Rudy
 unsigned int get_list_size(const struct list_t * L) {
-	assert(L);
-	// TODO
+	if(L==NULL) {
+		return 0;
+	}
+	return L->size;
 }
 
 //Rudy
 struct list_node_t * get_list_head(const struct list_t * L) {
-	assert(L);
-	// TODO
+	if(L==NULL) {
+		return NULL;
+	}
+	return L->head;
 }
 
 //Rudy
 struct list_node_t * get_list_tail(const struct list_t * L) {
-	assert(L);
-	// TODO
+	if(L==NULL) {
+		return NULL;
+	}
+	return L->tail;
 }
 
 //Rudy
 void increase_list_size(struct list_t * L) {
-	assert(L);
-	// TODO
+	if(L==NULL) {
+		return;
+	}
+	L->size ++;
 }
 
 //Thomas
@@ -159,8 +174,19 @@ void set_list_tail(struct list_t * L, struct list_node_t * new_tail) {
 
 //Rudy
 void delete_list(struct list_t * L, void (*freeData)(void *)) {
-	assert(L);
-	// TODO
+	if(L==NULL) {
+		return;
+	}
+	while(L->head != NULL) {
+		struct list_node_t * temp = L->head;
+		L->head = L->head->successor;
+		if(freeData!=NULL) {
+			freeData(temp->data);
+		}
+		free(temp);
+	}
+	free(L);
+
 }
 
 //Thomas
@@ -188,14 +214,36 @@ void view_list(const struct list_t * L, void (*viewData)(const void *)) {
 
 //Rudy
 void list_insert_first(struct list_t * L, void * data) {
-	assert(L);
-	// TODO
+	if(L==NULL) {
+		return;
+	}
+	struct list_node_t * new_node = new_list_node(data);
+	if(L->head == NULL) {
+		L->head = new_node;
+		L->tail = new_node;
+	}
+	else {
+		new_node->successor = L->head;
+		L->head = new_node;
+	}
+	increase_list_size(L);
 }
 
 //Rudy
 void list_insert_last(struct list_t * L, void * data) {
-	assert(L);
-	// TODO
+	if(L==NULL) {
+		return;
+	}
+	struct list_node_t * new_node = new_list_node(data);
+	if(L->tail == NULL) {
+		L->tail = new_node;
+		L->head = new_node;
+	}
+	else {
+		new_node->predecessor=L->tail;
+		L->tail = new_node;
+	}
+	increase_list_size(L);
 }
 
 //Rudy

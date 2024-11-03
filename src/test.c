@@ -16,7 +16,7 @@
 
 
 
-/*
+
 static int compare_lists(struct list_t * l1, void * l2[], unsigned int size) {
 	if (get_list_size(l1) != size)
 		return 0;
@@ -60,12 +60,47 @@ void test_list_insert_last() {
 	tab[0] = i1; tab[1] = i2; tab[2] = i3;
 
 	list_insert_last(L, i1);
-	if (compare_lists(L, (void*) tab, 1) == 0) printf("problème");
+	if (compare_lists(L, (void*) tab, 1) == 0) printf("problème 1 \n");
 	list_insert_last(L, i2);
-	if (compare_lists(L, (void*) tab, 2) == 0) printf("problème");
+	if (compare_lists(L, (void*) tab, 2) == 0) printf("problème 2 \n");
 	list_insert_last(L, i3);
-	if (compare_lists(L, (void*) tab, 3) == 0) printf("problème");
-}*/
+	if (compare_lists(L, (void*) tab, 3) == 0) printf("problème 3 \n");
+}
+
+void test_list_insert_first() {
+	int * i1 = malloc(sizeof(int));
+	int * i2 = malloc(sizeof(int));
+	int * i3 = malloc(sizeof(int));
+	*i1 = 1;
+	*i2 = 2;
+	*i3 = 3;
+
+	struct list_t * L = new_list();
+	int * tab[3];
+	tab[0] = i1;
+
+	list_insert_first(L, i1);
+	if(compare_lists(L, (void*) tab, 1)==0) {
+		printf("problème 1 \n");
+	}
+
+	tab[0]=i2;
+	tab[1]=i1;
+
+	list_insert_first(L, i2);
+	if(compare_lists(L, (void*) tab, 2)==0) {
+		printf("problème 2 \n");
+	}
+
+	tab[0]=i3;
+	tab[1]=i2;
+	tab[2]=i1;
+
+	list_insert_first(L, i3);
+	if(compare_lists(L, (void*) tab, 3)==0) {
+		printf("problème 3 \n");
+	}
+}
 
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
@@ -393,8 +428,32 @@ static void test_rational() {
 
 }
 
+int test_new_list() {
+	const struct list_t * L=new_list();
+	return get_list_size(L)==0;
+}
+
+int test_get_list_head() {
+	const struct list_t * L=new_list();
+	return get_list_head(L)==NULL;
+}
+int test_increase_list_size() {
+	const struct list_t * L=new_list();
+	increase_list_size(L);
+	return get_list_size(L)==1;
+}
 
 void test_list() {
+	printf("\n");
+	printf("=============================================== \n");
+	printf("-------------------Test de list_t:------------- \n");
+	printf("Test de new_list et get_list_size : %d \n", test_new_list());
+	printf("Test de get_list_head : %d \n", test_get_list_head());
+	printf("Test de increase_list_size : %d \n", test_increase_list_size());
+	printf("Test de list_insert_first (affiche problème) : \n");
+	test_list_insert_first();
+	printf("Test de list_insert_last (affiche problème) : \n");
+	test_list_insert_last();
 
 }
 
@@ -402,5 +461,6 @@ void test_list() {
 
 int main() {
 	test_rational();
+	test_list();
 	return 0;
 }
