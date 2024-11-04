@@ -116,26 +116,68 @@ void test_list_remove_first() {
 	list_insert_last(L,i2);
 	list_insert_last(L,i3);
 
+
 	int * tab[2];
 	tab[0] = i2;
 	tab[1] = i3;
 	int* currentData = list_remove_first(L);
 	if(compare_lists(L, (void*) tab, 2)==0 || currentData == NULL || *currentData != *i1) {
-		printf("Problème suppression de %d", *currentData);
+		printf("Problème avec suppression de 1");
+		printf("List null : %d" + list_is_empty(L));
 	}
 
 	currentData = list_remove_first(L);
 	tab[0] = i3;
 	if(compare_lists(L, (void*) tab, 1)==0 || currentData == NULL || *currentData != *i2) {
-		printf("Problème avec suppression de %d", *currentData);
+		printf("Problème avec suppression de 2", *currentData);
 	}
 
 	currentData = list_remove_first(L);
 	if(compare_lists(L, (void*) tab, 0)==0 || currentData == NULL || *currentData != *i3) {
-		printf("Problème avec suppression de %d", *currentData);
+		printf("Problème avec suppression de 3", *currentData);
 	}
 
 	currentData = list_remove_first(L);
+	if(compare_lists(L, (void*) tab, 0)==0 || currentData != NULL) {
+		printf("Problème avec suppression dans liste vide");
+	}
+
+}
+
+void test_list_remove_last() {
+	int * i1 = malloc(sizeof(int));
+	int * i2 = malloc(sizeof(int));
+	int * i3 = malloc(sizeof(int));
+	*i1 = 1;
+	*i2 = 2;
+	*i3 = 3;
+
+	struct list_t * L = new_list();
+
+	list_insert_last(L,i1);
+	list_insert_last(L,i2);
+	list_insert_last(L,i3);
+
+	int * tab[2];
+	tab[0] = i1;
+	tab[1] = i2;
+	int* currentData = list_remove_last(L);
+	if(compare_lists(L, (void*) tab, 2)==0 || currentData == NULL || *currentData != *i3) {
+		printf("Problème avec suppression de 3", *currentData);
+	}
+
+	currentData = list_remove_last(L);
+	tab[0] = i3;
+	if(compare_lists(L, (void*) tab, 1)==0 || currentData == NULL || *currentData != *i2) {
+		printf("Problème avec suppression de 2", *currentData);
+	}
+
+	currentData = list_remove_last(L);
+	if(compare_lists(L, (void*) tab, 0)==0 || currentData == NULL || *currentData != *i1) {
+		printf("Problème avec suppression de 1", *currentData);
+	}
+
+	currentData = list_remove_last(L);
 	if(compare_lists(L, (void*) tab, 0)==0 || currentData != NULL) {
 		printf("Problème avec suppression dans liste vide");
 	}
@@ -495,6 +537,8 @@ void test_list() {
 	printf("Test de list_insert_last (affiche problème) : \n");
 	test_list_insert_last();
 	printf("Test de list_remove_first (affiche problème) : \n");
+	test_list_remove_first();
+	printf("Test de list_remove_last (affiche problème) : \n");
 
 }
 
