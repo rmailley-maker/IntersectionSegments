@@ -223,7 +223,7 @@ void list_insert_first(struct list_t * L, void * data) {
 		L->tail = new_node;
 	}
 	else {
-		new_node->successor = L->head;
+		set_successor(new_node, L->head);
 		L->head = new_node;
 	}
 	increase_list_size(L);
@@ -240,7 +240,7 @@ void list_insert_last(struct list_t * L, void * data) {
 		L->head = new_node;
 	}
 	else {
-		new_node->predecessor=L->tail;
+		set_predecessor(new_node, L->tail);
 		L->tail = new_node;
 	}
 	increase_list_size(L);
