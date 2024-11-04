@@ -556,6 +556,15 @@ int test_increase_list_size() {
 	return get_list_size(L)==1;
 }
 
+int test_decrease_list_size() {
+	struct list_t * L=new_list();
+	int * i1 = (int*)malloc(sizeof(int));
+	*i1=0;
+	list_insert_last(L,i1);
+	decrease_list_size(L);
+	return get_list_size(L) == 0;
+}
+
 void test_list() {
 	printf("\n");
 	printf("=============================================== \n");
@@ -572,6 +581,7 @@ void test_list() {
 	printf("Test de list_remove_last (affiche problème) : \n");
 	printf("Test de view_list : \n");
 	test_view_list();
+	printf("Test de decrease_list_size : %d \n", test_decrease_list_size());
 
 }
 
