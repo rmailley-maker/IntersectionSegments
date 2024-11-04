@@ -184,6 +184,37 @@ void test_list_remove_last() {
 
 }
 
+void test_view_list() {
+
+	int* i1 = malloc(sizeof(int));
+	int* i2 = malloc(sizeof(int));
+	int* i3 = malloc(sizeof(int));
+
+	*i1 = 1;
+	*i2 = 2;
+	*i3 = 3;
+
+	struct list_t * L = new_list();
+	printf(" => ");
+	view_list(L, viewInt);
+	printf("\n");
+
+	list_insert_last(L, i1);
+	printf("1 => ");
+	view_list(L, viewInt);
+	printf("\n");
+
+	list_insert_last(L,i2);
+	printf("1 <-> 2 => ");
+	view_list(L,viewInt);
+	printf("\n");
+
+	list_insert_last(L,i3);
+	printf("1 <-> 2 <-> 3 => ");
+	view_list(L,viewInt);
+	printf("\n");
+}
+
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
 ///////////////////////////////////////////////////////////////////////
@@ -539,6 +570,8 @@ void test_list() {
 	printf("Test de list_remove_first (affiche problème) : \n");
 	test_list_remove_first();
 	printf("Test de list_remove_last (affiche problème) : \n");
+	printf("Test de view_list : \n");
+	test_view_list();
 
 }
 

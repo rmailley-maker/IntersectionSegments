@@ -202,9 +202,6 @@ void view_list(const struct list_t * L, void (*viewData)(const void *)) {
 	//Cas particulier de la première itération pour ne pas mettre de <-> avant
 	struct list_node_t *current = L->head;
 	viewData(current->data);
-	if(current->successor == NULL) {
-		printf(" Le prochain élément est null");
-	}
 	current = current->successor;
 
 	while(current != NULL) {
