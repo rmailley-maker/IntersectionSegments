@@ -116,6 +116,7 @@ void test_list_remove_first() {
 	list_insert_last(L,i2);
 	list_insert_last(L,i3);
 
+
 	int * tab[2];
 	tab[0] = i2;
 	tab[1] = i3;
@@ -139,6 +140,61 @@ void test_list_remove_first() {
 	if(compare_lists(L, (void*) tab, 0)==0 || currentData != NULL) {
 		printf("Problème avec suppression dans liste vide");
 	}
+
+}
+void test_list_find_node() {
+	int * i1 = malloc(sizeof(int));
+	int * i2 = malloc(sizeof(int));
+	int * i3 = malloc(sizeof(int));
+	int *i32=malloc(sizeof(int));
+	*i1 = 1;
+	*i2 = 2;
+	*i3 = 3;
+	*i32=32;
+	struct list_node_t * node1=(struct list_node_t *)malloc(sizeof(struct list_node_t));
+	struct list_node_t * node2=(struct list_node_t *)malloc(sizeof(struct list_node_t));
+	struct list_node_t * node3=(struct list_node_t *)malloc(sizeof(struct list_node_t));
+	set_list_node_data(node2, i2);
+	set_list_node_data(node1,i1);
+	set_list_node_data(node3,i3);
+	set_successor(node1, node2);
+	set_predecessor(node2,node1);
+	set_predecessor(node3, node2);
+
+
+	struct list_t * L = new_list();
+
+	list_insert_last(L,i1);
+	list_insert_last(L,i2);
+	list_insert_last(L,i3);
+
+	const struct list_node_t *nodeTrouve=list_find_node(L,i1);
+
+	if (*(int*)get_list_node_data(nodeTrouve) != *i1) {
+		printf("problème 1\n");
+	}
+
+	//On regarde si la data du successor est bien celle attendue
+	if (*(int*)get_list_node_data(get_successor(nodeTrouve)) != *i2) {
+		printf("problème 2\n");
+	}
+
+	if (list_find_node(L, i32) != NULL) {
+		printf("problème 3\n");
+	}
+
+	nodeTrouve = list_find_node(L, i2);
+	if (*(int*)get_list_node_data(nodeTrouve) != *i2) {
+		printf("problème 4\n");
+	}
+
+	//On regarde si la data du successor est bien celle attendue
+	if (*(int*)get_list_node_data(get_successor(nodeTrouve)) != *i3) {
+		printf("problème 5\n");
+	}
+
+
+
 
 }
 
@@ -495,6 +551,9 @@ void test_list() {
 	printf("Test de list_insert_last (affiche problème) : \n");
 	test_list_insert_last();
 	printf("Test de list_remove_first (affiche problème) : \n");
+	test_list_remove_first();
+	printf("Test de list_find_node (affiche problème): \n");
+	test_list_find_node();
 
 }
 

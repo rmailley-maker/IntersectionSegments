@@ -367,8 +367,16 @@ void * list_remove_node(struct list_t * L, struct list_node_t * node) {
 
 //Rudy
 struct list_node_t * list_find_node(struct list_t * L, void * data) {
-	assert(L);
-	// TODO
+	//On utilise un noeud auxiliaire pour ne pas modifier la liste
+	struct list_node_t *aux = get_list_head(L);
+	while (aux!=NULL) {
+		if(get_list_node_data(aux)==data) {
+			return aux;
+		}
+		aux = aux->successor;
+	}
+	return NULL;
+
 }
 
 //Thomas
