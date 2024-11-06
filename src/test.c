@@ -122,18 +122,19 @@ void test_list_remove_first() {
 	tab[1] = i3;
 	int* currentData = list_remove_first(L);
 	if(compare_lists(L, (void*) tab, 2)==0 || currentData == NULL || *currentData != *i1) {
-		printf("Problème suppression de %d", *currentData);
+		printf("Problème avec suppression de 1");
+		printf("List null : %d" + list_is_empty(L));
 	}
 
 	currentData = list_remove_first(L);
 	tab[0] = i3;
 	if(compare_lists(L, (void*) tab, 1)==0 || currentData == NULL || *currentData != *i2) {
-		printf("Problème avec suppression de %d", *currentData);
+		printf("Problème avec suppression de 2", *currentData);
 	}
 
 	currentData = list_remove_first(L);
 	if(compare_lists(L, (void*) tab, 0)==0 || currentData == NULL || *currentData != *i3) {
-		printf("Problème avec suppression de %d", *currentData);
+		printf("Problème avec suppression de 3", *currentData);
 	}
 
 	currentData = list_remove_first(L);
@@ -196,6 +197,77 @@ void test_list_find_node() {
 
 
 
+}
+
+void test_list_remove_last() {
+	int * i1 = malloc(sizeof(int));
+	int * i2 = malloc(sizeof(int));
+	int * i3 = malloc(sizeof(int));
+	*i1 = 1;
+	*i2 = 2;
+	*i3 = 3;
+
+	struct list_t * L = new_list();
+
+	list_insert_last(L,i1);
+	list_insert_last(L,i2);
+	list_insert_last(L,i3);
+
+	int * tab[2];
+	tab[0] = i1;
+	tab[1] = i2;
+	int* currentData = list_remove_last(L);
+	if(compare_lists(L, (void*) tab, 2)==0 || currentData == NULL || *currentData != *i3) {
+		printf("Problème avec suppression de 3", *currentData);
+	}
+
+	currentData = list_remove_last(L);
+	tab[0] = i3;
+	if(compare_lists(L, (void*) tab, 1)==0 || currentData == NULL || *currentData != *i2) {
+		printf("Problème avec suppression de 2", *currentData);
+	}
+
+	currentData = list_remove_last(L);
+	if(compare_lists(L, (void*) tab, 0)==0 || currentData == NULL || *currentData != *i1) {
+		printf("Problème avec suppression de 1", *currentData);
+	}
+
+	currentData = list_remove_last(L);
+	if(compare_lists(L, (void*) tab, 0)==0 || currentData != NULL) {
+		printf("Problème avec suppression dans liste vide");
+	}
+
+}
+
+void test_view_list() {
+
+	int* i1 = malloc(sizeof(int));
+	int* i2 = malloc(sizeof(int));
+	int* i3 = malloc(sizeof(int));
+
+	*i1 = 1;
+	*i2 = 2;
+	*i3 = 3;
+
+	struct list_t * L = new_list();
+	printf(" => ");
+	view_list(L, viewInt);
+	printf("\n");
+
+	list_insert_last(L, i1);
+	printf("1 => ");
+	view_list(L, viewInt);
+	printf("\n");
+
+	list_insert_last(L,i2);
+	printf("1 <-> 2 => ");
+	view_list(L,viewInt);
+	printf("\n");
+
+	list_insert_last(L,i3);
+	printf("1 <-> 2 <-> 3 => ");
+	view_list(L,viewInt);
+	printf("\n");
 }
 
 ///////////////////////////////////////////////////////////////////////
@@ -539,6 +611,15 @@ int test_increase_list_size() {
 	return get_list_size(L)==1;
 }
 
+int test_decrease_list_size() {
+	struct list_t * L=new_list();
+	int * i1 = (int*)malloc(sizeof(int));
+	*i1=0;
+	list_insert_last(L,i1);
+	decrease_list_size(L);
+	return get_list_size(L) == 0;
+}
+
 void test_list() {
 	printf("\n");
 	printf("=============================================== \n");
@@ -554,6 +635,10 @@ void test_list() {
 	test_list_remove_first();
 	printf("Test de list_find_node (affiche problème): \n");
 	test_list_find_node();
+	printf("Test de list_remove_last (affiche problème) : \n");
+	printf("Test de view_list : \n");
+	test_view_list();
+	printf("Test de decrease_list_size : %d \n", test_decrease_list_size());
 
 }
 
