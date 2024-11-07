@@ -358,13 +358,14 @@ void test_list_insert_after() {
 	struct list_node_t *node1 = (struct list_node_t*)malloc(sizeof(struct list_node_t));
 	struct list_node_t *node32 = (struct list_node_t*)malloc(sizeof(struct list_node_t));
 
-	int * tab[3];
+	int * tab[4];
 	tab[0] = i1;
 	tab[1]=0;
 	tab[2]=0;
 
 	struct list_t * L = new_list();
 	list_insert_last(L, i1);
+	
 
 
 	if(compare_lists(L, (void*) tab, 1)==0 )
@@ -376,17 +377,17 @@ void test_list_insert_after() {
 
 	list_insert_after(L,i2, node1);
 
+
 	if(compare_lists(L, (void*) tab, 2)==0)
 		printf("problème 2\n");
 
 	list_insert_after(L,i3, node32);
 
-
-
 	if(compare_lists(L,(void*) tab, 2)==0)
 		printf("problème 3\n");
 
 	list_insert_after(L, i3, NULL);
+
 
 	if(compare_lists(L,(void*) tab, 2)==0)
 		printf("problème 4\n");
@@ -398,6 +399,18 @@ void test_list_insert_after() {
 
 	if(compare_lists(L,(void*)tab, 3)==0)
 		printf("problème 5 \n");
+
+	tab[1]=i32;
+	tab[2]=i3;
+	tab[3]=i2;
+
+	list_insert_after(L, i32, node1);
+
+
+	if(compare_lists(L,(void*)tab, 4)==0)
+		printf("problème 6 \n");
+
+
 }
 
 void test_set_list_head() {
