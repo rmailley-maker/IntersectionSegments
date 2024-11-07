@@ -161,16 +161,16 @@ void set_list_head(struct list_t * L, struct list_node_t * new_head) {
 	if(L == NULL) {
 		return;
 	}
-
+	struct list_node_t * previousHead = L->head;
 	if(L->head != NULL) {
-		set_successor(new_head, L->head->successor);
+		set_successor(new_head, previousHead->successor);
 	} else { //S'il n'y a pas d'élément, on ajoute un élement donc on augmente la taille et on met à jour la queue aussi
 		L->tail = new_head;
 		increase_list_size(L);
 	}
-	struct list_node_t * previousHead = L->head;
 	L->head = new_head;
-	free(previousHead);
+	if(previousHead!=NULL)
+		free(previousHead);
 }
 
 //Thomas
@@ -178,16 +178,17 @@ void set_list_tail(struct list_t * L, struct list_node_t * new_tail) {
 	if(L == NULL) {
 		return;
 	}
-
+	struct list_node_t * previousTail = L->tail;
 	if(L->tail != NULL) {
-		set_predecessor(new_tail, L->tail->predecessor);
+		set_predecessor(new_tail, previousTail->predecessor);
 	} else { //S'il n'y a pas d'élément, on ajoute un élement donc on augmente la taille et on met à jour la tete aussi
 		L->head = new_tail;
 		increase_list_size(L);
 	}
-	struct list_node_t * previousTail = L->tail;
 	L->tail = new_tail;
-	free(previousTail);
+
+	if(previousTail!=NULL)
+		free(previousTail);
 }
 
 //Rudy
@@ -300,9 +301,10 @@ void list_insert_after(struct list_t * L, void * data, struct list_node_t * node
 			if(get_successor(aux) == NULL) {
 				set_successor(aux, new_node);
 				//cas où la liste ne contient qu'un noeud dans ce cas new_node devient la tail
-				set_list_tail(L, new_node);
+				L->tail=new_node;
 				increase_list_size(L);
 				trouve=1;
+
 			} else {
 				set_predecessor(aux->successor, new_node);
 				set_successor(aux, new_node);
