@@ -246,11 +246,54 @@ void list_insert_last(struct list_t * L, void * data) {
 	increase_list_size(L);
 }
 
+//Fonction ajouté par Thomas
+int list_contains(struct list_t *L, struct list_node_t *node) {
+
+	struct list_node_t *current = L->head;
+	while(current != NULL) {
+		if(current == node) {
+			return 1;
+		}
+		current = current->successor;
+	}
+	return 0;
+
+}
+
+
 //Rudy
 void list_insert_after(struct list_t * L, void * data, struct list_node_t * node) {
-	assert(L);
-	assert(node);
-	// TODO
+	if(L==NULL) {
+		return;
+	}
+
+	//Je fais ce test pour être sûr que node est dans la liste car c'est une obligation
+	if(node==NULL || !(list_contains(L, node))) {
+		return;
+	}
+
+	struct list_node_t * new_node = new_list_node(data);
+	struct list_node_t *aux = L->head;
+
+	int trouve=0;
+
+	while(aux!=NULL && !trouve) {
+		if(aux==node) {
+			if(get_successor(aux) == NULL) {
+				set_successor(aux, new_node);
+				//cas où la liste ne contient qu'un noeud dans ce cas new_node devient la tail
+				set_list_tail(L, new_node);
+				increase_list_size(L);
+				trouve=1;
+			} else {
+				set_predecessor(aux->successor, new_node);
+				set_successor(aux, new_node);
+				increase_list_size(L);
+				trouve=1;
+			}
+		}
+		aux=aux->successor;
+	}
 }
 
 //Thomas
@@ -307,20 +350,6 @@ void * list_remove_last(struct list_t * L) {
 
 	free(tail);
 	return data;
-}
-
-//Fonction ajouté par Thomas
-int list_contains(struct list_t *L, struct list_node_t *node) {
-
-	struct list_node_t *current = L->head;
-	while(current != NULL) {
-		if(current == node) {
-			return 1;
-		}
-		current = current->successor;
-	}
-	return 0;
-
 }
 
 //Thomas
