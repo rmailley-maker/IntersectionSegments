@@ -161,7 +161,16 @@ void set_list_head(struct list_t * L, struct list_node_t * new_head) {
 	if(L == NULL) {
 		return;
 	}
+
+	if(L->head != NULL) {
+		set_successor(new_head, L->head->successor);
+	} else { //S'il n'y a pas d'élément, on ajoute un élement donc on augmente la taille et on met à jour la queue aussi
+		L->tail = new_head;
+		increase_list_size(L);
+	}
+	struct list_node_t * previousHead = L->head;
 	L->head = new_head;
+	free(previousHead);
 }
 
 //Thomas
@@ -169,7 +178,16 @@ void set_list_tail(struct list_t * L, struct list_node_t * new_tail) {
 	if(L == NULL) {
 		return;
 	}
+
+	if(L->tail != NULL) {
+		set_predecessor(new_tail, L->tail->predecessor);
+	} else { //S'il n'y a pas d'élément, on ajoute un élement donc on augmente la taille et on met à jour la tete aussi
+		L->head = new_tail;
+		increase_list_size(L);
+	}
+	struct list_node_t * previousTail = L->tail;
 	L->tail = new_tail;
+	free(previousTail);
 }
 
 //Rudy
