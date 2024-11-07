@@ -496,6 +496,59 @@ void test_set_list_tail() {
 
 }
 
+void test_list_swap_nodes_data() {
+	int * i1 = malloc(sizeof(int));
+	int * i2 = malloc(sizeof(int));
+	int * i3 = malloc(sizeof(int));
+
+	int* tab[3];
+
+
+	struct list_t * L = new_list();
+
+	list_insert_last(L,i1);
+	list_insert_last(L,i2);
+	list_insert_last(L,i3);
+
+	struct list_node_t * node1 = list_find_node(L,i1);
+	struct list_node_t * node2 = list_find_node(L,i2);
+	struct list_node_t * node3 = list_find_node(L,i3);
+
+	list_swap_nodes_data(node1,node2);
+
+	tab[0] = i2;
+	tab[1] = i1;
+	tab[2] = i3;
+
+	if(compare_lists(L, (void*) tab, 3) == 0) {
+		printf("Problème échange 1er et 2ème élément");
+	}
+
+	list_swap_nodes_data(node2,node3);
+	tab[1] = i3;
+	tab[2] = i1;
+
+	if(compare_lists(L, (void*) tab, 3) == 0) {
+		printf("Problème échange 2ème et 3ème élément");
+	}
+
+	list_swap_nodes_data(node3,node1);
+	tab[2] = i2;
+	tab[0] = i1;
+
+	if(compare_lists(L, (void*) tab, 3) == 0) {
+		printf("Problème échange 3ème et 1er élément");
+	}
+
+	list_swap_nodes_data(node1,node1);
+
+	if(compare_lists(L, (void*) tab, 3) == 0) {
+		printf("Problème échange 1er élément avec lui-même");
+	}
+
+
+}
+
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
 ///////////////////////////////////////////////////////////////////////
@@ -886,6 +939,8 @@ void test_list() {
 	test_set_list_head();
 	printf("Test de set_list_tail (affiche problème) : \n");
 	test_set_list_tail();
+	printf("Test de list_swap_nodes_data (affiche problème) : \n");
+	test_list_swap_nodes_data();
 }
 
 
