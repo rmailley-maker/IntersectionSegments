@@ -239,6 +239,82 @@ void test_list_remove_last() {
 
 }
 
+void test_list_remove_node() {
+	int *i1 = malloc(sizeof(int));
+	int *i2 = malloc(sizeof(int));
+	int *i3 = malloc(sizeof(int));
+	int *i4 = malloc(sizeof(int));
+	int *i5 = malloc(sizeof(int));
+	*i1 = 1;
+	*i2 = 2;
+	*i3 = 3;
+	*i4 = 4;
+	*i5 = 5;
+
+	struct list_t* L = new_list();
+	list_insert_last(L,i1);
+	list_insert_last(L,i2);
+	list_insert_last(L,i3);
+	list_insert_last(L,i4);
+
+	int * tab[4];
+	tab[0] = i1;
+	tab[1] = i2;
+	tab[2] = i3;
+	tab[3] = i4;
+
+
+	struct list_node_t * nodeNotInTheList = (struct list_node_t*)malloc(sizeof(struct list_node_t));
+	set_list_node_data(nodeNotInTheList, i5);
+
+	int* currentData = list_remove_node(L,nodeNotInTheList);
+	if(compare_lists(L,(void*)tab, 4)==0 || currentData != NULL) {
+		printf("Problème suppression d'élément pas dans la liste\n");
+	}
+
+
+	tab[0] = i1;
+	tab[1] = i3;
+	tab[2] = i4;
+
+	struct list_node_t * nodeI2 = list_find_node(L, i2);
+
+	currentData = list_remove_node(L,nodeI2);
+	if(compare_lists(L, (void*) tab, 3)==0 || currentData == NULL || *currentData != *i2) {
+		printf("Problème suppression de 2\n");
+	}
+
+
+	struct list_node_t * nodeI3 = list_find_node(L, i3);
+	currentData = list_remove_node(L,nodeI3);
+	tab[1] = i4;
+	if(compare_lists(L,(void*) tab, 2) == 0 || currentData == NULL || *currentData != *i3) {
+		printf("Problème suppression de 3\n");
+	}
+
+	struct list_node_t * nodeI4 = list_find_node(L,i4);
+	currentData = list_remove_node(L,nodeI4);
+	if(compare_lists(L, (void*) tab, 1)==0 || currentData == NULL || *currentData != *i4) {
+		printf("Problème suppression de 4\n");
+	}
+
+	struct list_node_t * nodeI1 = list_find_node(L, i1);
+	currentData = list_remove_node(L,nodeI1);
+	if(compare_lists(L, (void*)tab, 0) == 0 || currentData == NULL || *currentData != *i1) {
+		printf("Problème suppression de 1\n");
+	}
+
+	currentData = list_remove_node(L,nodeI1);
+	if(compare_lists(L,(void*) tab, 0)==0 || currentData != NULL) {
+		printf("Problème suppression dans une liste vide\n");
+	}
+
+
+
+
+
+}
+
 void test_view_list() {
 
 	int* i1 = malloc(sizeof(int));
@@ -681,6 +757,18 @@ int test_decrease_list_size() {
 	return get_list_size(L) == 0;
 }
 
+int test_set_list_size() {
+	struct list_t* L = new_list();
+	int * i1 = (int*)malloc(sizeof(int));
+	int * i2 = (int*)malloc(sizeof(int));
+	*i1 = 1;
+	*i2 = 2;
+	list_insert_last(L,i1);
+	list_insert_last(L,i2);
+	set_list_size(L,100);
+	return get_list_size(L) == 100;
+}
+
 void test_list() {
 	printf("\n");
 	printf("=============================================== \n");
@@ -702,6 +790,9 @@ void test_list() {
 	printf("Test de decrease_list_size : %d \n", test_decrease_list_size());
 	printf("Test de list_insert_after (affiche problème): \n");
 	test_list_insert_after();
+	printf("Test de list_remove_node (affiche problème) : \n");
+	printf("Test de set_list_size : %d\n", test_set_list_size());
+	test_list_remove_node();
 
 }
 
