@@ -163,6 +163,7 @@ void set_list_head(struct list_t * L, struct list_node_t * new_head) {
 		return;
 	}
 
+
 	struct list_node_t *previousHead = L->head;
 
 
@@ -180,6 +181,7 @@ void set_list_head(struct list_t * L, struct list_node_t * new_head) {
 		L->tail = new_head;
 		increase_list_size(L);
 	}
+
 }
 
 //Thomas
@@ -187,6 +189,7 @@ void set_list_tail(struct list_t * L, struct list_node_t * new_tail) {
 	if (L == NULL) {
 		return;
 	}
+
 
 	struct list_node_t *previousTail = L->tail;
 
@@ -206,6 +209,8 @@ void set_list_tail(struct list_t * L, struct list_node_t * new_tail) {
 		L->head = new_tail;
 		increase_list_size(L);
 	}
+	
+
 }
 
 //Rudy
@@ -318,9 +323,10 @@ void list_insert_after(struct list_t * L, void * data, struct list_node_t * node
 			if(get_successor(aux) == NULL) {
 				set_successor(aux, new_node);
 				//cas où la liste ne contient qu'un noeud dans ce cas new_node devient la tail
-				set_list_tail(L, new_node);
+				L->tail=new_node;
 				increase_list_size(L);
 				trouve=1;
+
 			} else {
 				set_predecessor(aux->successor, new_node);
 				set_successor(aux, new_node);

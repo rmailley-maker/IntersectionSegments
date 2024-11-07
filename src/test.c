@@ -355,15 +355,8 @@ void test_list_insert_after() {
 	*i2 = 2;
 	*i3 = 3;
 	*i32=32;
-
-	struct list_node_t * node1=(struct list_node_t *)malloc(sizeof(struct list_node_t));
-	struct list_node_t * node2=(struct list_node_t *)malloc(sizeof(struct list_node_t));
-	struct list_node_t * node3=(struct list_node_t *)malloc(sizeof(struct list_node_t));
-	struct list_node_t * node32=(struct list_node_t *)malloc(sizeof(struct list_node_t));
-	set_list_node_data(node2, i2);
-	set_list_node_data(node1,i1);
-	set_list_node_data(node3,i3);
-	set_list_node_data(node32,i32);
+	struct list_node_t *node1 = (struct list_node_t*)malloc(sizeof(struct list_node_t));
+	struct list_node_t *node32 = (struct list_node_t*)malloc(sizeof(struct list_node_t));
 
 	int * tab[3];
 	tab[0] = i1;
