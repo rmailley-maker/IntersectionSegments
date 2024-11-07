@@ -346,6 +346,67 @@ void test_view_list() {
 	printf("\n");
 }
 
+void test_list_insert_after() {
+	int * i1 = malloc(sizeof(int));
+	int * i2 = malloc(sizeof(int));
+	int * i3 = malloc(sizeof(int));
+	int *i32=malloc(sizeof(int));
+	*i1 = 1;
+	*i2 = 2;
+	*i3 = 3;
+	*i32=32;
+
+	struct list_node_t * node1=(struct list_node_t *)malloc(sizeof(struct list_node_t));
+	struct list_node_t * node2=(struct list_node_t *)malloc(sizeof(struct list_node_t));
+	struct list_node_t * node3=(struct list_node_t *)malloc(sizeof(struct list_node_t));
+	struct list_node_t * node32=(struct list_node_t *)malloc(sizeof(struct list_node_t));
+	set_list_node_data(node2, i2);
+	set_list_node_data(node1,i1);
+	set_list_node_data(node3,i3);
+	set_list_node_data(node32,i32);
+
+	int * tab[3];
+	tab[0] = i1;
+	tab[1]=0;
+	tab[2]=0;
+
+	struct list_t * L = new_list();
+	list_insert_last(L, i1);
+
+
+	if(compare_lists(L, (void*) tab, 1)==0 )
+		printf("problème 1\n");
+
+
+	tab[1]=i2;
+	node1 = list_find_node(L, i1);
+
+	list_insert_after(L,i2, node1);
+
+	if(compare_lists(L, (void*) tab, 2)==0)
+		printf("problème 2\n");
+
+	list_insert_after(L,i3, node32);
+
+
+
+	if(compare_lists(L,(void*) tab, 2)==0)
+		printf("problème 3\n");
+
+	list_insert_after(L, i3, NULL);
+
+	if(compare_lists(L,(void*) tab, 2)==0)
+		printf("problème 4\n");
+
+	list_insert_after(L, i3, node1);
+
+	tab[1]=i3;
+	tab[2]=i2;
+
+	if(compare_lists(L,(void*)tab, 3)==0)
+		printf("problème 5 \n");
+}
+
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
 ///////////////////////////////////////////////////////////////////////
@@ -727,6 +788,8 @@ void test_list() {
 	printf("Test de view_list : \n");
 	test_view_list();
 	printf("Test de decrease_list_size : %d \n", test_decrease_list_size());
+	printf("Test de list_insert_after (affiche problème): \n");
+	test_list_insert_after();
 	printf("Test de list_remove_node (affiche problème) : \n");
 	printf("Test de set_list_size : %d\n", test_set_list_size());
 	test_list_remove_node();
