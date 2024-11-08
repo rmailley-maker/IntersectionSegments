@@ -20,6 +20,7 @@ struct Point * new_point(struct Rational x, struct Rational y) {
 //Thomas
 struct Rational get_x(const struct Point * p) {
 	assert(p);
+
 	return p->x;
 }
 
@@ -31,9 +32,7 @@ struct Rational get_y(const struct Point * p) {
 
 //Rudy
 void set_x(struct Point * p, struct Rational new_x) {
-	if(p==NULL) {
-		return;
-	}
+	assert(p);
 	p->x=new_x;
 }
 
@@ -41,13 +40,13 @@ void set_x(struct Point * p, struct Rational new_x) {
 //Rudy
 void set_y(struct Point * p, struct Rational new_y) {
 	assert(p);
-	// TODO
+	p->y=new_y;
 }
 
 //Rudy
 void print_point(const void * p) {
 	assert(p);
-	// TODO
+
 }
 
 //Rudy

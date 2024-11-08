@@ -34,41 +34,31 @@ static struct list_node_t * new_list_node(void * data) {
 
 //Thomas
 void * get_list_node_data(const struct list_node_t * node) {
-	if(node == NULL) {
-		return NULL;
-	}
+	assert(node);
 	return node->data;
 }
 
 //Rudy
 struct list_node_t * get_successor(const struct list_node_t* node) {
-	if(node==NULL) {
-		return NULL;
-	}
+	assert(node);
 	return node->successor;
 }
 
 //Thomas
 struct list_node_t * get_predecessor(const struct list_node_t * node) {
-	if(node == NULL) {
-		return NULL;
-	}
+	assert(node);
 	return node->predecessor;
 }
 
 //Rudy
 void set_list_node_data(struct list_node_t * node, void * new_data) {
-	if(node==NULL) {
-		return;
-	}
+	assert(node);
 	node->data = new_data;
 }
 
 //Thomas
 void set_successor(struct list_node_t * node, struct list_node_t * new_successor) {
-	if(node == NULL) {
-		return;
-	}
+	assert(node);
 	node->successor  = new_successor;
 	if(new_successor==NULL) {
 		return;
@@ -78,9 +68,7 @@ void set_successor(struct list_node_t * node, struct list_node_t * new_successor
 }
 //Rudy
 void set_predecessor(struct list_node_t * node, struct list_node_t * new_predecessor) {
-	if(node==NULL) {
-		return;
-	}
+	assert(node);
 	node->predecessor = new_predecessor;
 	if(new_predecessor==NULL) {
 		return;
@@ -106,63 +94,49 @@ struct list_t * new_list() {
 
 //Thomas
 int list_is_empty(const struct list_t * L) {
+	assert(L);
 	return L->head == NULL;
 }
 
 //Rudy
 unsigned int get_list_size(const struct list_t * L) {
-	if(L==NULL) {
-		return 0;
-	}
+	assert(L);
 	return L->size;
 }
 
 //Rudy
 struct list_node_t * get_list_head(const struct list_t * L) {
-	if(L==NULL) {
-		return NULL;
-	}
+	assert(L);
 	return L->head;
 }
 
 //Rudy
 struct list_node_t * get_list_tail(const struct list_t * L) {
-	if(L==NULL) {
-		return NULL;
-	}
+	assert(L);
 	return L->tail;
 }
 
 //Rudy
 void increase_list_size(struct list_t * L) {
-	if(L==NULL) {
-		return;
-	}
+	assert(L);
 	L->size ++;
 }
 
 //Thomas
 void decrease_list_size(struct list_t * L) {
-	if(L == NULL) {
-		return;
-	}
+	assert(L);
 	L->size--;
 }
 
 //Thomas
 void set_list_size(struct list_t * L, unsigned int new_size) {
-	if(L == NULL) {
-		return;
-	}
+	assert(L);
 	L->size = new_size;
 }
 
 //Thomas
 void set_list_head(struct list_t * L, struct list_node_t * new_head) {
-	if (L == NULL) {
-		return;
-	}
-
+	assert(L);
 
 	struct list_node_t *previousHead = L->head;
 
@@ -186,10 +160,7 @@ void set_list_head(struct list_t * L, struct list_node_t * new_head) {
 
 //Thomas
 void set_list_tail(struct list_t * L, struct list_node_t * new_tail) {
-	if (L == NULL) {
-		return;
-	}
-
+	assert(L);
 
 	struct list_node_t *previousTail = L->tail;
 
@@ -215,9 +186,7 @@ void set_list_tail(struct list_t * L, struct list_node_t * new_tail) {
 
 //Rudy
 void delete_list(struct list_t * L, void (*freeData)(void *)) {
-	if(L==NULL) {
-		return;
-	}
+	assert(L);
 	while(L->head != NULL) {
 		struct list_node_t * temp = L->head;
 		L->head = L->head->successor;
@@ -231,7 +200,8 @@ void delete_list(struct list_t * L, void (*freeData)(void *)) {
 
 //Thomas
 void view_list(const struct list_t * L, void (*viewData)(const void *)) {
-	if(L == NULL || viewData == NULL) {
+	assert(L);
+	if(viewData == NULL) {
 		return;
 	}
 
@@ -254,9 +224,7 @@ void view_list(const struct list_t * L, void (*viewData)(const void *)) {
 
 //Rudy
 void list_insert_first(struct list_t * L, void * data) {
-	if(L==NULL) {
-		return;
-	}
+	assert(L);
 	struct list_node_t * new_node = new_list_node(data);
 	if(L->head == NULL) {
 		L->head = new_node;
@@ -271,9 +239,7 @@ void list_insert_first(struct list_t * L, void * data) {
 
 //Rudy
 void list_insert_last(struct list_t * L, void * data) {
-	if(L==NULL) {
-		return;
-	}
+	assert(L);
 	struct list_node_t * new_node = new_list_node(data);
 	if(L->tail == NULL) {
 		L->tail = new_node;
@@ -303,12 +269,11 @@ int list_contains(struct list_t *L, struct list_node_t *node) {
 
 //Rudy
 void list_insert_after(struct list_t * L, void * data, struct list_node_t * node) {
-	if(L==NULL) {
-		return;
-	}
+	assert(L);
+	assert(node);
 
 	//Je fais ce test pour être sûr que node est dans la liste car c'est une obligation
-	if(node==NULL || !(list_contains(L, node))) {
+	if(!(list_contains(L, node))) {
 		return;
 	}
 
@@ -339,10 +304,8 @@ void list_insert_after(struct list_t * L, void * data, struct list_node_t * node
 
 //Thomas
 void * list_remove_first(struct list_t * L) {
-
-	if(L == NULL) {
-		return NULL;
-	}
+	assert(L);
+	assert(get_list_head(L) && get_list_tail(L));
 
 	if(list_is_empty(L)) {
 		return NULL;
@@ -367,10 +330,8 @@ void * list_remove_first(struct list_t * L) {
 
 //Thomas
 void * list_remove_last(struct list_t * L) {
-
-	if(L == NULL) {
-		return NULL;
-	}
+	assert(L);
+	assert(get_list_head(L) && get_list_tail(L));
 
 	if(list_is_empty(L)) {
 		return NULL;
@@ -395,10 +356,8 @@ void * list_remove_last(struct list_t * L) {
 
 //Thomas
 void * list_remove_node(struct list_t * L, struct list_node_t * node) {
-
-	if(L == NULL) {
-		return NULL;
-	}
+	assert(L);
+	assert(get_list_head(L) && get_list_tail(L));
 
 	if(node == NULL) {
 		return NULL;
@@ -437,6 +396,7 @@ void * list_remove_node(struct list_t * L, struct list_node_t * node) {
 
 //Rudy
 struct list_node_t * list_find_node(struct list_t * L, void * data) {
+	assert(L);
 	//On utilise un noeud auxiliaire pour ne pas modifier la liste
 	struct list_node_t *aux = get_list_head(L);
 	while (aux!=NULL) {
@@ -451,6 +411,8 @@ struct list_node_t * list_find_node(struct list_t * L, void * data) {
 
 //Thomas
 void list_swap_nodes_data(struct list_node_t * node1, struct list_node_t * node2) {
+	assert(node1);
+	assert(node2);
 	if(node1==NULL || node2==NULL) {
 		return;
 	}
