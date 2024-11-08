@@ -26,7 +26,7 @@ struct Rational get_x(const struct Point * p) {
 //Thomas
 struct Rational get_y(const struct Point * p) {
 	assert(p);
-	// TODO
+	return p->y;
 }
 
 //Rudy
