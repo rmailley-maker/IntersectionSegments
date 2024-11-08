@@ -25,8 +25,10 @@ struct Rational get_y(const struct Point * p) {
 
 //Rudy
 void set_x(struct Point * p, struct Rational new_x) {
-	assert(p);
-	// TODO
+	if(p==NULL) {
+		return;
+	}
+	p->x=new_x;
 }
 
 
