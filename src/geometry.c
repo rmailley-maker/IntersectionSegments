@@ -61,7 +61,9 @@ struct Segment * new_segment(struct Point * endpoint1, struct Point * endpoint2)
 //Thomas
 void free_segment(void * s) {
 	assert(s);
-	// TODO
+	free(((struct Segment*)s)->endpoint1);
+	free(((struct Segment*)s)->endpoint2);
+	free(s);
 }
 //Rudy
 struct Point * get_endpoint1(const struct Segment * s) {
@@ -77,18 +79,23 @@ struct Point * get_endpoint2(const struct Segment * s) {
 void set_endpoint1(struct Segment * s, struct Point * new_endpoint) {
 	assert(s);
 	assert(new_endpoint);
-	// TODO
+	s->endpoint1 = new_endpoint;
 }
 //Thomas
 void set_endpoint2(struct Segment * s, struct Point * new_endpoint) {
 	assert(s);
 	assert(new_endpoint);
-	// TODO
+	s->endpoint2 = new_endpoint;
 }
 //Thomas
 void print_segment(const void * s) {
 	assert(s);
-	// TODO
+	const struct Segment * segment = (const struct Segment*)s;
+	printf("[");
+	print_point(segment->endpoint1);
+	printf(";");
+	print_point(segment->endpoint2);
+	printf("]");
 }
 //Rudy
 int point_precedes(const void * p1, const void * p2) {
