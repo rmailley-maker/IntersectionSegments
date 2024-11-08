@@ -80,7 +80,7 @@ void set_endpoint1(struct Segment * s, struct Point * new_endpoint) {
 void set_endpoint2(struct Segment * s, struct Point * new_endpoint) {
 	assert(s);
 	assert(new_endpoint);
-	// TODO
+	s->endpoint2 = new_endpoint;
 }
 //Thomas
 void print_segment(const void * s) {
