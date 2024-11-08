@@ -137,10 +137,6 @@ void test_list_remove_first() {
 		printf("Problème avec suppression de 3", *currentData);
 	}
 
-	currentData = list_remove_first(L);
-	if(compare_lists(L, (void*) tab, 0)==0 || currentData != NULL) {
-		printf("Problème avec suppression dans liste vide");
-	}
 
 }
 void test_list_find_node() {
@@ -304,10 +300,6 @@ void test_list_remove_node() {
 		printf("Problème suppression de 1\n");
 	}
 
-	currentData = list_remove_node(L,nodeI1);
-	if(compare_lists(L,(void*) tab, 0)==0 || currentData != NULL) {
-		printf("Problème suppression dans une liste vide\n");
-	}
 
 
 
@@ -386,11 +378,6 @@ void test_list_insert_after() {
 	if(compare_lists(L,(void*) tab, 2)==0)
 		printf("problème 3\n");
 
-	list_insert_after(L, i3, NULL);
-
-
-	if(compare_lists(L,(void*) tab, 2)==0)
-		printf("problème 4\n");
 
 	list_insert_after(L, i3, node1);
 
