@@ -53,7 +53,7 @@ static long long gcd(long long a, long long b) {
 void simplify(struct Rational * r) {
 	assert(r);
 	if(r->denominator == 0) {
-		ShowMessage("Erreur : division par 0 interdite", 0);
+		ShowMessage("Erreur : division par 0 interdite", 1);
 	}
 	long long simplifier = gcd(r->numerator, r->denominator);
 	r->numerator /= simplifier;
