@@ -56,8 +56,15 @@ void print_point(const void * p) {
 
 //Rudy
 struct Segment * new_segment(struct Point * endpoint1, struct Point * endpoint2) {
-	// TODO
+	struct Segment * s = (struct Segment*)malloc(sizeof(struct Segment));
+	if(s == NULL) {
+		return NULL;
+	}
+	s->endpoint1 = endpoint1;
+	s->endpoint2 = endpoint2;
+	return s;
 }
+
 //Thomas
 void free_segment(void * s) {
 	assert(s);
