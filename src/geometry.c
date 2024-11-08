@@ -74,7 +74,7 @@ struct Point * get_endpoint2(const struct Segment * s) {
 void set_endpoint1(struct Segment * s, struct Point * new_endpoint) {
 	assert(s);
 	assert(new_endpoint);
-	// TODO
+	s->endpoint1 = new_endpoint;
 }
 //Thomas
 void set_endpoint2(struct Segment * s, struct Point * new_endpoint) {
