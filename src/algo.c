@@ -16,9 +16,8 @@
 // point sur le membre endpoint2 de la struct Segment.
 //Rudy
 struct list_t * load_segments(const char * input_filename) {
-	struct list_t *list = malloc(sizeof(struct list_t));
 
-	list = new_list();
+	struct list_t *list = new_list();
 	int tab[8];
 	FILE *PtFichier = NULL;
 
@@ -27,13 +26,6 @@ struct list_t * load_segments(const char * input_filename) {
 	while (fscanf(PtFichier, "%d/%d,%d/%d %d/%d,%d/%d",
 				  &tab[0], &tab[1], &tab[2], &tab[3],
 				  &tab[4], &tab[5], &tab[6], &tab[7]) == 8) {
-
-		struct Segment *seg = malloc(sizeof(struct Segment));
-		if (!seg) {
-			perror("Erreur d'allocation mémoire pour un segment");
-			fclose(PtFichier);
-			return NULL;
-		}
 
 		struct Rational x1 = {tab[0], tab[1]};
 		simplify(&x1);
@@ -44,19 +36,11 @@ struct list_t * load_segments(const char * input_filename) {
 		struct Rational y2 = {tab[6], tab[7]};
 		simplify(&y2);
 
-		struct Point *endpoint1 = malloc(sizeof(struct Point));
-		struct Point *endpoint2 = malloc(sizeof(struct Point));
 
-		if (!endpoint1 || !endpoint2) {
-			perror("Erreur d'allocation mémoire pour un point");
-			fclose(PtFichier);
-			return NULL;
-		}
+		struct Point * endpoint1 = new_point(x1, y1);
+		struct Point * endpoint2 = new_point(x2, y2);
 
-		endpoint1 = new_point(x1, y1);
-		endpoint2 = new_point(x2, y2);
-
-		seg = new_segment(endpoint1, endpoint2);
+		struct Segment *seg = new_segment(endpoint1, endpoint2);
 
 		list_insert_last(list, seg);
 				  }
