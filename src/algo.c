@@ -22,6 +22,9 @@ struct list_t * load_segments(const char * input_filename) {
 	FILE *PtFichier = NULL;
 
 	PtFichier=fopen(input_filename, "r");
+	if(PtFichier==NULL) {
+		return NULL;
+	}
 
 	while (fscanf(PtFichier, "%d/%d,%d/%d %d/%d,%d/%d",
 				  &tab[0], &tab[1], &tab[2], &tab[3],
