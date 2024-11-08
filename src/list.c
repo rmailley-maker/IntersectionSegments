@@ -60,20 +60,11 @@ void set_list_node_data(struct list_node_t * node, void * new_data) {
 void set_successor(struct list_node_t * node, struct list_node_t * new_successor) {
 	assert(node);
 	node->successor  = new_successor;
-	if(new_successor==NULL) {
-		return;
-	}
-
-	new_successor->predecessor = node;
 }
 //Rudy
 void set_predecessor(struct list_node_t * node, struct list_node_t * new_predecessor) {
 	assert(node);
 	node->predecessor = new_predecessor;
-	if(new_predecessor==NULL) {
-		return;
-	}
-	new_predecessor->successor = node;
 
 }
 /********************************************************************
@@ -137,50 +128,14 @@ void set_list_size(struct list_t * L, unsigned int new_size) {
 //Thomas
 void set_list_head(struct list_t * L, struct list_node_t * new_head) {
 	assert(L);
-
-	struct list_node_t *previousHead = L->head;
-
-
 	L->head = new_head;
-
-	if (previousHead != NULL) {
-
-		set_successor(new_head, previousHead->successor);
-		if(get_list_size(L) == 1) {
-			L->tail = new_head;
-		}
-		free(previousHead);
-	} else {
-
-		L->tail = new_head;
-		increase_list_size(L);
-	}
 
 }
 
 //Thomas
 void set_list_tail(struct list_t * L, struct list_node_t * new_tail) {
 	assert(L);
-
-	struct list_node_t *previousTail = L->tail;
-
-
 	L->tail = new_tail;
-
-	if (previousTail != NULL) {
-
-		set_predecessor(new_tail, previousTail->predecessor);
-		if(get_list_size(L) == 1) {
-			L->head = new_tail;
-		}
-		free(previousTail);
-	} else {
-
-
-		L->head = new_tail;
-		increase_list_size(L);
-	}
-	
 
 }
 
@@ -232,6 +187,7 @@ void list_insert_first(struct list_t * L, void * data) {
 	}
 	else {
 		set_successor(new_node, L->head);
+		set_predecessor(L->head, new_node);
 		L->head = new_node;
 	}
 	increase_list_size(L);
@@ -247,6 +203,7 @@ void list_insert_last(struct list_t * L, void * data) {
 	}
 	else {
 		set_predecessor(new_node, L->tail);
+		set_successor(L->tail,new_node);
 		L->tail = new_node;
 	}
 	increase_list_size(L);
@@ -286,6 +243,7 @@ void list_insert_after(struct list_t * L, void * data, struct list_node_t * node
 		if(aux==node) {
 			if(get_successor(aux) == NULL) {
 				set_successor(aux, new_node);
+				set_predecessor(new_node, aux);
 				//cas où la liste ne contient qu'un noeud dans ce cas new_node devient la tail
 				L->tail=new_node;
 				increase_list_size(L);
@@ -293,7 +251,9 @@ void list_insert_after(struct list_t * L, void * data, struct list_node_t * node
 
 			} else {
 				set_predecessor(aux->successor, new_node);
+				set_successor(new_node, aux->successor);
 				set_successor(aux, new_node);
+				set_predecessor(new_node, aux);
 				increase_list_size(L);
 				trouve=1;
 			}
