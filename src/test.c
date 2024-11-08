@@ -938,6 +938,7 @@ void test_print_point() {
 
 }
 
+
 void test_load_segments() {
 	struct list_t * L = new_list();
 	L=load_segments("./data/input");
@@ -953,6 +954,14 @@ void test_load_segments() {
 	printf("\n");
 
 
+
+void test_print_segment() {
+	struct Point * p1 = new_point((struct Rational){2,3},(struct Rational){1,2});
+	struct Point * p2 = new_point((struct Rational){5,1},(struct Rational){4,5});
+	struct Segment * s = new_segment(p1,p2);
+	printf("[(2/3, 1/2);(5, 4/5)] -> ");
+	print_segment(s);
+	printf("\n");
 
 }
 
@@ -991,7 +1000,10 @@ void test_list() {
 void test_geometry() {
 	printf("=============================================== \n");
 	printf("-------------------Test de geometry:------------- \n");
+	printf("Test print point : :\n");
 	test_print_point();
+	printf("Test print segment : \n");
+	test_print_segment();
 }
 
 void test_fichier() {
