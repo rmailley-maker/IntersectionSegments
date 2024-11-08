@@ -9,6 +9,9 @@
 //Thomas
 struct Point * new_point(struct Rational x, struct Rational y) {
 	struct Point * p = (struct Point*)malloc(sizeof(struct Point));
+	if(p == NULL) {
+		return NULL;
+	}
 	p->x = x;
 	p->y = y;
 	return p;
@@ -17,7 +20,7 @@ struct Point * new_point(struct Rational x, struct Rational y) {
 //Thomas
 struct Rational get_x(const struct Point * p) {
 	assert(p);
-	// TODO
+	return p->x;
 }
 
 //Thomas
