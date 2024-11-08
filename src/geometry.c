@@ -85,7 +85,12 @@ void set_endpoint2(struct Segment * s, struct Point * new_endpoint) {
 //Thomas
 void print_segment(const void * s) {
 	assert(s);
-	// TODO
+	const struct Segment * segment = (const struct Segment*)s;
+	printf("[");
+	print_point(segment->endpoint1);
+	printf(";");
+	print_point(segment->endpoint2);
+	printf("]");
 }
 //Rudy
 int point_precedes(const void * p1, const void * p2) {
