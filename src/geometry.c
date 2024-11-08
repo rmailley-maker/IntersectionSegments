@@ -75,7 +75,7 @@ void free_segment(void * s) {
 //Rudy
 struct Point * get_endpoint1(const struct Segment * s) {
 	assert(s);
-	// TODO
+	return s->endpoint1;
 }
 //Rudy
 struct Point * get_endpoint2(const struct Segment * s) {
