@@ -16,8 +16,44 @@
 // point sur le membre endpoint2 de la struct Segment.
 //Rudy
 struct list_t * load_segments(const char * input_filename) {
-	// TODO
+
+	struct list_t *list = new_list();
+	int tab[8];
+	FILE *PtFichier = NULL;
+
+	PtFichier=fopen(input_filename, "r");
+	if(PtFichier==NULL) {
+		return NULL;
+	}
+
+	while (fscanf(PtFichier, "%d/%d,%d/%d %d/%d,%d/%d",
+				  &tab[0], &tab[1], &tab[2], &tab[3],
+				  &tab[4], &tab[5], &tab[6], &tab[7]) == 8) {
+
+		struct Rational x1 = {tab[0], tab[1]};
+		simplify(&x1);
+		struct Rational y1 = {tab[2], tab[3]};
+		simplify(&y1);
+		struct Rational x2 = {tab[4], tab[5]};
+		simplify(&x2);
+		struct Rational y2 = {tab[6], tab[7]};
+		simplify(&y2);
+
+
+		struct Point * endpoint1 = new_point(x1, y1);
+		struct Point * endpoint2 = new_point(x2, y2);
+
+		struct Segment *seg = new_segment(endpoint1, endpoint2);
+
+		list_insert_last(list, seg);
+				  }
+
+	fclose(PtFichier);
+	return list;
 }
+
+
+
 //Rudy
 void save_intersections(const char * output_filename, const struct list_t * intersections) {
 	// TODO

@@ -549,6 +549,8 @@ void test_list_swap_nodes_data() {
 
 }
 
+
+
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
 ///////////////////////////////////////////////////////////////////////
@@ -936,6 +938,23 @@ void test_print_point() {
 
 }
 
+
+void test_load_segments() {
+	struct list_t * L = new_list();
+	L=load_segments("./data/input");
+	printf("affichage attendu : [(1, 1);(4, 4)] <-> [(1, 5);(4, 2)] <-> [(5, 5);(6, 0)] <-> [(-1, 0);(0, 4)] <-> [(-1, 4);(3, 0)] <-> [(8, 1);(0, 5/2)] \n ");
+	printf("affichage obtenu : ");
+	view_list(L,print_segment);
+	printf("\n");
+
+	L=load_segments("./data/input_ui");
+	printf("affichage attendu : [(40, 40);(160, 160)] <-> [(40, 200);(160, 80)] <-> [(200, 200);(240, 0)] <-> [(-40, 0);(0, 160)] <-> [(-40, 160);(120, 0)] <-> [(320, 40);(0, 100)] \n ");
+	printf("affichage obtenu : ");
+	view_list(L,print_segment);
+	printf("\n");
+	
+}
+
 void test_print_segment() {
 	struct Point * p1 = new_point((struct Rational){2,3},(struct Rational){1,2});
 	struct Point * p2 = new_point((struct Rational){5,1},(struct Rational){4,5});
@@ -943,6 +962,7 @@ void test_print_segment() {
 	printf("[(2/3, 1/2);(5, 4/5)] -> ");
 	print_segment(s);
 	printf("\n");
+
 }
 
 int compare_point(struct Point * p1, struct Point * p2) {
@@ -1027,11 +1047,18 @@ void test_geometry() {
 	test_get_intersection_point();
 }
 
+void test_fichier() {
+	printf("================================================== \n");
+	printf("------------------Test gestion fichier---------------- : \n");
+	test_load_segments();
+}
+
 
 
 int main() {
 	test_rational();
 	test_list();
 	test_geometry();
+	test_fichier();
 	return 0;
 }
