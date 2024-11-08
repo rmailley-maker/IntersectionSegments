@@ -8,7 +8,10 @@
 #include "util.h"
 //Thomas
 struct Point * new_point(struct Rational x, struct Rational y) {
-	// TODO
+	struct Point * p = (struct Point*)malloc(sizeof(struct Point));
+	p->x = x;
+	p->y = y;
+	return p;
 }
 
 //Thomas
