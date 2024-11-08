@@ -80,7 +80,7 @@ struct Point * get_endpoint1(const struct Segment * s) {
 //Rudy
 struct Point * get_endpoint2(const struct Segment * s) {
 	assert(s);
-	// TODO
+	return s->endpoint2;
 }
 //Thomas
 void set_endpoint1(struct Segment * s, struct Point * new_endpoint) {
