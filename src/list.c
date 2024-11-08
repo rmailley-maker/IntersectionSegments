@@ -227,7 +227,6 @@ void delete_list(struct list_t * L, void (*freeData)(void *)) {
 		free(temp);
 	}
 	free(L);
-
 }
 
 //Thomas

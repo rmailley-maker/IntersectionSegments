@@ -14,10 +14,11 @@
 // de chaque segment à l'aide de la fonction point_precedes et enregistrer le point
 // qui précède sur le membre endpoint1 de la struct Segment, tandis que l'autre
 // point sur le membre endpoint2 de la struct Segment.
+//Rudy
 struct list_t * load_segments(const char * input_filename) {
 	// TODO
 }
-
+//Rudy
 void save_intersections(const char * output_filename, const struct list_t * intersections) {
 	// TODO
 }

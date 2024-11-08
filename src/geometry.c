@@ -6,78 +6,85 @@
 
 #include "rational.h"
 #include "util.h"
-
+//Thomas
 struct Point * new_point(struct Rational x, struct Rational y) {
 	// TODO
 }
 
+//Thomas
 struct Rational get_x(const struct Point * p) {
 	assert(p);
 	// TODO
 }
 
+//Thomas
 struct Rational get_y(const struct Point * p) {
 	assert(p);
 	// TODO
 }
 
+//Rudy
 void set_x(struct Point * p, struct Rational new_x) {
 	assert(p);
 	// TODO
 }
 
+
+//Rudy
 void set_y(struct Point * p, struct Rational new_y) {
 	assert(p);
 	// TODO
 }
 
+//Rudy
 void print_point(const void * p) {
 	assert(p);
 	// TODO
 }
 
+//Rudy
 struct Segment * new_segment(struct Point * endpoint1, struct Point * endpoint2) {
 	// TODO
 }
-
+//Thomas
 void free_segment(void * s) {
 	assert(s);
 	// TODO
 }
-
+//Rudy
 struct Point * get_endpoint1(const struct Segment * s) {
 	assert(s);
 	// TODO
 }
-
+//Rudy
 struct Point * get_endpoint2(const struct Segment * s) {
 	assert(s);
 	// TODO
 }
-
+//Thomas
 void set_endpoint1(struct Segment * s, struct Point * new_endpoint) {
 	assert(s);
 	assert(new_endpoint);
 	// TODO
 }
-
+//Thomas
 void set_endpoint2(struct Segment * s, struct Point * new_endpoint) {
 	assert(s);
 	assert(new_endpoint);
 	// TODO
 }
-
+//Thomas
 void print_segment(const void * s) {
 	assert(s);
 	// TODO
 }
-
+//Rudy
 int point_precedes(const void * p1, const void * p2) {
 	assert(p1);
 	assert(p2);
 	// TODO
 }
-
+//Thomas
 int segment_precedes(const struct Segment * s1, const struct Segment * s2, struct Rational x0) {
 	assert(s1);
 	assert(s2);
@@ -100,6 +107,7 @@ int segment_precedes(const struct Segment * s1, const struct Segment * s2, struc
  * 1 si \p q se trouve dans le sens horaire (clockwise) par rapport au segment [\p p, \p r ],
  * -1 si \p q se trouve dans le sens anti-horaire (counterclockwise) par rapport au segment [\p p, \p r ].
  */
+//Rudy
 static int get_orientation(const struct Point * p, const struct Point * q, const struct Point * r) {
 	assert(p);
 	assert(q);
@@ -135,6 +143,7 @@ static int get_orientation(const struct Point * p, const struct Point * q, const
  * @param[in] r
  * @return 1 si \p q est inclus dans le carré définit par les points \p p et \p r , sinon 0.
  */
+//Thomas
 static int is_included(const struct Point * p, const struct Point * q, const struct Point * r) {
 	assert(p);
 	assert(q);
@@ -144,7 +153,7 @@ static int is_included(const struct Point * p, const struct Point * q, const str
 			return 1;
 	return 0;
 }
-
+//Thomas
 int do_intersect(const struct Segment * s1, const struct Segment * s2) {
 	assert(s1);
 	assert(s2);
@@ -181,7 +190,7 @@ int do_intersect(const struct Segment * s1, const struct Segment * s2) {
 
 	return 0; // Doesn't fall in any of the above cases
 }
-
+//Thomas
 struct Point * get_intersection_point(const struct Segment * s1, const struct Segment * s2) {
 	assert(s1);
 	assert(s2);
