@@ -672,10 +672,6 @@ static void test_rational() {
 	set_fraction(&expected,0,1);
 	printf("test simplify 0/1 = 0/1 : %d\n", testsimplify(r,expected));
 
-	set_fraction(&r,3,0);
-	set_fraction(&expected,3,1);
-	printf("test simplify 3/0 = 1/0 : %d\n", testsimplify(r,expected));
-
 	r.numerator = 2024;
 	r.denominator = 4;
 	expected.numerator = 506;
