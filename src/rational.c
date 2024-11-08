@@ -15,11 +15,13 @@ long long get_denominator(struct Rational r) {
 }
 
 void set_numerator(struct Rational * r, long long new_numerator) {
+	assert(r);
 	r->numerator = new_numerator;
 	simplify(r);
 }
 
 void set_denominator(struct Rational * r, long long new_denominator) {
+	assert(r);
 	r->denominator = new_denominator;
 	simplify(r);
 }
@@ -49,6 +51,7 @@ static long long gcd(long long a, long long b) {
 }
 
 void simplify(struct Rational * r) {
+	assert(r);
 	if(r->denominator == 0) {
 		ShowMessage("Erreur : division par 0 interdite", 0);
 	}
