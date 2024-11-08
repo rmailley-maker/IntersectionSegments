@@ -952,8 +952,7 @@ void test_load_segments() {
 	printf("affichage obtenu : ");
 	view_list(L,print_segment);
 	printf("\n");
-
-
+}
 
 void test_print_segment() {
 	struct Point * p1 = new_point((struct Rational){2,3},(struct Rational){1,2});
