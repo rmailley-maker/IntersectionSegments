@@ -945,6 +945,45 @@ void test_print_segment() {
 	printf("\n");
 }
 
+int compare_point(struct Point * p1, struct Point * p2) {
+	return eq(p1->x, p2->x) && eq(p1->y, p2->y);
+}
+
+void test_get_intersection_point() {
+
+	//Cas où il y a point d'intersection
+	struct Point * s1Begin = new_point((struct Rational){2,1},(struct Rational){2,1});
+	struct Point * s1End = new_point((struct Rational){4,1}, (struct Rational){4,1});
+
+	struct Segment * s1 = new_segment(s1Begin,s1End);
+
+	struct Point * s2Begin = new_point((struct Rational){4,1}, (struct Rational){2,1});
+	struct Point * s2End = new_point((struct Rational){2,1}, (struct Rational){4,1});
+
+	struct Segment * s2 = new_segment(s2Begin,s2End);
+
+	struct Point * expectedPoint = new_point((struct Rational){3,1}, (struct Rational){3,1});
+
+	struct Point * actualPoint = get_intersection_point(s1,s2);
+
+	if(actualPoint == NULL || !compare_point(expectedPoint,actualPoint)) {
+		printf("Problème de intersection de [(2,2);(4,4)] et [(4,2),(2,4)]");
+	}
+
+	//Cas où il n'y a pas de point d'intersection
+	set_x(s2Begin,(struct Rational){3,1});
+	set_y(s2End,(struct Rational){3,1});
+	set_x(s2Begin,(struct Rational){6,1});
+	set_y(s2End,(struct Rational){6,1});
+
+	actualPoint = get_intersection_point(s1,s2);
+
+	if(actualPoint != NULL) {
+		printf("Problème de intersection de [(0,0);(2,2)] et [(3,3);(6,6)]");
+	}
+
+}
+
 void test_list() {
 	printf("\n");
 	printf("=============================================== \n");
@@ -984,6 +1023,8 @@ void test_geometry() {
 	test_print_point();
 	printf("Test print segment : \n");
 	test_print_segment();
+	printf("Test get_intersection_point (affiche problème) : \n");
+	test_get_intersection_point();
 }
 
 
