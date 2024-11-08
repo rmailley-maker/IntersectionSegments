@@ -46,6 +46,11 @@ void set_y(struct Point * p, struct Rational new_y) {
 //Rudy
 void print_point(const void * p) {
 	assert(p);
+	printf("(");
+	print_rational(get_x(p));
+	printf(", ");
+	print_rational(get_y(p));
+	printf(")");
 
 }
 

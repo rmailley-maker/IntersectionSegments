@@ -907,6 +907,35 @@ int test_set_list_size() {
 	return get_list_size(L) == 100;
 }
 
+//procédures test geometry
+void test_print_point() {
+	struct Rational r = {1,2};
+	struct Rational r1= {2,3};
+	struct Point *p=new_point(r,r1);
+	printf("affichage attendu : (1/2, 2/3) \n");
+	printf("affichage obtenu : ");
+	print_point(p);
+	printf("\n");
+
+
+	set_numerator(&r, 6);
+	set_denominator(&r, 2);
+	simplify(&r);
+
+	set_numerator(&r1, 7);
+	set_denominator(&r1, 1);
+	simplify(&r1);
+
+	set_x(p,r);
+	set_y(p,r1);
+
+	printf("affichage attendu : (3, 7) \n");
+	printf("affichage obtenu : ");
+	print_point(p);
+	printf("\n");
+
+}
+
 void test_list() {
 	printf("\n");
 	printf("=============================================== \n");
@@ -939,10 +968,17 @@ void test_list() {
 	test_list_swap_nodes_data();
 }
 
+void test_geometry() {
+	printf("=============================================== \n");
+	printf("-------------------Test de geometry:------------- \n");
+	test_print_point();
+}
+
 
 
 int main() {
 	test_rational();
 	test_list();
+	test_geometry();
 	return 0;
 }

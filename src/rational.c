@@ -17,13 +17,11 @@ long long get_denominator(struct Rational r) {
 void set_numerator(struct Rational * r, long long new_numerator) {
 	assert(r);
 	r->numerator = new_numerator;
-	simplify(r);
 }
 
 void set_denominator(struct Rational * r, long long new_denominator) {
 	assert(r);
 	r->denominator = new_denominator;
-	simplify(r);
 }
 
 
@@ -148,8 +146,8 @@ struct Rational rmin(struct Rational a, struct Rational b) {
 
 void print_rational(struct Rational r) {
 	if(r.denominator==1)
-		printf("%lld\n", r.numerator);
+		printf("%lld", r.numerator);
 	else
-		printf("%lld/%lld\n", r.numerator, r.denominator);
+		printf("%lld/%lld", r.numerator, r.denominator);
 
 }
