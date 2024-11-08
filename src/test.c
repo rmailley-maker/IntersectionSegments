@@ -936,6 +936,14 @@ void test_print_point() {
 
 }
 
+void test_print_segment() {
+	struct Point * p1 = new_point({2,3},{1,2});
+	struct Point * p2 = new_point({5,1},{4,5});
+	struct Segment * s = new_segment(p1,p2);
+	printf("[(2/3,1/2);(5,4/5)] -> ");
+	print_segment(s);
+}
+
 void test_list() {
 	printf("\n");
 	printf("=============================================== \n");
@@ -971,7 +979,10 @@ void test_list() {
 void test_geometry() {
 	printf("=============================================== \n");
 	printf("-------------------Test de geometry:------------- \n");
+	printf("Test print point : ");
 	test_print_point();
+	printf("Test print segment");
+	test_print_segment();
 }
 
 
