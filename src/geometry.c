@@ -32,25 +32,21 @@ struct Rational get_y(const struct Point * p) {
 
 //Rudy
 void set_x(struct Point * p, struct Rational new_x) {
-	if(p==NULL) {
-		return;
-	}
+	assert(p);
 	p->x=new_x;
 }
 
 
 //Rudy
 void set_y(struct Point * p, struct Rational new_y) {
-	if(p==NULL) {
-		return;
-	}
+	assert(p);
 	p->y=new_y;
 }
 
 //Rudy
 void print_point(const void * p) {
 	assert(p);
-	// TODO
+
 }
 
 //Rudy
