@@ -916,9 +916,10 @@ void test_save_intersections() {
 			currentL=currentL->successor;
 			currentListLecture=currentListLecture->successor;
 		}
-		printf("probleme");
+		else {
+			printf("probleme");
+		}
 	}
-
 
 }
 
