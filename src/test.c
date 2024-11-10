@@ -952,7 +952,7 @@ void test_load_segments() {
 	printf("affichage obtenu : ");
 	view_list(L,print_segment);
 	printf("\n");
-	
+
 }
 
 void test_print_segment() {
