@@ -26,7 +26,7 @@ struct list_t * load_segments(const char * input_filename) {
 		return NULL;
 	}
 
-	while (fscanf(PtFichier, "%d/%d,%d/%d %d/%d,%d/%d",
+	while (fscanf(PtFichier, "%lld/%lld,%lld/%lld %lld/%lld,%lld/%lld",
 				  &tab[0], &tab[1], &tab[2], &tab[3],
 				  &tab[4], &tab[5], &tab[6], &tab[7]) == 8) {
 
@@ -56,7 +56,24 @@ struct list_t * load_segments(const char * input_filename) {
 
 //Rudy
 void save_intersections(const char * output_filename, const struct list_t * intersections) {
-	// TODO
+	const struct list_node_t *current=get_list_head(intersections);
+	FILE *PtFichier = NULL;
+
+	PtFichier=fopen(output_filename, "w");
+	if(PtFichier==NULL) {
+		return;
+	}
+
+	while(current!=NULL) {
+		//Je caste 'data' vers un pointeur de Point
+		const struct Point *currentPoint = (struct Point *)current->data;
+		const struct Rational x=currentPoint->x;
+		const struct Rational y=currentPoint->y;
+		fprintf(PtFichier,"%lld/%lld,%lld/%lld \n", x.numerator, x.denominator, y.numerator, y.denominator );
+		current=current->successor;
+	}
+	fclose(PtFichier);
+
 }
 
 struct list_t * all_pairs(const struct list_t * segments) {

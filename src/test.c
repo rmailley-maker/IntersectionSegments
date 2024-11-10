@@ -864,6 +864,64 @@ void test_load_segments() {
 
 }
 
+void test_save_intersections() {
+	struct list_t * L = new_list();
+
+	const struct Rational x1={1,1};
+	const struct Rational y1={1,2};
+	const struct Rational x2={2,3};
+	const struct Rational y2={5,3};
+	const struct Rational x3={3,4};
+	const struct Rational y3={5,4};
+
+	struct Point * p1=new_point(x1,y1);
+	struct Point *p2=new_point(x2,y2);
+	struct Point *p3=new_point(x3,y3);
+
+	list_insert_last(L,p1);
+	list_insert_last(L,p2);
+	list_insert_last(L,p3);
+
+	save_intersections("./data_test/output.txt",L);
+
+
+	struct list_t *listLecture = new_list();
+	int tab[4];
+	FILE *PtFichier = NULL;
+
+	PtFichier=fopen("./data_test/output.txt", "r");
+
+	while (fscanf(PtFichier, "%lld/%lld,%lld/%lld",
+				  &tab[0], &tab[1], &tab[2], &tab[3]) == 4) {
+
+		struct Rational x1 = {tab[0], tab[1]};
+		simplify(&x1);
+		struct Rational y1 = {tab[2], tab[3]};
+		simplify(&y1);
+
+		struct Point *p1 = new_point(x1, y1);
+
+		list_insert_last(listLecture, p1);
+				  }
+
+	fclose(PtFichier);
+
+	struct list_node_t * currentL=L->head;;
+	struct list_node_t * currentListLecture=L->head;
+
+	while (currentL!=NULL && currentListLecture!=NULL) {
+		const struct Point *pL = (struct Point *)currentL->data;
+		const struct Point *pListeLecture= (struct Point *)currentListLecture->data;
+		if(eq(pL->x, pListeLecture->x ) && eq(pL->y, pListeLecture->y)) {
+			currentL=currentL->successor;
+			currentListLecture=currentListLecture->successor;
+		}
+		printf("probleme");
+	}
+
+
+}
+
 void test_print_segment() {
 	struct Point * p1 = new_point((struct Rational){2,3},(struct Rational){1,2});
 	struct Point * p2 = new_point((struct Rational){5,1},(struct Rational){4,5});
@@ -955,7 +1013,10 @@ void test_geometry() {
 void test_fichier() {
 	printf("================================================== \n");
 	printf("------------------Test gestion fichier---------------- : \n");
+	printf("Test load_segments \n");
 	test_load_segments();
+	printf("Test save_intersections (affiche probleme) \n");
+	test_save_intersections();
 }
 
 
