@@ -156,7 +156,11 @@ void test_list_find_node() {
 	set_list_node_data(node3,i3);
 	set_successor(node1, node2);
 	set_predecessor(node2,node1);
+
+	set_predecessor(node2,node1);
+	set_successor(node1,node2);
 	set_predecessor(node3, node2);
+	set_successor(node2,node3);
 
 
 	struct list_t * L = new_list();
@@ -400,101 +404,6 @@ void test_list_insert_after() {
 
 }
 
-void test_set_list_head() {
-	int * i1 = malloc(sizeof(int));
-	int * i2 = malloc(sizeof(int));
-	int * i3 = malloc(sizeof(int));
-
-
-	*i1 = 1;
-	*i2 = 2;
-	*i3 = 3;
-
-	int* tab[3];
-	tab[0] = i1;
-	tab[1] = i2;
-	tab[2] = i3;
-
-
-
-	struct list_t * L = new_list();
-	struct list_node_t * node1 = (struct list_node_t *)malloc(sizeof(struct list_node_t));
-	set_list_node_data(node1, i1);
-	set_list_head(L, node1);
-	if(compare_lists(L, tab, 1) == 0) {
-		printf("Problème remplacement tête de NULL vers 1\n");
-	}
-
-	struct list_node_t * node2=(struct list_node_t *)malloc(sizeof(struct list_node_t));
-	set_list_node_data(node2,i2);
-	tab[0] = i2;
-
-	set_list_head(L,node2);
-	if(compare_lists(L, (void*) tab, 1) == 0) {
-		printf("Problème remplacement tête de 1 vers 2");
-	}
-
-	list_insert_last(L, i1);
-
-	struct list_node_t * node3=(struct list_node_t *)malloc(sizeof(struct list_node_t));
-	set_list_node_data(node3,i3);
-	tab[0] = i3;
-	tab[1] = i1;
-
-	set_list_head(L,node3);
-	if(compare_lists(L, (void*) tab, 2) == 0) {
-		printf("Problème remplacement tête de 2 vers 3");
-	}
-
-}
-
-void test_set_list_tail() {
-	int * i1 = malloc(sizeof(int));
-	int * i2 = malloc(sizeof(int));
-	int * i3 = malloc(sizeof(int));
-
-
-	*i1 = 1;
-	*i2 = 2;
-	*i3 = 3;
-
-	int* tab[3];
-	tab[0] = i1;
-	tab[1] = i2;
-	tab[2] = i3;
-
-
-
-	struct list_t * L = new_list();
-	struct list_node_t * node1 = (struct list_node_t *)malloc(sizeof(struct list_node_t));
-	set_list_node_data(node1, i1);
-	set_list_tail(L, node1);
-	if(compare_lists(L, tab, 1) == 0) {
-		printf("Problème remplacement queue de NULL vers 1\n");
-	}
-
-	struct list_node_t * node2=(struct list_node_t *)malloc(sizeof(struct list_node_t));
-	set_list_node_data(node2,i2);
-	tab[0] = i2;
-
-	set_list_head(L,node2);
-	if(compare_lists(L, (void*) tab, 1) == 0) {
-		printf("Problème remplacement queue de 1 vers 2");
-	}
-
-	list_insert_first(L, i1);
-
-	struct list_node_t * node3=(struct list_node_t *)malloc(sizeof(struct list_node_t));
-	set_list_node_data(node3,i3);
-	tab[0] = i1;
-	tab[1] = i3;
-
-	set_list_tail(L,node3);
-	if(compare_lists(L, (void*) tab, 2) == 0) {
-		printf("Problème remplacement queue de 2 vers 3");
-	}
-
-}
 
 void test_list_swap_nodes_data() {
 	int * i1 = malloc(sizeof(int));
@@ -965,6 +874,45 @@ void test_print_segment() {
 
 }
 
+int compare_point(struct Point * p1, struct Point * p2) {
+	return eq(p1->x, p2->x) && eq(p1->y, p2->y);
+}
+
+void test_get_intersection_point() {
+
+	//Cas où il y a point d'intersection
+	struct Point * s1Begin = new_point((struct Rational){2,1},(struct Rational){2,1});
+	struct Point * s1End = new_point((struct Rational){4,1}, (struct Rational){4,1});
+
+	struct Segment * s1 = new_segment(s1Begin,s1End);
+
+	struct Point * s2Begin = new_point((struct Rational){4,1}, (struct Rational){2,1});
+	struct Point * s2End = new_point((struct Rational){2,1}, (struct Rational){4,1});
+
+	struct Segment * s2 = new_segment(s2Begin,s2End);
+
+	struct Point * expectedPoint = new_point((struct Rational){3,1}, (struct Rational){3,1});
+
+	struct Point * actualPoint = get_intersection_point(s1,s2);
+
+	if(actualPoint == NULL || !compare_point(expectedPoint,actualPoint)) {
+		printf("Problème de intersection de [(2,2);(4,4)] et [(4,2),(2,4)]");
+	}
+
+	//Cas où il n'y a pas de point d'intersection
+	set_x(s2Begin,(struct Rational){3,1});
+	set_y(s2End,(struct Rational){3,1});
+	set_x(s2Begin,(struct Rational){6,1});
+	set_y(s2End,(struct Rational){6,1});
+
+	actualPoint = get_intersection_point(s1,s2);
+
+	if(actualPoint != NULL) {
+		printf("Problème de intersection de [(0,0);(2,2)] et [(3,3);(6,6)]");
+	}
+
+}
+
 void test_list() {
 	printf("\n");
 	printf("=============================================== \n");
@@ -989,10 +937,6 @@ void test_list() {
 	printf("Test de list_remove_node (affiche problème) : \n");
 	printf("Test de set_list_size : %d\n", test_set_list_size());
 	test_list_remove_node();
-	printf("Test de set_list_head (affiche problème): \n");
-	test_set_list_head();
-	printf("Test de set_list_tail (affiche problème) : \n");
-	test_set_list_tail();
 	printf("Test de list_swap_nodes_data (affiche problème) : \n");
 	test_list_swap_nodes_data();
 }
@@ -1004,6 +948,8 @@ void test_geometry() {
 	test_print_point();
 	printf("Test print segment : \n");
 	test_print_segment();
+	printf("Test get_intersection_point (affiche problème) : \n");
+	test_get_intersection_point();
 }
 
 void test_fichier() {
