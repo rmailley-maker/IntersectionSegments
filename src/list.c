@@ -212,12 +212,12 @@ void list_insert_last(struct list_t * L, void * data) {
 //Fonction ajouté par Thomas
 int list_contains(struct list_t *L, struct list_node_t *node) {
 
-	struct list_node_t *current = L->head;
+	struct list_node_t *current = get_list_head(L);
 	while(current != NULL) {
 		if(current == node) {
 			return 1;
 		}
-		current = current->successor;
+		current = get_successor(current);
 	}
 	return 0;
 
