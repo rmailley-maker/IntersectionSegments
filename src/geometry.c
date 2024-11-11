@@ -68,8 +68,8 @@ struct Segment * new_segment(struct Point * endpoint1, struct Point * endpoint2)
 //Thomas
 void free_segment(void * s) {
 	assert(s);
-	free(((struct Segment*)s)->endpoint1);
-	free(((struct Segment*)s)->endpoint2);
+	free(get_endpoint1((struct Segment*)s));
+	free(get_endpoint2((struct Segment*)s));
 	free(s);
 }
 //Rudy
