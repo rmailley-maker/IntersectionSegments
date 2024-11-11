@@ -182,13 +182,13 @@ void list_insert_first(struct list_t * L, void * data) {
 	assert(L);
 	struct list_node_t * new_node = new_list_node(data);
 	if(L->head == NULL) {
-		L->head = new_node;
-		L->tail = new_node;
+		set_list_head(L,new_node);
+		set_list_tail(L,new_node);
 	}
 	else {
-		set_successor(new_node, L->head);
-		set_predecessor(L->head, new_node);
-		L->head = new_node;
+		set_successor(new_node, get_list_head(L));
+		set_predecessor(get_list_head(L), new_node);
+		set_list_head(L,new_node);
 	}
 	increase_list_size(L);
 }
