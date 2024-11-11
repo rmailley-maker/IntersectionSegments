@@ -93,8 +93,8 @@ int neq(struct Rational a, struct Rational b) {
 // Pensez à simplifier le résultat.
 struct Rational radd(struct Rational a, struct Rational b) {
 	struct Rational r={1,1};
-	set_numerator(&r, b.numerator*a.denominator+a.numerator*b.denominator);
-	set_denominator(&r, b.denominator*a.denominator);
+	set_numerator(&r, get_numerator(b)*get_denominator(a)+get_numerator(a)*get_denominator(b));
+	set_denominator(&r, get_denominator(b)*get_denominator(a));
 	simplify(&r);
 	return r;
 }
