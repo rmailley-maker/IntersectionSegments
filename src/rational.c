@@ -111,8 +111,8 @@ struct Rational rsub(struct Rational a, struct Rational b) {
 // Pensez à simplifier le résultat.
 struct Rational rmul(struct Rational a, struct Rational b) {
 	struct Rational r={1,1};
-	set_numerator(&r,b.numerator*a.numerator);
-	set_denominator(&r, b.denominator*a.denominator);
+	set_numerator(&r,get_numerator(b)*get_numerator(a));
+	set_denominator(&r, get_denominator(b)*get_denominator(a));
 	simplify(&r);
 	return r;
 }
