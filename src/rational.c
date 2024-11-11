@@ -84,7 +84,7 @@ int lte(struct Rational a, struct Rational b) {
 
 //à faire
 int eq(struct Rational a, struct Rational b) {
-	return a.numerator*b.denominator==a.denominator*b.numerator;
+	return get_numerator(a)*get_denominator(b)==get_numerator(b)*get_denominator(a);
 
 }
 
