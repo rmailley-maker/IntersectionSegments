@@ -99,9 +99,9 @@ void print_segment(const void * s) {
 	assert(s);
 	const struct Segment * segment = (const struct Segment*)s;
 	printf("[");
-	print_point(segment->endpoint1);
+	print_point(get_endpoint1(segment));
 	printf(";");
-	print_point(segment->endpoint2);
+	print_point(get_endpoint2(segment));
 	printf("]");
 }
 //Rudy
