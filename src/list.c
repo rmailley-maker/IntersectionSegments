@@ -181,7 +181,7 @@ void view_list(const struct list_t * L, void (*viewData)(const void *)) {
 void list_insert_first(struct list_t * L, void * data) {
 	assert(L);
 	struct list_node_t * new_node = new_list_node(data);
-	if(L->head == NULL) {
+	if(get_list_head(L)== NULL) {
 		set_list_head(L,new_node);
 		set_list_tail(L,new_node);
 	}
@@ -197,14 +197,14 @@ void list_insert_first(struct list_t * L, void * data) {
 void list_insert_last(struct list_t * L, void * data) {
 	assert(L);
 	struct list_node_t * new_node = new_list_node(data);
-	if(L->tail == NULL) {
-		L->tail = new_node;
-		L->head = new_node;
+	if(get_list_tail(L) == NULL) {
+		set_list_tail(L,new_node);
+		set_list_head(L,new_node);
 	}
 	else {
-		set_predecessor(new_node, L->tail);
-		set_successor(L->tail,new_node);
-		L->tail = new_node;
+		set_predecessor(new_node, get_list_tail(L));
+		set_successor(get_list_tail(L),new_node);
+		set_list_tail(L,new_node);
 	}
 	increase_list_size(L);
 }
