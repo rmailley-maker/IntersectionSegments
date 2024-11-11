@@ -118,7 +118,7 @@ struct Rational rmul(struct Rational a, struct Rational b) {
 }
 
 struct Rational inverse(struct Rational a) {
-	struct Rational res = {a.denominator,a.numerator};
+	struct Rational res = {get_denominator(a),get_numerator(a)};
 	simplify(&res);
 	return res;
 }
