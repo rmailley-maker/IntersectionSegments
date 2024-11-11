@@ -145,9 +145,9 @@ struct Rational rmin(struct Rational a, struct Rational b) {
 }
 
 void print_rational(struct Rational r) {
-	if(r.denominator==1)
-		printf("%lld", r.numerator);
+	if(get_denominator(r)==1)
+		printf("%lld", get_numerator(r));
 	else
-		printf("%lld/%lld", r.numerator, r.denominator);
+		printf("%lld/%lld", get_numerator(r), get_denominator(r));
 
 }
