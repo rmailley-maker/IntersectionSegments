@@ -12,8 +12,8 @@ struct Point * new_point(struct Rational x, struct Rational y) {
 	if(p == NULL) {
 		return NULL;
 	}
-	p->x = x;
-	p->y = y;
+	set_x(p,x);
+	set_y(p,y);
 	return p;
 }
 
