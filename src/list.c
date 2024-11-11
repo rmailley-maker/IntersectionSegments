@@ -271,15 +271,15 @@ void * list_remove_first(struct list_t * L) {
 		return NULL;
 	}
 
-	struct list_node_t * head = L->head; //On garde l'ancienne tête pour la free plus tard
-	void * data = head->data; //On garde la donnée de l'ancienne tête pour pouvoir la return après avoir free la tête
+	struct list_node_t * head = get_list_head(L); //On garde l'ancienne tête pour la free plus tard
+	void * data = get_list_node_data(head); //On garde la donnée de l'ancienne tête pour pouvoir la return après avoir free la tête
 
-	if(head->successor != NULL) { //Cas liste à + d'1 élément
-		L->head = head->successor;
-		L->head->predecessor = NULL;
+	if(get_successor(head) != NULL) { //Cas liste à + d'1 élément
+		set_list_head(L,get_successor(head));
+		set_predecessor(get_list_head(L), NULL);
 	} else { //Cas liste à 1 element
-		L->head = NULL;
-		L->tail = NULL;
+		set_list_head(L,NULL);
+		set_list_tail(L,NULL);
 	}
 
 	decrease_list_size(L);
