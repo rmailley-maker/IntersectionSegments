@@ -101,8 +101,8 @@ struct Rational radd(struct Rational a, struct Rational b) {
 
 // Pensez à simplifier le résultat.
 struct Rational rsub(struct Rational a, struct Rational b) {
-	long long newNum = a.numerator * b.denominator - a.denominator * b.numerator;
-	long long newDen = a.denominator * b.denominator;
+	long long newNum = get_numerator(a) * get_denominator(b) - get_denominator(a) * get_numerator(b);
+	long long newDen = get_denominator(a)*get_denominator(b);
 	struct Rational res = {newNum,newDen};
 	simplify(&res);
 	return res;
