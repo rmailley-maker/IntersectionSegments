@@ -336,20 +336,20 @@ void * list_remove_node(struct list_t * L, struct list_node_t * node) {
 		return NULL;
 	}
 
-	if(node->predecessor == NULL) { //Si on supprime le premier élément de la liste chaînée
+	if(get_predecessor(node) == NULL) { //Si on supprime le premier élément de la liste chaînée
 		return list_remove_first(L); //Autant utiliser la fonction appropriée pour ça au lieu de la réecrire
 	}
 
-	if(node->successor == NULL) { //Même raisonnement pour le dernier élément de la liste
+	if(get_successor(node) == NULL) { //Même raisonnement pour le dernier élément de la liste
 		return list_remove_last(L);
 	}
 
 	//On relie le prédecesseur et le successeur de node entre eux
-	node->predecessor->successor = node->successor;
-	node->successor->predecessor = node->predecessor;
+	set_successor(get_predecessor(node), get_successor(node));
+	set_predecessor(get_successor(node), get_predecessor(node));
 
 	decrease_list_size(L);
-	void* data = node->data;
+	void* data = get_list_node_data(node);
 	free(node);
 	return data;
 }
