@@ -216,6 +216,25 @@ int do_intersect(const struct Segment * s1, const struct Segment * s2) {
 
 	return 0; // Doesn't fall in any of the above cases
 }
+
+struct Rational calculate_director_coeff(const struct Segment * s) {
+	struct Rational num = rsub(get_y(get_endpoint2(s)),get_y(get_endpoint1(s)));
+
+	struct Rational denom = rsub(get_x(get_endpoint2(s)),get_x(get_endpoint1(s)));
+
+	return rdiv(num,denom);
+}
+
+struct Rational calculate_y_intercept(const struct Segment *s, struct Rational director_coeff) {
+	return rsub(get_x(get_endpoint1(s)),rmul(get_y(get_endpoint1(s)), director_coeff));
+}
+
+struct Point* calculate_intersection(struct Rational director_coeff_S1, struct Rational director_coeff_S2,struct Rational y_intercept_S1, struct Rational y_intercept_S2) {
+	struct Rational newPointX = rdiv(rsub(y_intercept_S2,y_intercept_S1), rsub(director_coeff_S1,director_coeff_S2));
+	struct Rational newPointY = radd(rmul(director_coeff_S1,newPointX), y_intercept_S1);
+	return new_point(newPointX,newPointY);
+}
+
 //Thomas
 struct Point * get_intersection_point(const struct Segment * s1, const struct Segment * s2) {
 	assert(s1);
@@ -224,27 +243,13 @@ struct Point * get_intersection_point(const struct Segment * s1, const struct Se
 	if(hasIntersectionPoint == 0 || hasIntersectionPoint == 2) {
 		return NULL;
 	}
+	struct Rational director_coeff_S1 = calculate_director_coeff(s1);
+	struct Rational director_coeff_S2 = calculate_director_coeff(s2);
 
-	struct Rational num = rsub(get_y(get_endpoint2(s1)),get_y(get_endpoint1(s1)));
+	struct Rational y_intercept_S1 = calculate_y_intercept(s1, director_coeff_S1);
+	struct Rational y_intercept_S2 = calculate_y_intercept(s2, director_coeff_S2);
 
-	struct Rational denom = rsub(get_x(get_endpoint2(s1)),get_x(get_endpoint1(s1)));
-
-	struct Rational coeffDirecteurS1 = rdiv(num,denom);
-
-	num = rsub(get_y(get_endpoint2(s2)),get_y(get_endpoint1(s2)));
-	denom = rsub(get_x(get_endpoint2(s2)),get_x(get_endpoint1(s2)));
-
-	struct Rational coeffDirecteurS2 = rdiv(num,denom);
-
-
-	/*Pour trouver l'ordonne à l'origine1, on décale x jusqu'à 0 par pas de 1, et donc pour que y suivent, on
-	fait y - coeffDirecteur*x*/
-	struct Rational ordonneeOrigine1 = rsub(get_x(s1->endpoint1),rmul(get_y(s1->endpoint1), coeffDirecteurS1));
-	struct Rational ordonneeOrigine2 = rsub(get_x(s2->endpoint1),rmul(get_y(s2->endpoint1), coeffDirecteurS2));
-
-	struct Rational newPointX = rdiv(rsub(ordonneeOrigine2,ordonneeOrigine1), rsub(coeffDirecteurS1,coeffDirecteurS2));
-	struct Rational newPointY = radd(rmul(coeffDirecteurS1,newPointX), ordonneeOrigine1);
-
-	return new_point(newPointX,newPointY);
+	return calculate_intersection(director_coeff_S1,director_coeff_S2,y_intercept_S1,y_intercept_S2);
 
 }
+
