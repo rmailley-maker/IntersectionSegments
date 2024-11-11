@@ -67,10 +67,10 @@ void save_intersections(const char * output_filename, const struct list_t * inte
 	while(current!=NULL) {
 		//Je caste 'data' vers un pointeur de Point
 		const struct Point *currentPoint = (struct Point *)current->data;
-		const struct Rational x=currentPoint->x;
-		const struct Rational y=currentPoint->y;
-		fprintf(PtFichier,"%lld/%lld,%lld/%lld \n", x.numerator, x.denominator, y.numerator, y.denominator );
-		current=current->successor;
+		const struct Rational x=get_x(currentPoint);
+		const struct Rational y=get_y(currentPoint);
+		fprintf(PtFichier,"%lld/%lld,%lld/%lld \n", get_numerator(x), get_denominator(x), get_numerator(y), get_denominator(y) );
+		current=get_successor(current);
 	}
 	fclose(PtFichier);
 

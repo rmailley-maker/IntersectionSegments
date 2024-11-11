@@ -142,9 +142,9 @@ void set_list_tail(struct list_t * L, struct list_node_t * new_tail) {
 //Rudy
 void delete_list(struct list_t * L, void (*freeData)(void *)) {
 	assert(L);
-	while(L->head != NULL) {
-		struct list_node_t * temp = L->head;
-		L->head = L->head->successor;
+	while(get_list_head(L) != NULL) {
+		struct list_node_t * temp = get_list_head(L);
+		set_list_head(L,get_successor(get_list_head(L)));
 		if(freeData!=NULL) {
 			freeData(temp->data);
 		}
