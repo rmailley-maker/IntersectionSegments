@@ -75,16 +75,16 @@ int lt(struct Rational a, struct Rational b) {
 
 //à faire
 int gte(struct Rational a, struct Rational b) {
-	return(a.numerator*b.denominator>=b.numerator*a.denominator);
+	return(get_numerator(a)*get_denominator(b)>=get_numerator(b)*get_denominator(a));
 }
 
 int lte(struct Rational a, struct Rational b) {
-	return rsub(a,b).numerator <= 0;
+	return get_numerator(rsub(a,b)) <= 0;
 }
 
 //à faire
 int eq(struct Rational a, struct Rational b) {
-	return a.numerator*b.denominator==a.denominator*b.numerator;
+	return get_numerator(a)*get_denominator(b)==get_numerator(b)*get_denominator(a);
 
 }
 
