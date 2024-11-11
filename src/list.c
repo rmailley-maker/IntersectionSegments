@@ -363,7 +363,7 @@ struct list_node_t * list_find_node(struct list_t * L, void * data) {
 		if(get_list_node_data(aux)==data) {
 			return aux;
 		}
-		aux = aux->successor;
+		aux = get_successor(aux);
 	}
 	return NULL;
 
