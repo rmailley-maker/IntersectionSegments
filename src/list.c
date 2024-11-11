@@ -297,15 +297,15 @@ void * list_remove_last(struct list_t * L) {
 		return NULL;
 	}
 
-	struct list_node_t * tail = L->tail; //on garde l'ancienne queue pour la free plus tard
-	void *data = tail->data; //On garde la donnée de l'ancienne queue pour pouvoir la return après avoir free la queue
+	struct list_node_t * tail = get_list_tail(L); //on garde l'ancienne queue pour la free plus tard
+	void *data = get_list_node_data(tail); //On garde la donnée de l'ancienne queue pour pouvoir la return après avoir free la queue
 
-	if(tail->predecessor != NULL) { //Cas liste à + d'1 élément
-		L->tail = tail->predecessor;
-		L->tail->successor = NULL;
+	if(get_predecessor(tail) != NULL) { //Cas liste à + d'1 élément
+		set_list_tail(L,get_predecessor(tail));
+		set_successor(get_list_tail(L),NULL);
 	} else { //cas liste à 1 élément
-		L->tail = NULL;
-		L->head = NULL;
+		set_list_tail(L,NULL);
+		set_list_head(L,NULL);
 	}
 
 	decrease_list_size(L);
