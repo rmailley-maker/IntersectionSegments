@@ -60,17 +60,17 @@ void simplify(struct Rational * r) {
 	set_denominator(r,new_denominator);
 
 	if(get_denominator(*r)< 0) {
-		set_numerator(r,-get_denominator(*r));
+		set_numerator(r,-get_numerator(*r));
 		set_denominator(r,-get_denominator(*r));
 	}
 }
 // à faire
 int gt(struct Rational a, struct Rational b) {
-	return(a.numerator*b.denominator>b.numerator*a.denominator);
+	return(get_numerator(a)*get_denominator(b)>get_numerator(b)*get_denominator(a));
 }
 
 int lt(struct Rational a, struct Rational b) {
-	return rsub(a,b).numerator < 0;
+	return get_numerator(rsub(a,b)) < 0;
 }
 
 //à faire
