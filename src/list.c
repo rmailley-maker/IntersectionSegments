@@ -86,7 +86,7 @@ struct list_t * new_list() {
 //Thomas
 int list_is_empty(const struct list_t * L) {
 	assert(L);
-	return L->head == NULL;
+	return get_list_head(L) == NULL;
 }
 
 //Rudy
@@ -165,14 +165,14 @@ void view_list(const struct list_t * L, void (*viewData)(const void *)) {
 	}
 
 	//Cas particulier de la première itération pour ne pas mettre de <-> avant
-	struct list_node_t *current = L->head;
-	viewData(current->data);
-	current = current->successor;
+	struct list_node_t *current = get_list_head(L);
+	viewData(get_list_node_data(current));
+	current = get_successor(current);
 
 	while(current != NULL) {
 		printf(" <-> ");
-		viewData(current->data);
-		current = current->successor;
+		viewData(get_list_node_data(current));
+		current = get_successor(current);
 	}
 
 }
