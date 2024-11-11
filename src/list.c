@@ -181,14 +181,14 @@ void view_list(const struct list_t * L, void (*viewData)(const void *)) {
 void list_insert_first(struct list_t * L, void * data) {
 	assert(L);
 	struct list_node_t * new_node = new_list_node(data);
-	if(L->head == NULL) {
-		L->head = new_node;
-		L->tail = new_node;
+	if(get_list_head(L)== NULL) {
+		set_list_head(L,new_node);
+		set_list_tail(L,new_node);
 	}
 	else {
-		set_successor(new_node, L->head);
-		set_predecessor(L->head, new_node);
-		L->head = new_node;
+		set_successor(new_node, get_list_head(L));
+		set_predecessor(get_list_head(L), new_node);
+		set_list_head(L,new_node);
 	}
 	increase_list_size(L);
 }
@@ -197,14 +197,14 @@ void list_insert_first(struct list_t * L, void * data) {
 void list_insert_last(struct list_t * L, void * data) {
 	assert(L);
 	struct list_node_t * new_node = new_list_node(data);
-	if(L->tail == NULL) {
-		L->tail = new_node;
-		L->head = new_node;
+	if(get_list_tail(L) == NULL) {
+		set_list_tail(L,new_node);
+		set_list_head(L,new_node);
 	}
 	else {
-		set_predecessor(new_node, L->tail);
-		set_successor(L->tail,new_node);
-		L->tail = new_node;
+		set_predecessor(new_node, get_list_tail(L));
+		set_successor(get_list_tail(L),new_node);
+		set_list_tail(L,new_node);
 	}
 	increase_list_size(L);
 }
@@ -235,7 +235,7 @@ void list_insert_after(struct list_t * L, void * data, struct list_node_t * node
 	}
 
 	struct list_node_t * new_node = new_list_node(data);
-	struct list_node_t *aux = L->head;
+	struct list_node_t *aux = get_list_head(L);
 
 	int trouve=0;
 
@@ -245,20 +245,20 @@ void list_insert_after(struct list_t * L, void * data, struct list_node_t * node
 				set_successor(aux, new_node);
 				set_predecessor(new_node, aux);
 				//cas où la liste ne contient qu'un noeud dans ce cas new_node devient la tail
-				L->tail=new_node;
+				set_list_tail(L,new_node);
 				increase_list_size(L);
 				trouve=1;
 
 			} else {
-				set_predecessor(aux->successor, new_node);
-				set_successor(new_node, aux->successor);
+				set_predecessor(get_successor(aux), new_node);
+				set_successor(new_node, get_successor(aux));
 				set_successor(aux, new_node);
 				set_predecessor(new_node, aux);
 				increase_list_size(L);
 				trouve=1;
 			}
 		}
-		aux=aux->successor;
+		aux=get_successor(aux);
 	}
 }
 
