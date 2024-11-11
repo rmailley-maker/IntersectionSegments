@@ -235,7 +235,7 @@ void list_insert_after(struct list_t * L, void * data, struct list_node_t * node
 	}
 
 	struct list_node_t * new_node = new_list_node(data);
-	struct list_node_t *aux = L->head;
+	struct list_node_t *aux = get_list_head(L);
 
 	int trouve=0;
 
@@ -245,20 +245,20 @@ void list_insert_after(struct list_t * L, void * data, struct list_node_t * node
 				set_successor(aux, new_node);
 				set_predecessor(new_node, aux);
 				//cas où la liste ne contient qu'un noeud dans ce cas new_node devient la tail
-				L->tail=new_node;
+				set_list_tail(L,new_node);
 				increase_list_size(L);
 				trouve=1;
 
 			} else {
-				set_predecessor(aux->successor, new_node);
-				set_successor(new_node, aux->successor);
+				set_predecessor(get_successor(aux), new_node);
+				set_successor(new_node, get_successor(aux));
 				set_successor(aux, new_node);
 				set_predecessor(new_node, aux);
 				increase_list_size(L);
 				trouve=1;
 			}
 		}
-		aux=aux->successor;
+		aux=get_successor(aux);
 	}
 }
 
