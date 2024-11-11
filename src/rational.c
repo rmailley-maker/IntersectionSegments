@@ -79,7 +79,7 @@ int gte(struct Rational a, struct Rational b) {
 }
 
 int lte(struct Rational a, struct Rational b) {
-	return rsub(a,b).numerator <= 0;
+	return get_numerator(rsub(a,b)) <= 0;
 }
 
 //à faire
