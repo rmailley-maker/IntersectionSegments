@@ -96,16 +96,16 @@ int neq(struct Rational a, struct Rational b) {
 // Pensez à simplifier le résultat.
 struct Rational radd(struct Rational a, struct Rational b) {
 	struct Rational r={1,1};
-	set_numerator(&r, b.numerator*a.denominator+a.numerator*b.denominator);
-	set_denominator(&r, b.denominator*a.denominator);
+	set_numerator(&r, get_numerator(b)*get_denominator(a)+get_numerator(a)*get_denominator(b));
+	set_denominator(&r, get_denominator(b)*get_denominator(a));
 	simplify(&r);
 	return r;
 }
 
 // Pensez à simplifier le résultat.
 struct Rational rsub(struct Rational a, struct Rational b) {
-	long long newNum = a.numerator * b.denominator - a.denominator * b.numerator;
-	long long newDen = a.denominator * b.denominator;
+	long long newNum = get_numerator(a) * get_denominator(b) - get_denominator(a) * get_numerator(b);
+	long long newDen = get_denominator(a)*get_denominator(b);
 	struct Rational res = {newNum,newDen};
 	simplify(&res);
 	return res;
@@ -114,14 +114,14 @@ struct Rational rsub(struct Rational a, struct Rational b) {
 // Pensez à simplifier le résultat.
 struct Rational rmul(struct Rational a, struct Rational b) {
 	struct Rational r={1,1};
-	set_numerator(&r,b.numerator*a.numerator);
-	set_denominator(&r, b.denominator*a.denominator);
+	set_numerator(&r,get_numerator(b)*get_numerator(a));
+	set_denominator(&r, get_denominator(b)*get_denominator(a));
 	simplify(&r);
 	return r;
 }
 
 struct Rational inverse(struct Rational a) {
-	struct Rational res = {a.denominator,a.numerator};
+	struct Rational res = {get_denominator(a),get_numerator(a)};
 	simplify(&res);
 	return res;
 }
@@ -148,9 +148,9 @@ struct Rational rmin(struct Rational a, struct Rational b) {
 }
 
 void print_rational(struct Rational r) {
-	if(r.denominator==1)
-		printf("%lld", r.numerator);
+	if(get_denominator(r)==1)
+		printf("%lld", get_numerator(r));
 	else
-		printf("%lld/%lld", r.numerator, r.denominator);
+		printf("%lld/%lld", get_numerator(r), get_denominator(r));
 
 }
