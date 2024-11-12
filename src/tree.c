@@ -74,7 +74,7 @@ void set_left(struct tree_node_t * node, struct tree_node_t * new_left) {
 //Rudy
 void set_right(struct tree_node_t * node, struct tree_node_t * new_right) {
 	assert(node);
-	// TODO
+	node->right = new_right;
 }
 
 /*********************************************************************
