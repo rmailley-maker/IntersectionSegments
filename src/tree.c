@@ -68,7 +68,7 @@ void set_tree_node_data(struct tree_node_t * node, void * new_data) {
 //Rudy
 void set_left(struct tree_node_t * node, struct tree_node_t * new_left) {
 	assert(node);
-	// TODO
+	node->left = new_left;
 }
 
 //Rudy
