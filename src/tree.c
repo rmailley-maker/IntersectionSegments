@@ -56,7 +56,7 @@ struct tree_node_t * get_right(const struct tree_node_t * node) {
 //Rudy
 void set_tree_node_key(struct tree_node_t * node, void * new_key) {
 	assert(node);
-	// TODO
+	node->key = new_key;
 }
 
 //Rudy
