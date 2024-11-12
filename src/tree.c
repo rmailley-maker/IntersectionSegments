@@ -62,7 +62,7 @@ void set_tree_node_key(struct tree_node_t * node, void * new_key) {
 //Rudy
 void set_tree_node_data(struct tree_node_t * node, void * new_data) {
 	assert(node);
-	// TODO
+	node->data = new_data;
 }
 
 //Rudy
