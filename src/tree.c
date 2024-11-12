@@ -18,45 +18,55 @@
  * @param[in] data Donnée à affecter au nouveau nœud.
  * @return le nouveau nœud créé
  */
+
+//Rudy
 static struct tree_node_t * new_tree_node(void * key, void * data) {
 	// TODO
 }
 
+//Thomas
 void * get_tree_node_key(const struct tree_node_t * node) {
 	assert(node);
 	// TODO
 }
 
+//Thomas
 void * get_tree_node_data(const struct tree_node_t * node) {
 	assert(node);
 	// TODO
 }
 
+//Thomas
 struct tree_node_t * get_left(const struct tree_node_t * node) {
 	assert(node);
 	// TODO
 }
 
+//Thomas
 struct tree_node_t * get_right(const struct tree_node_t * node) {
 	assert(node);
 	// TODO
 }
 
+//Rudy
 void set_tree_node_key(struct tree_node_t * node, void * new_key) {
 	assert(node);
 	// TODO
 }
 
+//Rudy
 void set_tree_node_data(struct tree_node_t * node, void * new_data) {
 	assert(node);
 	// TODO
 }
 
+//Rudy
 void set_left(struct tree_node_t * node, struct tree_node_t * new_left) {
 	assert(node);
 	// TODO
 }
 
+//Rudy
 void set_right(struct tree_node_t * node, struct tree_node_t * new_right) {
 	assert(node);
 	// TODO
@@ -66,35 +76,42 @@ void set_right(struct tree_node_t * node, struct tree_node_t * new_right) {
  * tree_t
  *********************************************************************/
 
+//Thomas
 struct tree_t * new_tree() {
 	// TODO
 }
 
+//Rudy
 int tree_is_empty(const struct tree_t * T) {
 	assert(T);
 	// TODO
 }
 
+//Rudy
 unsigned int get_tree_size(const struct tree_t * T) {
 	assert(T);
 	// TODO
 }
 
+//Thomas
 struct tree_node_t * get_root(const struct tree_t * T) {
 	assert(T);
 	// TODO
 }
 
+//Rudy
 void increase_tree_size(struct tree_t * T) {
 	assert(T);
 	// TODO
 }
 
+//Rudy
 void decrease_tree_size(struct tree_t * T) {
 	assert(T);
 	// TODO
 }
 
+//Thomas
 void set_root(struct tree_t * T, struct tree_node_t * new_root) {
 	assert(T);
 	// TODO
@@ -111,11 +128,15 @@ void set_root(struct tree_t * T, struct tree_node_t * new_root) {
  * @param[in] freeKey 
  * @param[in] freeData 
  */
+
+//Rudy
 static void delete_tree_node(struct tree_node_t * curr, void (*freeKey)(void *), void (*freeData)(void *)) {
 	// TODO
 }
 
 // NB : Utiliser la procédure récursive delete_tree_node.
+
+//Rudy
 void delete_tree(struct tree_t * T, void (*freeKey)(void *), void (*freeData)(void *)) {
 	assert(T);
 	// TODO
@@ -130,11 +151,15 @@ void delete_tree(struct tree_t * T, void (*freeKey)(void *), void (*freeData)(vo
  * @param[in] viewKey 
  * @param[in] viewData 
  */
+
+//Thomas
 static void view_tree_inorder(struct tree_node_t * curr, void (*viewKey)(const void *), void (*viewData)(const void *)) {
 	// TODO
 }
 
 // NB : Utiliser la procédure récursive view_tree_inorder.
+
+//Thomas
 void view_tree(const struct tree_t * T, void (*viewKey)(const void * key), void (*viewData)(const void * data)) {
 	assert(T);
 	// TODO
@@ -152,36 +177,45 @@ void view_tree(const struct tree_t * T, void (*viewKey)(const void * key), void 
  * @param[in] data 
  * @param[in] precedes
  */
+
+//Thomas
 static void insert_tree_node(struct tree_node_t ** curr, void * key, void * data,
 							int (*precedes)(const void *, const void *)) {
 	// TODO
 }
 
 // NB : Utiliser la fonction récursive insert_tree_node.
+
+//Thomas
 void tree_insert(struct tree_t * T, void * key, void * data, int (*precedes)(const void * a, const void * b)) {
 	assert(T);
 	// TODO
 }
 
+//Thomas
 struct tree_node_t * tree_find_min(struct tree_node_t * curr) {
 	assert(curr);
 	// TODO
 }
 
+//Rudy
 struct tree_node_t * tree_find_max(struct tree_node_t * curr) {
 	assert(curr);
 	// TODO
 }
 
+//Thomas
 struct tree_node_t * tree_find_node(struct tree_node_t * curr, const void * key, int (*precedes)(const void *, const void *)) {
 	// TODO
 }
 
+//Thomas
 struct tree_node_t * tree_find_predecessor(struct tree_node_t * curr, const void * key, int (*precedes)(const void *, const void *)) {
 	assert(curr);
 	// TODO
 }
 
+//Rudy
 struct tree_node_t * tree_find_successor(struct tree_node_t * curr, const void * key, int (*precedes)(const void *, const void *)) {
 	assert(curr);
 	// TODO
@@ -200,12 +234,16 @@ struct tree_node_t * tree_find_successor(struct tree_node_t * curr, const void *
  * @param[in] precedes
  * @return la donnée du nœud supprimé
  */
+
+//Rudy
 static void * remove_tree_node(struct tree_node_t ** curr, void * key, int (*precedes)(const void *, const void *)) {
 	assert(curr);
 	// TODO
 }
 
 // NB : Utiliser la fonction récursive remove_tree_node.
+
+//Rudy
 void * tree_remove(struct tree_t * T, void * key, int (*precedes)(const void * a, const void * b)) {
 	assert(T);
 	// TODO
