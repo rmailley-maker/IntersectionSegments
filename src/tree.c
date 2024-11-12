@@ -21,7 +21,12 @@
 
 //Rudy
 static struct tree_node_t * new_tree_node(void * key, void * data) {
-	// TODO
+	struct tree_node_t * node = malloc(sizeof(struct tree_node_t));
+	node->key = key;
+	node->data = data;
+	node->left = NULL;
+	node->right = NULL;
+	return node;
 }
 
 //Thomas
