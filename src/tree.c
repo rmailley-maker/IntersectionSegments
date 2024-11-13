@@ -21,7 +21,12 @@
 
 //Rudy
 static struct tree_node_t * new_tree_node(void * key, void * data) {
-	// TODO
+	struct tree_node_t * node = malloc(sizeof(struct tree_node_t));
+	node->key = key;
+	node->data = data;
+	node->left = NULL;
+	node->right = NULL;
+	return node;
 }
 
 //Thomas
@@ -51,25 +56,25 @@ struct tree_node_t * get_right(const struct tree_node_t * node) {
 //Rudy
 void set_tree_node_key(struct tree_node_t * node, void * new_key) {
 	assert(node);
-	// TODO
+	node->key = new_key;
 }
 
 //Rudy
 void set_tree_node_data(struct tree_node_t * node, void * new_data) {
 	assert(node);
-	// TODO
+	node->data = new_data;
 }
 
 //Rudy
 void set_left(struct tree_node_t * node, struct tree_node_t * new_left) {
 	assert(node);
-	// TODO
+	node->left = new_left;
 }
 
 //Rudy
 void set_right(struct tree_node_t * node, struct tree_node_t * new_right) {
 	assert(node);
-	// TODO
+	node->right = new_right;
 }
 
 /*********************************************************************
