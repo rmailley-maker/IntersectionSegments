@@ -938,20 +938,29 @@ int compare_point(struct Point * p1, struct Point * p2) {
 	return eq(p1->x, p2->x) && eq(p1->y, p2->y);
 }
 
+struct Rational new_fraction(int nun, int denom) {
+	struct Rational fraction = {nun, denom};
+	return fraction;
+}
+
+struct Rational new_entier(int num) {
+	return new_fraction(num,1);
+}
+
 void test_get_intersection_point() {
 
 	//Cas où il y a point d'intersection
-	struct Point * s1Begin = new_point((struct Rational){2,1},(struct Rational){2,1});
-	struct Point * s1End = new_point((struct Rational){4,1}, (struct Rational){4,1});
+	struct Point * s1Begin = new_point(new_entier(2),new_entier(2));
+	struct Point * s1End = new_point(new_entier(4),new_entier(4));
 
 	struct Segment * s1 = new_segment(s1Begin,s1End);
 
-	struct Point * s2Begin = new_point((struct Rational){4,1}, (struct Rational){2,1});
-	struct Point * s2End = new_point((struct Rational){2,1}, (struct Rational){4,1});
+	struct Point * s2Begin = new_point(new_entier(4), new_entier(2));
+	struct Point * s2End = new_point(new_entier(2),new_entier(4));
 
 	struct Segment * s2 = new_segment(s2Begin,s2End);
 
-	struct Point * expectedPoint = new_point((struct Rational){3,1}, (struct Rational){3,1});
+	struct Point * expectedPoint = new_point(new_entier(3),new_entier(3));
 
 	struct Point * actualPoint = get_intersection_point(s1,s2);
 
@@ -960,16 +969,62 @@ void test_get_intersection_point() {
 	}
 
 	//Cas où il n'y a pas de point d'intersection
-	set_x(s2Begin,(struct Rational){3,1});
-	set_y(s2End,(struct Rational){3,1});
-	set_x(s2Begin,(struct Rational){6,1});
-	set_y(s2End,(struct Rational){6,1});
+	set_x(s2Begin,new_entier(3));
+	set_y(s2Begin,new_entier(3));
+	set_x(s2End, new_entier(6));
+	set_y(s2End,new_entier(6));
 
 	actualPoint = get_intersection_point(s1,s2);
 
 	if(actualPoint != NULL) {
 		printf("Problème de intersection de [(0,0);(2,2)] et [(3,3);(6,6)]");
 	}
+
+
+}
+
+
+
+int compare_list_point(struct list_t* L, struct Point* l2[], int size) {
+
+	if(L == NULL) {
+		return 0;
+	}
+
+	if(get_list_size(L) != size) {
+		return 0;
+	}
+
+	struct list_node_t* currentNode = get_list_head(L);
+	for(int i=0;i<size;i++) {
+
+		if(!compare_point((struct Point*)get_list_node_data(currentNode), l2[i])) {
+			return 0;
+		}
+		currentNode = get_successor(currentNode);
+	}
+	return 1;
+
+}
+
+int test_all_pairs() {
+
+	struct list_t* segments =  load_segments("./data/input");
+	if(segments == NULL) {
+		printf("Fichier non trouvé");
+		return 0;
+	}
+	struct list_t* intersections = all_pairs(segments);
+
+	struct Point* supposedIntersectionsPoint[6];
+	supposedIntersectionsPoint[0] = new_point(new_entier(3),new_entier(3));
+	supposedIntersectionsPoint[1] = new_point(new_fraction(3,2),new_fraction(3,2));
+	supposedIntersectionsPoint[2] = new_point(new_fraction(40,19), new_fraction(40,19));
+	supposedIntersectionsPoint[3] = new_point(new_fraction(40,7), new_fraction(10,7));
+	supposedIntersectionsPoint[4] = new_point(new_fraction(-1,5), new_fraction(16,5));
+	supposedIntersectionsPoint[5] = new_point(new_fraction(8,13),new_fraction(31,13));
+
+	return compare_list_point(intersections, supposedIntersectionsPoint, 6);
 
 }
 
@@ -1021,6 +1076,12 @@ void test_fichier() {
 	test_save_intersections();
 }
 
+void test_algo_glouton() {
+	printf("================================================== \n");
+	printf("------------------Test algorithme glouton---------------- : \n");
+	printf("test all pairs : %d\n", test_all_pairs());
+}
+
 
 
 int main() {
@@ -1028,5 +1089,6 @@ int main() {
 	test_list();
 	test_geometry();
 	test_fichier();
+	test_algo_glouton();
 	return 0;
 }
