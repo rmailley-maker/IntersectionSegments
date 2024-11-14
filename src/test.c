@@ -1028,60 +1028,178 @@ int test_all_pairs() {
 
 }
 
-int compare_tree(struct tree_t *tree1, struct tree_t *tree2 ) {
-	if(tree1==NULL && tree2==NULL) {
+
+int compare_tree_node(struct tree_node_t *root1, struct tree_node_t *root2 ) {
+	if(root1==NULL && root2==NULL) {
 		return 1;
 	}
 
-	struct tree_node_t * currentnode1 = get_root(tree1);
-	struct tree_node_t * currentnode2 = get_root(tree2);
 
-	if(tree1==NULL || tree2==NULL){
+	if(root1==NULL || root2==NULL){
 		return 0;
 	}
+	if(get_tree_node_key(root1) != get_tree_node_key(root2)) {
+		return 0;
+	}
+	if(get_tree_node_data(root1) != get_tree_node_data(root2)) {
+		return 0;
+	}
+	else {
+		//fils droit des noeuds
+		struct tree_node_t *FD1=get_right(root1);
+		struct tree_node_t *FD2=get_right(root2);
+
+		//fils gauche des noeuds
+		struct tree_node_t *FG1=get_left(root1);
+		struct tree_node_t *FG2=get_left(root2);
+
+		return compare_tree_node(FD1,FD2) && compare_tree_node(FG1,FG2);
+
+	}
+}
+
+int compare_tree(struct tree_t *tree1, struct tree_t *tree2) {
+	if(tree1==NULL && tree2==NULL) {
+		return 1;
+	}
+	if(tree1==NULL || tree2==NULL) {
+		return 0;
+	}
+
 	if(get_tree_size(tree1) != get_tree_size(tree2)) {
 		return 0;
 	}
-	if(get_tree_node_key(currentnode1) != get_tree_node_key(currentnode2)) {
-		return 0;
-	}
-	if(get_tree_node_data(currentnode1) != get_tree_node_data(currentnode2)) {
-		return 0;
-	}
-	/*
-	if((get_right(currentnode1)==NULL && get_right(currentnode2)!=NULL) || (get_right(currentnode1)!=NULL && get_right(currentnode2)==NULL)) {
-		return 0;
-	}
 
-	if((get_left(currentnode1)==NULL && get_left(currentnode2)!=NULL) || (get_left(currentnode1)!=NULL && get_left(currentnode2)==NULL)) {
-		return 0;
-	}
-	*/
-	else {
-		struct tree_t *FDtree1=new_tree();
-		FDtree1->size=get_tree_size(tree1)-1;
-		set_root(FDtree1,get_right(currentnode1));
+	return compare_tree_node(get_root(tree1),get_root(tree2));
+}
 
-		struct tree_t *FDtree2=new_tree();
-		FDtree2->size=get_tree_size(tree2)-1;
-		set_root(FDtree2,get_left(currentnode1));
+void test_compare_tree() {
+	struct tree_t* tree1 = new_tree();
+	struct tree_t* tree2 = new_tree();
+	struct tree_t* tree3 = new_tree();
 
-		struct tree_t *FGtree1=new_tree();
-		FGtree1->size=get_tree_size(tree1)-1;
-		set_root(FGtree1,get_left(currentnode1));
-
-		struct tree_t *FGtree2=new_tree();
-		FGtree2->size=get_tree_size(tree2)-1;
-		set_root(FGtree2,get_left(currentnode1));
-
-		return compare_tree(FDtree1,FDtree2) && compare_tree(FGtree1,FGtree2);
-
+	//test où les arbre sont tous les 2 vides
+	if(compare_tree(tree1,tree2)!=1) {
+		printf("problème 1");
 	}
 
+	int * i1 = malloc(sizeof(int));
+	int * i2 = malloc(sizeof(int));
+	int * i3 = malloc(sizeof(int));
+	int * i4=malloc(sizeof(int));
+	int * i5 = malloc(sizeof(int));
+	int * i6 = malloc(sizeof(int));
+	*i1 = 1;
+	*i2 = 2;
+	*i3 = 3;
+	*i4=4;
+	*i5=5;
+	*i6=6;
+
+
+	//création node1
+	struct tree_node_t *node1= malloc(sizeof(struct tree_node_t));
+	set_tree_node_key(node1, i1);
+	set_tree_node_data(node1, i1);
+	set_right(node1, NULL);
+	set_left(node1, NULL);
+
+	set_root(tree1, node1);
+	increase_tree_size(tree1);
+	set_root(tree2, node1);
+	increase_tree_size(tree2);
+
+	//test où les arbres n'ont qu'une racine et c'est la même
+	if(compare_tree(tree1, tree2)!=1) {
+		printf("problème 2");
+	}
+	//création node2
+	struct tree_node_t *node2= malloc(sizeof(struct tree_node_t));
+	set_tree_node_key(node2, i2);
+	set_tree_node_data(node2, i2);
+	set_right(node2, NULL);
+	set_left(node2, NULL);
+
+	set_right(node1,node2);
+
+
+	increase_tree_size(tree1);
+
+	increase_tree_size(tree2);
+
+	//test où les 2 arbres ont un fils droit
+	if(compare_tree(tree1, tree2)!=1) {
+		printf("problme 3 \n");
+	}
+
+	set_right(tree1, NULL);
+	set_left(node1,node2);
+
+
+
+	//test où les 2 arbres ont un fils gauche
+	if(compare_tree(tree1, tree2)!=1) {
+		printf("probleme 4 \n");
+	}
+	//création node3
+	struct tree_node_t *node3= malloc(sizeof(struct tree_node_t));
+	set_tree_node_key(node3, i3);
+	set_tree_node_data(node3, i3);
+	set_right(node3, NULL);
+	set_left(node3, NULL);
+
+	set_left(node1,node2);
+	set_right(node1,node3);
+
+	increase_tree_size(tree1);
+
+	increase_tree_size(tree2);
+
+	//test où les 2 arbres ont 2 fils
+	if(compare_tree(tree1, tree2)!=1) {
+		printf("probleme 5 \n");
+	}
+
+	struct tree_node_t *node4= malloc(sizeof(struct tree_node_t));
+	set_tree_node_key(node4, i4);
+	set_tree_node_data(node4, i4);
+	set_right(node4, NULL);
+	set_left(node4, NULL);
+
+	struct tree_node_t *node5= malloc(sizeof(struct tree_node_t));
+	set_tree_node_key(node5, i5);
+	set_tree_node_data(node5, i5);
+	set_right(node5, NULL);
+	set_left(node5, NULL);
+
+	set_right(node2,node5);
+	set_left(node3,node4);
+
+	increase_tree_size(tree1);
+	increase_tree_size(tree2);
+
+	//cas où les noeuds à gauche et à droite de la racine ont des fils.
+	if(compare_tree(tree1, tree2)!=1) {
+		printf("probleme 6 \n");
+	}
+
+	struct tree_node_t *node6= malloc(sizeof(struct tree_node_t));
+	set_tree_node_key(node6, i6);
+	set_tree_node_data(node6, i6);
+	set_right(node6, NULL);
+	set_left(node6, NULL);
+
+	set_root(tree3, node6);
+	increase_tree_size(tree3);
+
+
+	//cas où les 2 arbres sont différents
+	if(compare_tree(tree1, tree3)!=0) {
+		printf("probleme 7 \n");
+	}
 
 
 }
-
 
 
 void test_list() {
@@ -1144,6 +1262,17 @@ void test_algo_glouton(){
 	printf("test all pairs : %d\n", test_all_pairs());
 }
 
+void test_tree_t() {
+	printf("\n");
+	printf("================================================== \n");
+	printf("------------------Test tree_t---------------- : \n");
+
+	//test de compare tree
+	printf("test de la fonction compare tree (affiche problème) : \n");
+	test_compare_tree();
+
+}
+
 
 
 int main(){
@@ -1152,5 +1281,6 @@ int main(){
 	test_geometry();
 	test_fichier();
 	test_algo_glouton();
+	test_tree_t();
 	return 0;
 }
