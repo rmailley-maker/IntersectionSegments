@@ -102,7 +102,7 @@ int tree_is_empty(const struct tree_t * T) {
 //Rudy
 unsigned int get_tree_size(const struct tree_t * T) {
 	assert(T);
-	// TODO
+	return T->size;
 }
 
 //Thomas
