@@ -217,22 +217,33 @@ int do_intersect(const struct Segment * s1, const struct Segment * s2) {
 	return 0; // Doesn't fall in any of the above cases
 }
 
-struct Rational calculate_director_coeff(const struct Segment * s) {
-	struct Rational num = rsub(get_y(get_endpoint2(s)),get_y(get_endpoint1(s)));
+struct Rational calculate_det(const struct Segment *s1, const struct Segment *s2) {
+	struct Point* A = get_endpoint1(s1);
+	struct Point* B = get_endpoint2(s1);
+	struct Point* C = get_endpoint1(s2);
+	struct Point* D = get_endpoint2(s2);
 
-	struct Rational denom = rsub(get_x(get_endpoint2(s)),get_x(get_endpoint1(s)));
+	struct Rational detLeftPart = rsub(get_x(B),get_x(A));//xB-xA
+	detLeftPart = rmul(detLeftPart,rsub(get_y(C),get_y(D))); //(xB-xA)(yC-yD)
 
-	return rdiv(num,denom);
+	struct Rational detRightPart = rsub(get_x(C),get_x(D)); //xC - xD
+	detRightPart = rmul(detRightPart,rsub(get_y(B),get_y(A))); //(xC - xD)(yB-yA)
+
+	return rsub(detLeftPart,detRightPart); //(xB-xA)(yC-yD) - (xC-xD)(yB-yA)
 }
 
-struct Rational calculate_y_intercept(const struct Segment *s, struct Rational director_coeff) {
-	return rsub(get_x(get_endpoint1(s)),rmul(get_y(get_endpoint1(s)), director_coeff));
-}
+struct Rational calculate_t1(const struct Segment *s1, const struct Segment *s2, const struct Rational det) {
+	struct Point* A = get_endpoint1(s1);
+	struct Point* C = get_endpoint1(s2);
+	struct Point* D = get_endpoint2(s2);
 
-struct Point* calculate_intersection(struct Rational director_coeff_S1, struct Rational director_coeff_S2,struct Rational y_intercept_S1, struct Rational y_intercept_S2) {
-	struct Rational newPointX = rdiv(rsub(y_intercept_S2,y_intercept_S1), rsub(director_coeff_S1,director_coeff_S2));
-	struct Rational newPointY = radd(rmul(director_coeff_S1,newPointX), y_intercept_S1);
-	return new_point(newPointX,newPointY);
+	struct Rational t1LeftPart = rsub(get_x(C),get_x(A)); //xC - xA
+	t1LeftPart = rmul(t1LeftPart, rsub(get_y(C),get_y(D))); //(xC - xA)(yC - yD)
+
+	struct Rational t1RightPart = rsub(get_x(C),get_x(D)); //xC- xD
+	t1RightPart = rmul(t1RightPart, rsub(get_y(C),get_y(A)));
+
+	return rdiv(rsub(t1LeftPart,t1RightPart), det);
 }
 
 //Thomas
@@ -243,13 +254,22 @@ struct Point * get_intersection_point(const struct Segment * s1, const struct Se
 	if(hasIntersectionPoint == 0 || hasIntersectionPoint == 2) {
 		return NULL;
 	}
-	struct Rational director_coeff_S1 = calculate_director_coeff(s1);
-	struct Rational director_coeff_S2 = calculate_director_coeff(s2);
 
-	struct Rational y_intercept_S1 = calculate_y_intercept(s1, director_coeff_S1);
-	struct Rational y_intercept_S2 = calculate_y_intercept(s2, director_coeff_S2);
+	struct Rational det = calculate_det(s1,s2);
+	struct Rational t1 = calculate_t1(s1,s2,det);
 
-	return calculate_intersection(director_coeff_S1,director_coeff_S2,y_intercept_S1,y_intercept_S2);
+	struct Rational newPointX = get_x(get_endpoint2(s1)); //xB
+	newPointX = rsub(newPointX, get_x(get_endpoint1(s1))); //xB-xA
+	newPointX = rmul(newPointX, t1); //t1(xB-xA)
+	newPointX = radd(newPointX, get_x(get_endpoint1(s1))); //xA + t1(xB-xA)
+
+	struct Rational newPointY = get_y(get_endpoint2(s1)); //yB
+	newPointY = rsub(newPointY, get_y(get_endpoint1(s1))); //yB-yA
+	newPointY = rmul(newPointY, t1); //t1(yB-yA)
+	newPointY = radd(newPointY, get_y(get_endpoint1(s1))); //yA + t1(yB-yA)
+
+	return new_point(newPointX,newPointY);
+
 
 }
 

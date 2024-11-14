@@ -78,7 +78,35 @@ void save_intersections(const char * output_filename, const struct list_t * inte
 
 struct list_t * all_pairs(const struct list_t * segments) {
 	assert(segments);
-	// TODO
+
+	//Idée générale : pour tout i de 0 à N-2, pour tout j de i+1 à N-1, calculer le point d'intersection de (s_i,s_j)
+	//et l'ajouter dans pairs s'il n'est pas null
+
+	struct list_t *intersections = new_list();
+	if(list_is_empty(segments)) {
+		return intersections;
+	}
+
+	for(int i = 0; i < get_list_size(segments)-1; i++) {
+
+		struct list_node_t* beginNode = get_list_head(segments);
+		//On fait ce parcours pour se placer au bon point de départ dans la liste
+		for(int k=0;k<i;k++) {
+			beginNode = get_successor(beginNode);
+		}
+		struct Segment* s_i = (struct Segment *)get_list_node_data(beginNode);
+
+		struct list_node_t* currentNode = get_successor(beginNode); //équivalent à l'initialisation j = i+1
+		while(currentNode != NULL) {
+			struct Segment* s_j = (struct Segment *)get_list_node_data(currentNode);
+			struct Point* intersectionPoint = get_intersection_point(s_i,s_j);
+			if(intersectionPoint != NULL) {
+				list_insert_last(intersections, intersectionPoint);
+			}
+			currentNode = get_successor(currentNode);
+		}
+	}
+	return intersections;
 }
 
 ///////////////////////////////////////////////////////////////////////////////
