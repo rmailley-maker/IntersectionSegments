@@ -84,6 +84,13 @@ void set_right(struct tree_node_t * node, struct tree_node_t * new_right) {
 //Thomas
 struct tree_t * new_tree() {
 	// TODO
+	struct tree_t* newTree = (struct tree_t*)malloc(sizeof(struct tree_t));
+	if(newTree == NULL) {
+		return NULL;
+	}
+	newTree->root = NULL;
+	newTree->size = 0;
+	return newTree;
 }
 
 //Rudy
