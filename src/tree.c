@@ -44,7 +44,7 @@ void * get_tree_node_data(const struct tree_node_t * node) {
 //Thomas
 struct tree_node_t * get_left(const struct tree_node_t * node) {
 	assert(node);
-	// TODO
+	return node->left;
 }
 
 //Thomas
