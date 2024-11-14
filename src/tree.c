@@ -96,7 +96,7 @@ struct tree_t * new_tree() {
 //Rudy
 int tree_is_empty(const struct tree_t * T) {
 	assert(T);
-	// TODO
+	return get_root(T)==NULL && get_tree_size(T)==0;
 }
 
 //Rudy
