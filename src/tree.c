@@ -114,7 +114,7 @@ struct tree_node_t * get_root(const struct tree_t * T) {
 //Rudy
 void increase_tree_size(struct tree_t * T) {
 	assert(T);
-	// TODO
+	T->size++;
 }
 
 //Rudy
