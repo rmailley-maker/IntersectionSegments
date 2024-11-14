@@ -32,7 +32,7 @@ static struct tree_node_t * new_tree_node(void * key, void * data) {
 //Thomas
 void * get_tree_node_key(const struct tree_node_t * node) {
 	assert(node);
-	// TODO
+	return node->key;
 }
 
 //Thomas
