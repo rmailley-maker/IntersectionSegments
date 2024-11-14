@@ -50,7 +50,7 @@ struct tree_node_t * get_left(const struct tree_node_t * node) {
 //Thomas
 struct tree_node_t * get_right(const struct tree_node_t * node) {
 	assert(node);
-	// TODO
+	return node->right;
 }
 
 //Rudy
