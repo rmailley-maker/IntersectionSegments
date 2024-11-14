@@ -38,7 +38,7 @@ void * get_tree_node_key(const struct tree_node_t * node) {
 //Thomas
 void * get_tree_node_data(const struct tree_node_t * node) {
 	assert(node);
-	// TODO
+	return node->data;
 }
 
 //Thomas
