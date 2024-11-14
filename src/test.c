@@ -973,6 +973,62 @@ void test_get_intersection_point() {
 
 }
 
+int compare_tree(struct tree_t *tree1, struct tree_t *tree2 ) {
+	if(tree1==NULL && tree2==NULL) {
+		return 1;
+	}
+
+	struct tree_node_t * currentnode1 = get_root(tree1);
+	struct tree_node_t * currentnode2 = get_root(tree2);
+
+	if(tree1==NULL || tree2==NULL){
+		return 0;
+	}
+	if(get_tree_size(tree1) != get_tree_size(tree2)) {
+		return 0;
+	}
+	if(get_tree_node_key(currentnode1) != get_tree_node_key(currentnode2)) {
+		return 0;
+	}
+	if(get_tree_node_data(currentnode1) != get_tree_node_data(currentnode2)) {
+		return 0;
+	}
+	/*
+	if((get_right(currentnode1)==NULL && get_right(currentnode2)!=NULL) || (get_right(currentnode1)!=NULL && get_right(currentnode2)==NULL)) {
+		return 0;
+	}
+
+	if((get_left(currentnode1)==NULL && get_left(currentnode2)!=NULL) || (get_left(currentnode1)!=NULL && get_left(currentnode2)==NULL)) {
+		return 0;
+	}
+	*/
+	else {
+		struct tree_t *FDtree1=new_tree();
+		FDtree1->size=get_tree_size(tree1)-1;
+		set_root(FDtree1,get_right(currentnode1));
+
+		struct tree_t *FDtree2=new_tree();
+		FDtree2->size=get_tree_size(tree2)-1;
+		set_root(FDtree2,get_left(currentnode1));
+
+		struct tree_t *FGtree1=new_tree();
+		FGtree1->size=get_tree_size(tree1)-1;
+		set_root(FGtree1,get_left(currentnode1));
+
+		struct tree_t *FGtree2=new_tree();
+		FGtree2->size=get_tree_size(tree2)-1;
+		set_root(FGtree2,get_left(currentnode1));
+
+		return compare_tree(FDtree1,FDtree2) && compare_tree(FGtree1,FGtree2);
+
+	}
+
+
+
+}
+
+
+
 void test_list() {
 	printf("\n");
 	printf("=============================================== \n");
@@ -1019,6 +1075,12 @@ void test_fichier() {
 	test_load_segments();
 	printf("Test save_intersections (affiche probleme) \n");
 	test_save_intersections();
+}
+
+void test_tree() {
+	// test de compare_tree
+	struct tree_t *tree1=new_tree();
+
 }
 
 
