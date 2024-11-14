@@ -120,7 +120,7 @@ void increase_tree_size(struct tree_t * T) {
 //Rudy
 void decrease_tree_size(struct tree_t * T) {
 	assert(T);
-	// TODO
+	T->size--;
 }
 
 //Thomas
