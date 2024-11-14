@@ -108,7 +108,7 @@ unsigned int get_tree_size(const struct tree_t * T) {
 //Thomas
 struct tree_node_t * get_root(const struct tree_t * T) {
 	assert(T);
-	// TODO
+	return T->root;
 }
 
 //Rudy
