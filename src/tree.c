@@ -126,7 +126,7 @@ void decrease_tree_size(struct tree_t * T) {
 //Thomas
 void set_root(struct tree_t * T, struct tree_node_t * new_root) {
 	assert(T);
-	// TODO
+	T->root = new_root;
 }
 
 /**
