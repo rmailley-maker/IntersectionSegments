@@ -1403,7 +1403,15 @@ void test_find_max() {
 		printf("probleme 4 \n");
 	}
 
+	struct tree_t *tree=arbre_cours();
+
 	//cas de l'arbre du cours
+	if(intEqualTo(get_tree_node_key(tree_find_max(get_root(tree))),&i6)) {
+		viewInt(get_tree_node_key(tree_find_max(get_root(tree))));
+		printf("\n");
+		printf("probleme 5 \n");
+	}
+
 }
 
 

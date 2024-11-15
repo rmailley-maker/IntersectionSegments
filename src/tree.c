@@ -260,16 +260,6 @@ struct tree_node_t * tree_find_min(struct tree_node_t * curr) {
 //Rudy
 struct tree_node_t * tree_find_max(struct tree_node_t * curr) {
 	assert(curr);
-	if(get_left(curr)!=NULL && get_right(curr)!=NULL) {
-		struct tree_node_t * maxLeft = tree_find_min(get_left(curr));
-		struct tree_node_t * maxRight = tree_find_max(get_right(curr));
-		if(get_tree_node_key(maxLeft)>get_tree_node_key(maxRight)) {
-			return maxLeft;
-		}
-		else {
-			return maxRight;
-		}
-	}
 	if(get_right(curr)!=NULL) {
 		return tree_find_max(get_right(curr));
 	}
