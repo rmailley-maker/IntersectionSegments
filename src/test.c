@@ -65,6 +65,7 @@ void test_list_insert_last() {
 	if (compare_lists(L, (void*) tab, 2) == 0) printf("problème 2 \n");
 	list_insert_last(L, i3);
 	if (compare_lists(L, (void*) tab, 3) == 0) printf("problème 3 \n");
+	delete_list(L,freeInt);
 
 }
 
