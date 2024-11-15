@@ -102,6 +102,7 @@ void test_list_insert_first() {
 	if(compare_lists(L, (void*) tab, 3)==0) {
 		printf("problème 3 \n");
 	}
+	delete_list(L,freeInt);
 }
 
 void test_list_remove_first() {
@@ -138,7 +139,7 @@ void test_list_remove_first() {
 	if(compare_lists(L, (void*) tab, 0)==0 || currentData == NULL || *currentData != *i3) {
 		printf("Problème avec suppression de 3", *currentData);
 	}
-
+	delete_list(L,freeInt);
 
 }
 void test_list_find_node() {
@@ -195,7 +196,7 @@ void test_list_find_node() {
 	if (*(int*)get_list_node_data(get_successor(nodeTrouve)) != *i3) {
 		printf("problème 5\n");
 	}
-
+	delete_list(L,freeInt);
 
 
 
@@ -238,6 +239,7 @@ void test_list_remove_last() {
 	if(compare_lists(L, (void*) tab, 0)==0 || currentData != NULL) {
 		printf("Problème avec suppression dans liste vide");
 	}
+	delete_list(L,freeInt);
 
 }
 
@@ -305,6 +307,7 @@ void test_list_remove_node() {
 	if(compare_lists(L, (void*)tab, 0) == 0 || currentData == NULL || *currentData != *i1) {
 		printf("Problème suppression de 1\n");
 	}
+	delete_list(L,freeInt);
 
 
 
@@ -342,6 +345,7 @@ void test_view_list() {
 	printf("1 <-> 2 <-> 3 => ");
 	view_list(L,viewInt);
 	printf("\n");
+	delete_list(L,freeInt);
 }
 
 void test_list_insert_after() {
@@ -402,6 +406,7 @@ void test_list_insert_after() {
 
 	if(compare_lists(L,(void*)tab, 4)==0)
 		printf("problème 6 \n");
+	delete_list(L,freeInt);
 
 
 }
@@ -456,6 +461,7 @@ void test_list_swap_nodes_data() {
 	if(compare_lists(L, (void*) tab, 3) == 0) {
 		printf("Problème échange 1er élément avec lui-même");
 	}
+	delete_list(L,freeInt);
 
 
 }
@@ -787,6 +793,7 @@ static void test_rational() {
 int test_new_list() {
 	const struct list_t * L=new_list();
 	return get_list_size(L)==0;
+
 }
 
 int test_get_list_head() {
@@ -818,6 +825,7 @@ int test_set_list_size() {
 	list_insert_last(L,i2);
 	set_list_size(L,100);
 	return get_list_size(L) == 100;
+	delete_list(L,freeInt);
 }
 
 //procédures test geometry
@@ -846,6 +854,7 @@ void test_print_point() {
 	printf("affichage obtenu : ");
 	print_point(p);
 	printf("\n");
+	free(p);
 
 }
 
@@ -863,6 +872,8 @@ void test_load_segments() {
 	printf("affichage obtenu : ");
 	view_list(L,print_segment);
 	printf("\n");
+
+	delete_list(L,free_segment);
 
 }
 
@@ -923,6 +934,8 @@ void test_save_intersections() {
 		}
 	}
 
+
+
 }
 
 void test_print_segment() {
@@ -932,6 +945,8 @@ void test_print_segment() {
 	printf("[(2/3, 1/2);(5, 4/5)] -> ");
 	print_segment(s);
 	printf("\n");
+
+	free_segment(s);
 
 }
 
@@ -981,6 +996,9 @@ void test_get_intersection_point() {
 		printf("Problème de intersection de [(0,0);(2,2)] et [(3,3);(6,6)]");
 	}
 
+	free_segment(s1);
+	free_segment(s2);
+
 
 }
 
@@ -1004,7 +1022,9 @@ int compare_list_point(struct list_t* L, struct Point* l2[], int size) {
 		}
 		currentNode = get_successor(currentNode);
 	}
+	free(currentNode);
 	return 1;
+
 
 }
 
@@ -1026,6 +1046,7 @@ int test_all_pairs() {
 	supposedIntersectionsPoint[5] = new_point(new_fraction(8,13),new_fraction(31,13));
 
 	return compare_list_point(intersections, supposedIntersectionsPoint, 6);
+
 
 }
 
@@ -1282,6 +1303,75 @@ void test_view_tree() {
 	printf("\n");
 }
 
+void test_find_max() {
+	int* i1 = (int*)malloc(sizeof(int));
+	int* i2 = (int*)malloc(sizeof(int));
+	int* i3 = (int*)malloc(sizeof(int));
+	int* i4 = (int*)malloc(sizeof(int));
+	int* i5 = (int*)malloc(sizeof(int));
+	int* i6 = (int*)malloc(sizeof(int));
+	int* i7 = (int*)malloc(sizeof(int));
+	int* i8 = (int*)malloc(sizeof(int));
+
+	*i1 = 13;
+	*i2 = 9;
+	*i3 = 22;
+	*i4 = 4;
+	*i5 = 17;
+	*i6 = 31;
+	*i7 = 1;
+	*i8 = 6;
+
+
+	struct tree_node_t *node1= create_tree_node(i1,i1);
+
+	//cas d'un seul noeud
+	if(tree_find_max(node1)!=node1) {
+		printf("probleme 1 \n");
+	}
+
+	struct tree_node_t *node2 = create_tree_node(i2,i2);
+	set_left(node1,node2);
+
+	//cas d'un noeud qui a un seul fils gauche
+	if(tree_find_max(node1)!=node1) {
+		printf("probleme 2 \n");
+	}
+
+	struct tree_node_t *node3 = create_tree_node(i3,i3);
+	struct tree_node_t *node6 = create_tree_node(i6,i6);
+
+	set_right(node3,node6);
+
+	//cas d'un noeud qui a un seul fils droit
+	if(tree_find_max(node3)!=node6){
+		printf("probleme 3 \n");
+	}
+
+	struct tree_node_t *node5 = create_tree_node(i5,i5);
+	set_right(node1,node5);
+
+	//cas d'un noeud qui a deux fils
+	if(tree_find_max(node1)!=node5) {
+		printf("probleme 4 \n");
+	}
+
+	//cas de l'arbre du cours
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
 
 void test_list() {
 	printf("\n");
@@ -1353,6 +1443,11 @@ void test_tree_t() {
 	test_compare_tree();
 	printf("test de l'affichage : \n");
 	test_view_tree();
+
+	printf("test de tree_find_max (affiche problème) : \n");
+	test_find_max();
+
+
 
 }
 
