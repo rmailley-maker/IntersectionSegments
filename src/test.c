@@ -1132,7 +1132,7 @@ void test_compare_tree() {
 		printf("problme 3 \n");
 	}
 
-	set_right(tree1, NULL);
+	set_right(node1, NULL);
 	set_left(node1,node2);
 
 
