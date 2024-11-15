@@ -164,7 +164,7 @@ static void delete_tree_node(struct tree_node_t * curr, void (*freeKey)(void *),
 //Rudy
 void delete_tree(struct tree_t * T, void (*freeKey)(void *), void (*freeData)(void *)) {
 	assert(T);
-	//TODO
+	delete_tree_node(get_root(T), freeKey, freeData);
 }
 
 /**
