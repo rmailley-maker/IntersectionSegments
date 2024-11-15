@@ -165,8 +165,18 @@ void delete_tree(struct tree_t * T, void (*freeKey)(void *), void (*freeData)(vo
  */
 
 //Thomas
+//format : {<cléN1>;<valeurN1>} {<cléN2>;<valeurN2>}...
 static void view_tree_inorder(struct tree_node_t * curr, void (*viewKey)(const void *), void (*viewData)(const void *)) {
-	// TODO
+	if(curr == NULL) {
+		return;
+	}
+	view_tree_inorder(get_left(curr),viewKey,viewData);
+	printf("{");
+	viewKey(get_tree_node_key(curr));
+	printf(";");
+	viewData(get_tree_node_data(curr));
+	printf("} ");
+	view_tree_inorder(get_right(curr),viewKey,viewData);
 }
 
 // NB : Utiliser la procédure récursive view_tree_inorder.
@@ -174,7 +184,7 @@ static void view_tree_inorder(struct tree_node_t * curr, void (*viewKey)(const v
 //Thomas
 void view_tree(const struct tree_t * T, void (*viewKey)(const void * key), void (*viewData)(const void * data)) {
 	assert(T);
-	// TODO
+	view_tree_inorder(get_root(T),viewKey,viewData);
 }
 
 /**

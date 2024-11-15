@@ -1201,6 +1201,86 @@ void test_compare_tree() {
 
 }
 
+static struct tree_node_t * create_tree_node(void * key, void * data) {
+	struct tree_node_t * node = malloc(sizeof(struct tree_node_t));
+	node->key = key;
+	node->data = data;
+	node->left = NULL;
+	node->right = NULL;
+	return node;
+}
+
+void test_view_tree() {
+
+	int* i1 = (int*)malloc(sizeof(int));
+	int* i2 = (int*)malloc(sizeof(int));
+	int* i3 = (int*)malloc(sizeof(int));
+	int* i4 = (int*)malloc(sizeof(int));
+	int* i5 = (int*)malloc(sizeof(int));
+	int* i6 = (int*)malloc(sizeof(int));
+	int* i7 = (int*)malloc(sizeof(int));
+	int* i8 = (int*)malloc(sizeof(int));
+
+	*i1 = 13;
+	*i2 = 9;
+	*i3 = 22;
+	*i4 = 4;
+	*i5 = 17;
+	*i6 = 31;
+	*i7 = 1;
+	*i8 = 6;
+
+	//affichage arbre vide
+	struct tree_t* tree = new_tree();
+	printf(" => ");
+	view_tree(tree,viewInt,viewInt);
+	printf("\n");
+
+	//affichage arbre avec racine seulement
+	struct tree_node_t *node1 = create_tree_node(i1,i1);
+	set_root(tree, node1);
+	printf("{13;13} => ");
+	view_tree(tree,viewInt,viewInt);
+	printf("\n");
+
+	//affichage arbre avec fils gauche uniquement
+	struct tree_node_t *node2 = create_tree_node(i2,i2);
+	set_left(node1,node2);
+	printf("{9;9} {13;13} => ");
+	view_tree(tree,viewInt,viewInt);
+	printf("\n");
+
+	//affichage arbre avec fils droit uniquement
+	struct tree_node_t *node3 = create_tree_node(i3,i3);
+	set_left(node1,NULL);
+	set_right(node1,node3);
+	printf("{13;13} {22;22} => ");
+	view_tree(tree,viewInt,viewInt);
+	printf("\n");
+
+	//affichage arbre avec les deux fils
+	set_left(node1,node2);
+	printf("{9;9} {13;13} {22;22} => ");
+	view_tree(tree,viewInt,viewInt);
+	printf("\n");
+
+	//affichage arbre complet (exemple du cours)
+	struct tree_node_t *node4 = create_tree_node(i4,i4);
+	struct tree_node_t *node5 = create_tree_node(i5,i5);
+	struct tree_node_t *node6 = create_tree_node(i6,i6);
+	struct tree_node_t *node7 = create_tree_node(i7,i7);
+	struct tree_node_t *node8 = create_tree_node(i8,i8);
+
+	set_left(node2,node4);
+	set_left(node3,node5);
+	set_right(node3,node6);
+	set_left(node4,node7);
+	set_right(node4,node8);
+	printf("{1;1} {4;4} {6;6} {9;9} {13;13} {17;17} {22;22} {31;31} => ");
+	view_tree(tree,viewInt,viewInt);
+	printf("\n");
+}
+
 
 void test_list() {
 	printf("\n");
@@ -1270,6 +1350,8 @@ void test_tree_t() {
 	//test de compare tree
 	printf("test de la fonction compare tree (affiche problème) : \n");
 	test_compare_tree();
+	printf("test de l'affichage : \n");
+	test_view_tree();
 
 }
 
