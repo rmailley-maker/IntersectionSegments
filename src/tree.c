@@ -143,7 +143,20 @@ void set_root(struct tree_t * T, struct tree_node_t * new_root) {
 
 //Rudy
 static void delete_tree_node(struct tree_node_t * curr, void (*freeKey)(void *), void (*freeData)(void *)) {
-	// TODO
+	if(curr==NULL) {
+		return;
+	}
+	else {
+		delete_tree_node(get_left(curr), freeKey, freeData);
+		delete_tree_node(get_right(curr), freeKey, freeData);
+		if(freeKey != NULL) {
+			freeKey(get_tree_node_key(curr));
+		}
+		if(freeData != NULL) {
+			freeData(get_tree_node_data(curr));
+		}
+		free(curr);
+	}
 }
 
 // NB : Utiliser la procédure récursive delete_tree_node.
@@ -151,7 +164,7 @@ static void delete_tree_node(struct tree_node_t * curr, void (*freeKey)(void *),
 //Rudy
 void delete_tree(struct tree_t * T, void (*freeKey)(void *), void (*freeData)(void *)) {
 	assert(T);
-	// TODO
+	delete_tree_node(get_root(T), freeKey, freeData);
 }
 
 /**
