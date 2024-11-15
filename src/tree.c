@@ -216,7 +216,25 @@ void view_tree(const struct tree_t * T, void (*viewKey)(const void * key), void 
 //Thomas
 static void insert_tree_node(struct tree_node_t ** curr, void * key, void * data,
 							int (*precedes)(const void *, const void *)) {
-	// TODO
+
+	if(precedes(key,get_tree_node_key(*curr))) {
+		if(get_left(*curr) == NULL) {
+			set_left(*curr, new_tree_node(key,data));
+		} else {
+			struct tree_node_t* left = get_left(*curr);
+			insert_tree_node(&left, key, data, precedes);
+		}
+	} else {
+
+		if(get_right(*curr) == NULL) {
+			set_right(*curr, new_tree_node(key,data));
+		} else {
+			struct tree_node_t* right = get_right(*curr);
+			insert_tree_node(&right, key, data, precedes);
+		}
+
+	}
+
 }
 
 // NB : Utiliser la fonction récursive insert_tree_node.
@@ -224,7 +242,13 @@ static void insert_tree_node(struct tree_node_t ** curr, void * key, void * data
 //Thomas
 void tree_insert(struct tree_t * T, void * key, void * data, int (*precedes)(const void * a, const void * b)) {
 	assert(T);
-	// TODO
+	if(tree_is_empty(T)) {
+		set_root(T, new_tree_node(key,data));
+	} else {
+		struct tree_node_t* root = get_root(T);
+		insert_tree_node(&root, key, data, precedes);
+	}
+	increase_tree_size(T);
 }
 
 //Thomas

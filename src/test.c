@@ -1,3 +1,4 @@
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -1051,6 +1052,7 @@ int test_all_pairs() {
 }
 
 
+
 int compare_tree_node(struct tree_node_t *root1, struct tree_node_t *root2 ) {
 	if(root1==NULL && root2==NULL) {
 		return 1;
@@ -1232,6 +1234,49 @@ static struct tree_node_t * create_tree_node(void * key, void * data) {
 	return node;
 }
 
+struct tree_t* arbre_cours() {
+	struct tree_t* tree = new_tree();
+	tree->size = 8;
+	int* i1 = (int*)malloc(sizeof(int));
+	int* i2 = (int*)malloc(sizeof(int));
+	int* i3 = (int*)malloc(sizeof(int));
+	int* i4 = (int*)malloc(sizeof(int));
+	int* i5 = (int*)malloc(sizeof(int));
+	int* i6 = (int*)malloc(sizeof(int));
+	int* i7 = (int*)malloc(sizeof(int));
+	int* i8 = (int*)malloc(sizeof(int));
+
+	*i1 = 13;
+	*i2 = 9;
+	*i3 = 22;
+	*i4 = 4;
+	*i5 = 17;
+	*i6 = 31;
+	*i7 = 1;
+	*i8 = 6;
+
+	struct tree_node_t *node1 = create_tree_node(i1,i1);
+	struct tree_node_t *node2 = create_tree_node(i2,i2);
+	struct tree_node_t *node3 = create_tree_node(i3,i3);
+	struct tree_node_t *node4 = create_tree_node(i4,i4);
+	struct tree_node_t *node5 = create_tree_node(i5,i5);
+	struct tree_node_t *node6 = create_tree_node(i6,i6);
+	struct tree_node_t *node7 = create_tree_node(i7,i7);
+	struct tree_node_t *node8 = create_tree_node(i8,i8);
+
+	set_root(tree,node1);
+
+	set_left(node1,node2);
+	set_right(node1,node3);
+	set_left(node2,node4);
+	set_left(node3,node5);
+	set_right(node3,node6);
+	set_left(node4,node7);
+	set_right(node4,node8);
+
+	return tree;
+}
+
 void test_view_tree() {
 
 	int* i1 = (int*)malloc(sizeof(int));
@@ -1298,10 +1343,12 @@ void test_view_tree() {
 	set_right(node3,node6);
 	set_left(node4,node7);
 	set_right(node4,node8);
+
 	printf("{1;1} {4;4} {6;6} {9;9} {13;13} {17;17} {22;22} {31;31} => ");
 	view_tree(tree,viewInt,viewInt);
 	printf("\n");
 }
+
 
 void test_find_max() {
 	int* i1 = (int*)malloc(sizeof(int));
@@ -1357,17 +1404,99 @@ void test_find_max() {
 	}
 
 	//cas de l'arbre du cours
+}
 
 
 
 
+void test_insert_tree() {
+	int* i1 = (int*)malloc(sizeof(int));
+	int* i2 = (int*)malloc(sizeof(int));
+	int* i3 = (int*)malloc(sizeof(int));
+	int* i4 = (int*)malloc(sizeof(int));
+	int* i5 = (int*)malloc(sizeof(int));
+	int* i6 = (int*)malloc(sizeof(int));
+	int* i7 = (int*)malloc(sizeof(int));
+	int* i8 = (int*)malloc(sizeof(int));
+
+	*i1 = 13;
+	*i2 = 9;
+	*i3 = 22;
+	*i4 = 4;
+	*i5 = 17;
+	*i6 = 31;
+	*i7 = 1;
+	*i8 = 6;
+
+	struct tree_node_t* node1 = create_tree_node(i1,i1);
+	struct tree_node_t* node2 = create_tree_node(i2,i2);
+	struct tree_node_t* node3 = create_tree_node(i3,i3);
+	struct tree_node_t* node4 = create_tree_node(i4,i4);
+	struct tree_node_t* node5 = create_tree_node(i5,i5);
+	struct tree_node_t* node6 = create_tree_node(i6,i6);
+	struct tree_node_t* node7 = create_tree_node(i7,i7);
+	struct tree_node_t* node8 = create_tree_node(i8,i8);
+
+	//arbre vide
+	struct tree_t* currentTree = new_tree();
+	tree_insert(currentTree, i1,i1,intSmallerThan);
+
+	struct tree_t* expectedTree = new_tree();
+	set_root(expectedTree,node1);
+	increase_tree_size(expectedTree);
+	if(!compare_tree(currentTree,expectedTree)) {
+		printf("Problème 1\n");
+	}
 
 
+	tree_insert(currentTree,i2,i2,intSmallerThan);
+	set_left(node1,node2);
+	increase_tree_size(expectedTree);
+	if(!compare_tree(currentTree,expectedTree)) {
+		printf("Problème 2\n");
+	}
 
+	tree_insert(currentTree, i3,i3, intSmallerThan);
+	set_right(node1,node3);
+	increase_tree_size(expectedTree);
+	if(!compare_tree(currentTree,expectedTree)) {
+		printf("Problème 3\n");
+	}
 
+	tree_insert(currentTree,i4,i4, intSmallerThan);
+	set_left(node1, node4);
+	increase_tree_size(expectedTree);
+	if(!compare_tree(currentTree,expectedTree)) {
+		printf("Problème 4\n");
+	}
 
+	tree_insert(currentTree,i5,i5, intSmallerThan);
+	set_left(node2,node5);
+	increase_tree_size(expectedTree);
+	if(!compare_tree(currentTree,expectedTree)) {
+		printf("Problème 5\n");
+	}
 
+	tree_insert(currentTree, i6,i6, intSmallerThan);
+	set_right(node2, node6);
+	increase_tree_size(expectedTree);
+	if(!compare_tree(currentTree,expectedTree)) {
+		printf("Problème 6\n");
+	}
 
+	tree_insert(currentTree,i7,i7, intSmallerThan);
+	set_left(node4,node7);
+	increase_tree_size(expectedTree);
+	if(!compare_tree(currentTree,expectedTree)) {
+		printf("Problème 7\n");
+	}
+
+	tree_insert(currentTree,i8,i8, intSmallerThan);
+	set_right(node4,node8);
+	increase_tree_size(expectedTree);
+	if(!compare_tree(currentTree,expectedTree)) {
+		printf("Problème 8\n");
+	}
 
 
 }
@@ -1443,6 +1572,7 @@ void test_tree_t() {
 	test_compare_tree();
 	printf("test de l'affichage : \n");
 	test_view_tree();
+	printf("test de insert_tree (affiche problème) : \n");
 
 	printf("test de tree_find_max (affiche problème) : \n");
 	test_find_max();
