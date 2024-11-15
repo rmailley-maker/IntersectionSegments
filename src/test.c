@@ -1548,6 +1548,59 @@ void test_insert_tree() {
 
 }
 
+void test_find_min() {
+
+	int* i1 = (int*)malloc(sizeof(int));
+	int* i2 = (int*)malloc(sizeof(int));
+	int* i3 = (int*)malloc(sizeof(int));
+	int* i7 = (int*)malloc(sizeof(int));
+	*i1 = 13;
+	*i2 = 9;
+	*i3 = 22;
+	*i7 = 1;
+
+	//Cas un seul noeud
+	struct tree_t* tree = new_tree();
+	struct tree_node_t* node1 = create_tree_node(i1,i1);
+	set_root(tree,node1);
+
+
+	if(tree_find_min(node1) != node1) {
+		printf("Problème 1\n");
+	}
+
+	//Fils gauche uniquement
+	struct tree_node_t* node2 = create_tree_node(i2,i2);
+	set_left(node1,node2);
+
+	if(tree_find_min(node1) != node2) {
+		printf("Problème 2\n");
+	}
+
+	//Fils droit uniquement
+	struct tree_node_t* node3 = create_tree_node(i3,i3);
+	set_left(node1,NULL);
+	set_right(node1,node3);
+
+	if(tree_find_min(node1) != node1) {
+		printf("Problème 3\n");
+	}
+
+	//Fils gauche et fils droit
+	set_left(node1,node2);
+
+	if(tree_find_min(node1) != node2) {
+		printf("Problème 4");
+	}
+
+	struct tree_t* arbreComplet = arbre_cours();
+
+	if(!intEqualTo(get_tree_node_key(tree_find_min(get_root(arbreComplet))), i7)) {
+		printf("Problème 5");
+	}
+
+}
+
 
 void test_list() {
 	printf("\n");
@@ -1620,6 +1673,8 @@ void test_tree_t() {
 	printf("test de l'affichage : \n");
 	test_view_tree();
 	printf("test de insert_tree (affiche problème) : \n");
+	printf("test de tree_find_min (affiche problème) : \n");
+	test_find_min();
 
 	printf("test de tree_find_max (affiche problème) : \n");
 	test_find_max();

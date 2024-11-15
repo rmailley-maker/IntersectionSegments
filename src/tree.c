@@ -254,7 +254,11 @@ void tree_insert(struct tree_t * T, void * key, void * data, int (*precedes)(con
 //Thomas
 struct tree_node_t * tree_find_min(struct tree_node_t * curr) {
 	assert(curr);
-	// TODO
+	if(get_left(curr) == NULL) {
+		return curr;
+	} else {
+		return tree_find_min(get_left(curr));
+	}
 }
 
 //Rudy
