@@ -1562,6 +1562,154 @@ void test_find_min() {
 
 }
 
+void test_tree_find_node() {
+	int * i1= (int*)malloc(sizeof(int));
+	int * i2 = (int*)malloc(sizeof(int));
+	int * i3 = (int*)malloc(sizeof(int));
+	int * i4 = (int*)malloc(sizeof(int));
+	int * i5 = (int*)malloc(sizeof(int));
+	int * i6 = (int*)malloc(sizeof(int));
+	int * i7 = (int*)malloc(sizeof(int));
+	int * i8 = (int*)malloc(sizeof(int));
+	int * i9 = (int*)malloc(sizeof(int));
+
+	*i1 = 13;
+	*i2 = 9;
+	*i3 = 22;
+	*i4 = 4;
+	*i5 = 17;
+	*i6 = 31;
+	*i7 = 1;
+	*i8 = 6;
+	*i9 = 2;
+	//Cas arbre vide
+	struct tree_t* tree = new_tree();
+	struct tree_node_t* node1 = create_tree_node(i1,i1);
+
+	struct tree_node_t* actualNode = tree_find_node(get_root(tree), get_tree_node_key(node1), intSmallerThan) ;
+
+	if(actualNode != NULL) {
+		printf("Problème 1\n");
+	}
+
+	//Un seul élément
+	set_root(tree,node1);
+
+	actualNode = tree_find_node(get_root(tree), get_tree_node_key(node1), intSmallerThan);
+
+	if(!intEqualTo(get_tree_node_key(actualNode), i1)) {
+		printf("Problème 2\n");
+	}
+
+	//Insertion fils gauche
+	struct tree_node_t* node2 = create_tree_node(i2,i2);
+	set_left(node1,node2);
+	actualNode = tree_find_node(get_root(tree), get_tree_node_key(node2), intSmallerThan);
+
+	if(!intEqualTo(get_tree_node_key(actualNode), i2)) {
+		printf("Problème 3\n");
+	}
+
+	//Cas fils droit uniquement
+	set_left(node1,NULL);
+	struct tree_node_t* node3 = create_tree_node(i3,i3);
+	set_right(node1,node3);
+
+	actualNode = tree_find_node(get_root(tree), get_tree_node_key(node3), intSmallerThan);
+
+	if(!intEqualTo(get_tree_node_key(actualNode), i3)) {
+		printf("Problème 4\n");
+	}
+
+	//Cas deux fils : on essaye les 3 noeuds + un quatrième noeud qui n'existe pas
+	set_left(node1,node2);
+
+	actualNode = tree_find_node(get_root(tree), get_tree_node_key(node1), intSmallerThan);
+	if(!intEqualTo(get_tree_node_key(actualNode), i1)) {
+		printf("Problème 5\n");
+	}
+
+	actualNode = tree_find_node(get_root(tree), get_tree_node_key(node2), intSmallerThan);
+	if(!intEqualTo(get_tree_node_key(actualNode), i2)) {
+		printf("Problème 6\n");
+	}
+
+	actualNode = tree_find_node(get_root(tree), get_tree_node_key(node3), intSmallerThan);
+	if(!intEqualTo(get_tree_node_key(actualNode), i3)) {
+		printf("Problème 7\n");
+	}
+
+	struct tree_node_t* node4 = create_tree_node(i4,i4);
+	actualNode = tree_find_node(get_root(tree), get_tree_node_key(node4), intSmallerThan);
+	if(actualNode != NULL) {
+		printf("Problème 8\n");
+	}
+
+	//On prend l'arbre du cours et on teste la présence de tous les éléments + on test avec un élément inexistant
+
+	struct tree_node_t* node5 = create_tree_node(i5,i5);
+	struct tree_node_t* node6 = create_tree_node(i6,i6);
+	struct tree_node_t* node7 = create_tree_node(i7,i7);
+	struct tree_node_t* node8 = create_tree_node(i8,i8);
+
+	struct tree_t* arbreComplet = arbre_cours();
+
+	actualNode = tree_find_node(get_root(arbreComplet), get_tree_node_key(node1), intSmallerThan);
+	if(!intEqualTo(get_tree_node_key(actualNode), i1)) {
+		printf("Problème 9\n");
+	}
+
+	actualNode = tree_find_node(get_root(arbreComplet), get_tree_node_key(node2), intSmallerThan);
+	if(!intEqualTo(get_tree_node_key(actualNode), i2)) {
+		printf("Problème 10\n");
+	}
+
+	actualNode = tree_find_node(get_root(arbreComplet), get_tree_node_key(node3), intSmallerThan);
+	if(!intEqualTo(get_tree_node_key(actualNode), i3)) {
+		printf("Problème 11\n");
+	}
+
+	actualNode = tree_find_node(get_root(arbreComplet), get_tree_node_key(node4), intSmallerThan);
+	if(!intEqualTo(get_tree_node_key(actualNode), i4)) {
+		printf("Problème 12\n");
+	}
+
+	actualNode = tree_find_node(get_root(arbreComplet), get_tree_node_key(node5), intSmallerThan);
+	if(!intEqualTo(get_tree_node_key(actualNode), i5)) {
+		printf("Problème 13\n");
+	}
+
+	actualNode = tree_find_node(get_root(arbreComplet), get_tree_node_key(node6), intSmallerThan);
+	if(!intEqualTo(get_tree_node_key(actualNode), i6)) {
+		printf("Problème 14\n");
+	}
+
+	actualNode = tree_find_node(get_root(arbreComplet), get_tree_node_key(node7), intSmallerThan);
+	if(!intEqualTo(get_tree_node_key(actualNode), i7)) {
+		printf("Problème 15\n");
+	}
+
+	actualNode = tree_find_node(get_root(arbreComplet), get_tree_node_key(node8), intSmallerThan);
+	if(!intEqualTo(get_tree_node_key(actualNode), i8)) {
+		printf("Problème 16\n");
+	}
+
+	struct tree_node_t* node9 = create_tree_node(i9,i9);
+
+	actualNode = tree_find_node(get_root(arbreComplet), get_tree_node_key(node9), intSmallerThan);
+
+	if(actualNode != NULL) {
+		printf("Problème 17\n");
+	}
+
+
+
+
+
+
+
+}
+
 
 void test_list() {
 	printf("\n");
@@ -1639,6 +1787,8 @@ void test_tree_t() {
 
 	printf("test de tree_find_max (affiche problème) : \n");
 	test_find_max();
+	printf("test de tree_find_node (affiche problème) : \n");
+	test_tree_find_node();
 
 
 

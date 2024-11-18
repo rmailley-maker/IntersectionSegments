@@ -272,7 +272,17 @@ struct tree_node_t * tree_find_max(struct tree_node_t * curr) {
 
 //Thomas
 struct tree_node_t * tree_find_node(struct tree_node_t * curr, const void * key, int (*precedes)(const void *, const void *)) {
-	// TODO
+	if(curr == NULL) {
+		return NULL;
+	}
+
+	if(precedes(key, get_tree_node_key(curr))) {
+		return tree_find_node(get_left(curr), key, precedes);
+	} else if(precedes(get_tree_node_key(curr), key)) {
+		return tree_find_node(get_right(curr), key, precedes);
+	} else {
+		return curr;
+	}
 }
 
 //Thomas
