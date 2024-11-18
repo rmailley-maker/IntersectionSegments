@@ -1406,14 +1406,53 @@ void test_find_max() {
 	struct tree_t *tree=arbre_cours();
 
 	//cas de l'arbre du cours
-	if(intEqualTo(get_tree_node_key(tree_find_max(get_root(tree))),&i6)) {
-		viewInt(get_tree_node_key(tree_find_max(get_root(tree))));
-		printf("\n");
+	if(!intEqualTo(get_tree_node_key(tree_find_max(get_root(tree))),i6)) {
 		printf("probleme 5 \n");
 	}
 
 }
 
+void test_tree_find_successor() {
+	struct tree_t *tree=arbre_cours();
+
+	int* i1 = (int*)malloc(sizeof(int));
+	int* i2 = (int*)malloc(sizeof(int));
+	int* i3 = (int*)malloc(sizeof(int));
+	int* i4 = (int*)malloc(sizeof(int));
+	int* i5 = (int*)malloc(sizeof(int));
+	int* i6 = (int*)malloc(sizeof(int));
+	int* i7 = (int*)malloc(sizeof(int));
+	int* i8 = (int*)malloc(sizeof(int));
+
+	*i1 = 13;
+	*i2 = 9;
+	*i3 = 22;
+	*i4 = 4;
+	*i5 = 17;
+	*i6 = 31;
+	*i7 = 1;
+	*i8 = 6;
+
+	//cas où il n'y a pas de successeur
+	if(tree_find_successor(get_root(tree),i2,intSmallerThan)!=NULL) {
+		printf("probleme 1 \n");
+	}
+
+	//cas où il y a un seul successeur
+	if(!intEqualTo(get_tree_node_key(tree_find_successor(get_root(tree),i3,intSmallerThan)),i6)) {
+		printf("probleme 2 \n");
+	}
+
+	//cas où il y a 2 successeurs potentiels
+	if(!intEqualTo(get_tree_node_key(tree_find_successor(get_root(tree),i1,intSmallerThan)),i3)) {
+		printf("probleme 3 \n");
+	}
+
+	//cas supplémentaire avec key=i8 car il n'a pas de fils gauche ni de fils droit
+	if(tree_find_successor(get_root(tree),i8,intSmallerThan)!=NULL) {
+		printf("probleme 4 \n");
+	}
+}
 
 
 
@@ -1789,6 +1828,9 @@ void test_tree_t() {
 	test_find_max();
 	printf("test de tree_find_node (affiche problème) : \n");
 	test_tree_find_node();
+
+	printf("test de tree_find_successor (affiche problème) : \n");
+	test_tree_find_successor();
 
 
 

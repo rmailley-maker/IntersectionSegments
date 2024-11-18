@@ -294,7 +294,28 @@ struct tree_node_t * tree_find_predecessor(struct tree_node_t * curr, const void
 //Rudy
 struct tree_node_t * tree_find_successor(struct tree_node_t * curr, const void * key, int (*precedes)(const void *, const void *)) {
 	assert(curr);
-	// TODO
+	if(get_left(curr)==NULL && get_right(curr)==NULL) {
+		return NULL;
+	}
+	else {
+		if(precedes(key,get_tree_node_key(curr))) {
+			return tree_find_successor(get_left(curr),key,precedes);
+		}
+		else if(precedes(get_tree_node_key(curr),key)) {
+			return tree_find_successor(get_right(curr),key,precedes);
+		}
+		else {
+			/**
+			 * Si la clé du noeud n'est ni inférieur ni supérieur à
+			 * la clé de la racine, cela signifie que la clé du noeud est
+			 * égale à la clé de la racine. On est donc sur le noeud que l'on
+			 * cherche.
+			 */
+			return get_right(curr);
+
+		}
+
+	}
 }
 
 /**
