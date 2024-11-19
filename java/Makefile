@@ -1,6 +1,6 @@
 PKG_DIR = application
 
-FLAGS = --module-path /usr/share/openjfx/lib/ --add-modules javafx.controls,javafx.fxml
+FLAGS = --module-path /usr/lib/jvm/java-21-openjdk-amd64/lib --add-modules javafx.controls,javafx.fxml
 
 JC = javac
 JC_FLAGS = -g -Xlint $(FLAGS)

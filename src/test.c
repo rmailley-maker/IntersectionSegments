@@ -1443,8 +1443,13 @@ void test_tree_find_successor() {
 		printf("probleme 2 \n");
 	}
 
-	//cas où il y a 2 successeurs potentiels
-	if(!intEqualTo(get_tree_node_key(tree_find_successor(get_root(tree),i1,intSmallerThan)),i3)) {
+	//cas où il y a 3 successeurs potentiels
+	if(!intEqualTo(get_tree_node_key(tree_find_successor(get_root(tree),i1,intSmallerThan)),i5)) {
+		printf("probleme 3 \n");
+	}
+
+	//cas avec key=i4
+	if(!intEqualTo(get_tree_node_key(tree_find_successor(get_root(tree),i4,intSmallerThan)),i8)) {
 		printf("probleme 3 \n");
 	}
 

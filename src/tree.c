@@ -311,7 +311,10 @@ struct tree_node_t * tree_find_successor(struct tree_node_t * curr, const void *
 			 * égale à la clé de la racine. On est donc sur le noeud que l'on
 			 * cherche.
 			 */
-			return get_right(curr);
+			if(get_right(curr)!=NULL) {
+				//On utilise tree_find_min pour trouver le nœud qui contient la clé la plus petite
+				tree_find_min(get_right(curr));
+			}
 
 		}
 
