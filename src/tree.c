@@ -288,7 +288,53 @@ struct tree_node_t * tree_find_node(struct tree_node_t * curr, const void * key,
 //Thomas
 struct tree_node_t * tree_find_predecessor(struct tree_node_t * curr, const void * key, int (*precedes)(const void *, const void *)) {
 	assert(curr);
-	// TODO
+
+	void* rootKey = get_tree_node_key(curr);
+
+
+	/*
+	 Tant que la clé actuel est plus grande que la clé entré, on va à gauche pour passer en dessous de la clé dont on cherche le prédecesseur
+	 */
+
+	if(precedes(key, rootKey)) {
+		//S'il n'est pas possible d'aller davantage à gauche, alors ça veut dire qu'il n'y a pas de prédécesseur
+		if(get_left(curr) == NULL) {
+			return NULL;
+		}
+
+		return tree_find_predecessor(get_left(curr), key, precedes);
+	}
+
+	/*
+	 Si la clé actuel est plus petite que la clé recherché, on essaye d'aller à gauche pour maximiser,
+	 si on ne peut pas, on a trouvé notre clé
+	 */
+	if(precedes(rootKey, key)) {
+		if(get_right(curr) == NULL) {
+			return curr;
+		}
+
+		struct tree_node_t* nextPredecessor = tree_find_predecessor(get_right(curr), key, precedes);
+		/*
+		 On n'est pas sûr de trouver un predecessor suivant en allant à droite, cela peut arriver notamment si le
+		 predecessor se trouve à des niveaux supérieur au noeud de la clé recherché. C'est ici le cas avec pred(17) = 13
+		 */
+		if(nextPredecessor == NULL) {
+			return curr;
+		} else {
+			return nextPredecessor;
+		}
+	}
+
+	/*
+	 SI la clé actuel est égal à la clé, comme c'est une inégalité strict qu'on recherche,
+	 même chose que le cas où elle est supérieur à la clé entré
+	 */
+	if(get_left(curr) == NULL) {
+		return NULL;
+	}
+	return tree_find_predecessor(get_left(curr), key, precedes);
+
 }
 
 //Rudy

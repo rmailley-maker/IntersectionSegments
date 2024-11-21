@@ -1754,6 +1754,185 @@ void test_tree_find_node() {
 
 }
 
+void test_tree_find_predecessor () {
+	struct tree_t* tree = new_tree();
+	int* i1 = malloc(sizeof(int));
+	int* i2 = malloc(sizeof(int));
+	int* i3 = malloc(sizeof(int));
+
+	*i1 = 13;
+	*i2 = 9;
+	*i3 = 22;
+
+	//Cas arbre à 1 élément
+
+
+	tree_insert(tree, i1,i1,intSmallerThan);
+
+	struct tree_node_t* actual = tree_find_predecessor(get_root(tree),i1,intSmallerThan);
+/*
+	int i = 1;
+	printf("test %d",i);
+	i++;
+	if(actual != NULL) {
+		printf("Problème 1\n");
+	}
+
+	//Cas arbre avec fils gauche
+
+	//Predecesseur de 13
+
+	tree_insert(tree,i2,i2,intSmallerThan);
+
+	actual = tree_find_predecessor(get_root(tree), i1,intSmallerThan);
+	printf("test %d",i);
+	i++;
+	if(!intEqualTo(get_tree_node_key(actual), i2)) {
+		printf("Problème 2\n");
+	}
+
+	//Predecesseur de 9
+
+
+	actual = tree_find_predecessor(get_root(tree),i2,intSmallerThan);
+	printf("test %d",i);
+	i++;
+	if(actual != NULL) {
+
+		printf("Problème 3\n");
+	}
+
+	//Cas avec arbre fils droit
+	set_left(get_root(tree), NULL);
+	tree_insert(tree,i3,i3, intSmallerThan);
+
+	//Prédecesseur de 13
+
+
+	actual = tree_find_predecessor(get_root(tree), i1, intSmallerThan);
+	printf("test %d",i);
+	i++;
+	if(actual != NULL) {
+		printf("Problème 4\n");
+	}
+
+	//Prédecesseur de 22
+
+
+	actual = tree_find_predecessor(get_root(tree), i3, intSmallerThan);
+	printf("test + %d",i);
+	i++;
+
+	if(!intEqualTo(i1, get_tree_node_key(actual))) {
+		printf("Problème 5\n");
+	}
+
+	//Arbre avec fils gauche + fils droit
+	tree_insert(tree, i2,i2, intSmallerThan);
+
+	//Prédecesseur de 13
+
+
+	actual = tree_find_predecessor(get_root(tree), i1, intSmallerThan);
+	printf("test + %d",i);
+	i++;
+	if(!intEqualTo(i2, get_tree_node_key(actual))) {
+		printf("Problème 6\n");
+	}
+
+	//Prédecessuer de 9
+
+	actual = tree_find_predecessor(get_root(tree), i2, intSmallerThan);
+	printf("test + %d",i);
+	i++;
+	if(actual != NULL) {
+		printf("Problème 7\n");
+	}
+
+	//Prédecesseur de 22
+
+	actual = tree_find_predecessor(get_root(tree),i3,intSmallerThan);
+	printf("test + %d",i);
+	i++;
+	if(!intEqualTo(i1, get_tree_node_key(actual))) {
+		printf("Problème 8\n");
+	}
+*/
+	//Test avec arbre du cours complet
+
+	struct tree_t* arbreComplet = arbre_cours();
+
+	int* i4 = malloc(sizeof(int));
+	int* i5 = malloc(sizeof(int));
+	int* i6 = malloc(sizeof(int));
+	int* i7 = malloc(sizeof(int));
+	int* i8 = malloc(sizeof(int));
+
+	*i4 = 4;
+	*i5 = 17;
+	*i6 = 31;
+	*i7 = 1;
+	*i8 = 6;
+
+	//Pred(13) = 9
+
+	actual = tree_find_predecessor(get_root(arbreComplet), i1, intSmallerThan);
+	if(!intEqualTo(i2, get_tree_node_key(actual))) {
+		printf("Problème 9\n");
+	}
+
+	//Pred(9) = 6
+
+	actual = tree_find_predecessor(get_root(arbreComplet), i2, intSmallerThan);
+	if(!intEqualTo(i8, get_tree_node_key(actual))) {
+		printf("Problème 10\n");
+	}
+
+	//Pred(22) = 17
+
+
+	actual = tree_find_predecessor(get_root(arbreComplet), i3, intSmallerThan);
+	if(!intEqualTo(i5,get_tree_node_key(actual))) {
+		printf("Problème 11\n");
+	}
+
+	//Pred(4) = 1
+
+	actual = tree_find_predecessor(get_root(arbreComplet), i4, intSmallerThan);
+	if(!intEqualTo(i7,get_tree_node_key(actual))) {
+		printf("Problème 12\n");
+	}
+
+	//Pred(17) = 13
+
+	actual = tree_find_predecessor(get_root(arbreComplet), i5, intSmallerThan);
+	if(!intEqualTo(i1, get_tree_node_key(actual))) {
+		printf("Problème 13\n");
+	}
+
+	//Pred(31) = 22
+
+	actual = tree_find_predecessor(get_root(arbreComplet), i6, intSmallerThan);
+	if(!intEqualTo(i3,get_tree_node_key(actual))) {
+		printf("Problème 14\n");
+	}
+
+	//Pred(1) = NULL
+
+	actual = tree_find_predecessor(get_root(arbreComplet), i7, intSmallerThan);
+	if(actual != NULL) {
+		printf("Problème 15\n");
+	}
+
+	//Pred(6) = 4
+
+	actual = tree_find_predecessor(get_root(arbreComplet), i8, intSmallerThan);
+	if(!intEqualTo(i4,get_tree_node_key(actual))) {
+		printf("Problème 16\n");
+	}
+
+}
+
 
 void test_list() {
 	printf("\n");
@@ -1836,6 +2015,9 @@ void test_tree_t() {
 
 	printf("test de tree_find_successor (affiche problème) : \n");
 	test_tree_find_successor();
+
+	printf("test de tree_find_predecessor (affiche problème) : \n");
+	test_tree_find_predecessor();
 
 
 
