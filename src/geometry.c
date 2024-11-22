@@ -104,13 +104,13 @@ void print_segment(const void * s) {
 	print_point(get_endpoint2(segment));
 	printf("]");
 }
-//Rudy
+//Thomas
 int point_precedes(const void * p1, const void * p2) {
 	assert(p1);
 	assert(p2);
 	// TODO
 }
-//Thomas
+//Rudy
 int segment_precedes(const struct Segment * s1, const struct Segment * s2, struct Rational x0) {
 	assert(s1);
 	assert(s2);
