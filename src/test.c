@@ -1051,6 +1051,56 @@ int test_all_pairs() {
 
 }
 
+void test_point_precedes() {
+	//Cas où p1.x < p2.x
+	struct Point * p1 = new_point(new_entier(2),new_entier(1));
+	struct Point * p2 = new_point(new_entier(4),new_entier(2));
+	if(point_precedes(p1,p2) == 0) {
+		printf("Problème 1\n");
+	}
+
+	if(point_precedes(p2,p1) != 0) {
+		printf("Problème 2\n");
+	}
+
+	//Cas où p1.x = p2.x et p1.y > p2.y
+
+	set_x(p2,get_x(p1));
+	set_y(p2,new_entier(0));
+
+	if(point_precedes(p1,p2) == 0) {
+		printf("Problème 3\n");
+	}
+
+	if(point_precedes(p2,p1) != 0) {
+		printf("Problème 4\n");
+	}
+
+	//Cas où p1.x > p2.x
+	set_x(p1, new_entier(5));
+
+	if(point_precedes(p1,p2) != 0) {
+		printf("Problème 5\n");
+	}
+
+	if(point_precedes(p2,p1) == 0) {
+		printf("Problème 6\n");
+	}
+
+	//Cas où p1.x = p2.x et p1.y < p2.y
+	set_x(p1,get_x(p2));
+	set_y(p1, new_entier(-1));
+
+	if(point_precedes(p1,p2) != 0) {
+		printf("Problème 7\n");
+	}
+
+	if(point_precedes(p2,p1) == 0) {
+		printf("Problème 8\n");
+	}
+
+}
+
 
 
 int compare_tree_node(struct tree_node_t *root1, struct tree_node_t *root2 ) {
@@ -1954,6 +2004,8 @@ void test_geometry() {
 	test_print_segment();
 	printf("Test get_intersection_point (affiche problème) : \n");
 	test_get_intersection_point();
+	printf("Test point_precedes (affiche problème) : \n");
+	test_point_precedes();
 }
 
 void test_fichier() {
