@@ -1053,7 +1053,7 @@ int test_all_pairs() {
 
 
 
-int compare_tree_node(struct tree_node_t *root1, struct tree_node_t *root2 ) {
+int compare_tree_node(struct tree_node_t *root1, struct tree_node_t *root2, int (*precedesKey)(const void *, const void *),  int (*precedesData)(const void *, const void *)) {
 	if(root1==NULL && root2==NULL) {
 		return 1;
 	}
@@ -1062,12 +1062,21 @@ int compare_tree_node(struct tree_node_t *root1, struct tree_node_t *root2 ) {
 	if(root1==NULL || root2==NULL){
 		return 0;
 	}
-	if(get_tree_node_key(root1) != get_tree_node_key(root2)) {
+
+	if(precedesKey(get_tree_node_key(root1), get_tree_node_key(root2))) {
 		return 0;
 	}
-	if(get_tree_node_data(root1) != get_tree_node_data(root2)) {
+	if(precedesKey(get_tree_node_key(root2), get_tree_node_key(root1))) {
 		return 0;
 	}
+
+	if(precedesKey(get_tree_node_key(root1), get_tree_node_key(root2))) {
+		return 0;
+	}
+	if(precedesData(get_tree_node_data(root1), get_tree_node_data(root2))) {
+		return 0;
+	}
+
 	else {
 		//fils droit des noeuds
 		struct tree_node_t *FD1=get_right(root1);
@@ -1077,12 +1086,12 @@ int compare_tree_node(struct tree_node_t *root1, struct tree_node_t *root2 ) {
 		struct tree_node_t *FG1=get_left(root1);
 		struct tree_node_t *FG2=get_left(root2);
 
-		return compare_tree_node(FD1,FD2) && compare_tree_node(FG1,FG2);
+		return compare_tree_node(FD1,FD2, precedesKey, precedesData) && compare_tree_node(FG1,FG2, precedesKey, precedesData);
 
 	}
 }
 
-int compare_tree(struct tree_t *tree1, struct tree_t *tree2) {
+int compare_tree(struct tree_t *tree1, struct tree_t *tree2, int (*precedesKey)(const void *, const void *),  int (*precedesData)(const void *, const void *))  {
 	if(tree1==NULL && tree2==NULL) {
 		return 1;
 	}
@@ -1094,7 +1103,7 @@ int compare_tree(struct tree_t *tree1, struct tree_t *tree2) {
 		return 0;
 	}
 
-	return compare_tree_node(get_root(tree1),get_root(tree2));
+	return compare_tree_node(get_root(tree1),get_root(tree2), precedesKey, precedesData);
 }
 
 void test_compare_tree() {
@@ -1103,7 +1112,7 @@ void test_compare_tree() {
 	struct tree_t* tree3 = new_tree();
 
 	//test où les arbre sont tous les 2 vides
-	if(compare_tree(tree1,tree2)!=1) {
+	if(compare_tree(tree1,tree2,intSmallerThan, intSmallerThan)!=1) {
 		printf("problème 1");
 	}
 
@@ -1134,7 +1143,7 @@ void test_compare_tree() {
 	increase_tree_size(tree2);
 
 	//test où les arbres n'ont qu'une racine et c'est la même
-	if(compare_tree(tree1, tree2)!=1) {
+	if(compare_tree(tree1, tree2, intSmallerThan, intSmallerThan)!=1) {
 		printf("problème 2");
 	}
 	//création node2
@@ -1152,7 +1161,7 @@ void test_compare_tree() {
 	increase_tree_size(tree2);
 
 	//test où les 2 arbres ont un fils droit
-	if(compare_tree(tree1, tree2)!=1) {
+	if(compare_tree(tree1, tree2, intSmallerThan, intSmallerThan)!=1) {
 		printf("problme 3 \n");
 	}
 
@@ -1162,7 +1171,7 @@ void test_compare_tree() {
 
 
 	//test où les 2 arbres ont un fils gauche
-	if(compare_tree(tree1, tree2)!=1) {
+	if(compare_tree(tree1, tree2, intSmallerThan, intSmallerThan)!=1) {
 		printf("probleme 4 \n");
 	}
 	//création node3
@@ -1180,7 +1189,7 @@ void test_compare_tree() {
 	increase_tree_size(tree2);
 
 	//test où les 2 arbres ont 2 fils
-	if(compare_tree(tree1, tree2)!=1) {
+	if(compare_tree(tree1, tree2, intSmallerThan, intSmallerThan)!=1) {
 		printf("probleme 5 \n");
 	}
 
@@ -1203,7 +1212,7 @@ void test_compare_tree() {
 	increase_tree_size(tree2);
 
 	//cas où les noeuds à gauche et à droite de la racine ont des fils.
-	if(compare_tree(tree1, tree2)!=1) {
+	if(compare_tree(tree1, tree2, intSmallerThan, intSmallerThan)!=1) {
 		printf("probleme 6 \n");
 	}
 
@@ -1218,7 +1227,7 @@ void test_compare_tree() {
 
 
 	//cas où les 2 arbres sont différents
-	if(compare_tree(tree1, tree3)!=0) {
+	if(compare_tree(tree1, tree3, intSmallerThan, intSmallerThan)!=0) {
 		printf("probleme 7 \n");
 	}
 
@@ -1496,7 +1505,7 @@ void test_insert_tree() {
 	struct tree_t* expectedTree = new_tree();
 	set_root(expectedTree,node1);
 	increase_tree_size(expectedTree);
-	if(!compare_tree(currentTree,expectedTree)) {
+	if(!compare_tree(currentTree,expectedTree, intSmallerThan, intSmallerThan)) {
 		printf("Problème 1\n");
 	}
 
@@ -1504,49 +1513,49 @@ void test_insert_tree() {
 	tree_insert(currentTree,i2,i2,intSmallerThan);
 	set_left(node1,node2);
 	increase_tree_size(expectedTree);
-	if(!compare_tree(currentTree,expectedTree)) {
+	if(!compare_tree(currentTree,expectedTree, intSmallerThan, intSmallerThan)) {
 		printf("Problème 2\n");
 	}
 
 	tree_insert(currentTree, i3,i3, intSmallerThan);
 	set_right(node1,node3);
 	increase_tree_size(expectedTree);
-	if(!compare_tree(currentTree,expectedTree)) {
+	if(!compare_tree(currentTree,expectedTree, intSmallerThan, intSmallerThan)) {
 		printf("Problème 3\n");
 	}
 
 	tree_insert(currentTree,i4,i4, intSmallerThan);
 	set_left(node1, node4);
 	increase_tree_size(expectedTree);
-	if(!compare_tree(currentTree,expectedTree)) {
+	if(!compare_tree(currentTree,expectedTree,intSmallerThan,intSmallerThan)) {
 		printf("Problème 4\n");
 	}
 
 	tree_insert(currentTree,i5,i5, intSmallerThan);
 	set_left(node2,node5);
 	increase_tree_size(expectedTree);
-	if(!compare_tree(currentTree,expectedTree)) {
+	if(!compare_tree(currentTree,expectedTree,intSmallerThan,intSmallerThan)) {
 		printf("Problème 5\n");
 	}
 
 	tree_insert(currentTree, i6,i6, intSmallerThan);
 	set_right(node2, node6);
 	increase_tree_size(expectedTree);
-	if(!compare_tree(currentTree,expectedTree)) {
+	if(!compare_tree(currentTree,expectedTree,intSmallerThan,intSmallerThan)) {
 		printf("Problème 6\n");
 	}
 
 	tree_insert(currentTree,i7,i7, intSmallerThan);
 	set_left(node4,node7);
 	increase_tree_size(expectedTree);
-	if(!compare_tree(currentTree,expectedTree)) {
+	if(!compare_tree(currentTree,expectedTree,intSmallerThan,intSmallerThan)) {
 		printf("Problème 7\n");
 	}
 
 	tree_insert(currentTree,i8,i8, intSmallerThan);
 	set_right(node4,node8);
 	increase_tree_size(expectedTree);
-	if(!compare_tree(currentTree,expectedTree)) {
+	if(!compare_tree(currentTree,expectedTree,intSmallerThan,intSmallerThan)) {
 		printf("Problème 8\n");
 	}
 
@@ -1933,6 +1942,109 @@ void test_tree_find_predecessor () {
 
 }
 
+void test_remove_tree() {
+	//construction des noeuds pour faire l'arbre attendu
+	struct tree_t* tree_expected = new_tree();
+	int* i1 = (int*)malloc(sizeof(int));
+	int* i2 = (int*)malloc(sizeof(int));
+	int* i3 = (int*)malloc(sizeof(int));
+	int* i4 = (int*)malloc(sizeof(int));
+	int* i5 = (int*)malloc(sizeof(int));
+	int* i6 = (int*)malloc(sizeof(int));
+	int* i7 = (int*)malloc(sizeof(int));
+	int* i8 = (int*)malloc(sizeof(int));
+
+	*i1 = 13;
+	*i2 = 9;
+	*i3 = 22;
+	*i4 = 4;
+	*i5 = 17;
+	*i6 = 31;
+	*i7 = 1;
+	*i8 = 6;
+
+	struct tree_node_t *node1 = create_tree_node(i1,i1);
+	struct tree_node_t *node2 = create_tree_node(i2,i2);
+	struct tree_node_t *node3 = create_tree_node(i3,i3);
+	struct tree_node_t *node4 = create_tree_node(i4,i4);
+	struct tree_node_t *node5 = create_tree_node(i5,i5);
+	struct tree_node_t *node6 = create_tree_node(i6,i6);
+	struct tree_node_t *node7 = create_tree_node(i7,i7);
+	struct tree_node_t *node8 = create_tree_node(i8,i8);
+
+	//arbre complet fourni à la fonction remove_tree_node
+	struct tree_t* tree_complet = arbre_cours();
+
+	//cas 1: le noeud à supprimer est une feuille (noeud avec clé i8=6)
+	tree_expected->size=7;
+	set_root(tree_expected,node1);
+
+	set_left(node1,node2);
+	set_right(node1,node3);
+	set_left(node2,node4);
+	set_left(node3,node5);
+	set_right(node3,node6);
+	set_left(node4,node7);
+
+	/*view_tree(tree_expected,viewInt, viewInt);
+	printf("\n");
+	*/
+
+	tree_remove(tree_complet, i8, intSmallerThan);
+
+	/*view_tree(tree_complet,viewInt, viewInt);
+	printf("\n");
+	*/
+
+	if(!compare_tree(tree_complet, tree_expected,intSmallerThan,intSmallerThan)) {
+		printf("problème 1: suppression d'une feuille \n");
+	}
+
+	//cas 2: le noeud à supprimer a un seul fils (noeud avec clé i2=9)
+
+	set_left(node1,node4);
+	set_right(node4, node8);
+
+	/*view_tree(tree_expected,viewInt, viewInt);
+	printf("\n");
+	*/
+
+	tree_complet=arbre_cours();
+
+
+	tree_remove(tree_complet, i2, intSmallerThan);
+
+	/*view_tree(tree_complet,viewInt, viewInt);
+	printf("\n");
+	*/
+
+	if(!compare_tree(tree_complet, tree_expected,intSmallerThan,intSmallerThan)) {
+		printf("problème 2: suppression d'un noeud avec un seul fils. \n");
+	}
+
+
+	//cas 3: le noeud à supprimer a deux fils (noeud avec clé i1=13)
+
+	set_tree_node_key(node1,i5);
+	set_tree_node_data(node1,i5);
+	set_left(node1,node2);
+	set_left(node3,NULL);
+
+	/*view_tree(tree_expected,viewInt, viewInt);
+	printf("\n");*/
+
+	tree_complet=arbre_cours();
+
+	tree_remove(tree_complet, i1, intSmallerThan);
+
+	/*view_tree(tree_complet, viewInt, viewInt);
+	printf("\n");*/
+
+	if(!compare_tree(tree_complet,tree_expected,intSmallerThan,intSmallerThan)) {
+		printf("problème 3:suppression d'un noeud avec 2 fils (racine) \n ");
+	}
+}
+
 
 void test_list() {
 	printf("\n");
@@ -2018,6 +2130,9 @@ void test_tree_t() {
 
 	printf("test de tree_find_predecessor (affiche problème) : \n");
 	test_tree_find_predecessor();
+
+	printf("test de tree_remove (affiche problème) :\n");
+	test_remove_tree();
 
 
 

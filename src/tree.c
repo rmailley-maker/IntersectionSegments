@@ -1,6 +1,7 @@
 #include "tree.h"
 
 #include <assert.h>
+#include <list.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -367,6 +368,8 @@ struct tree_node_t * tree_find_successor(struct tree_node_t * curr, const void *
 	}
 }
 
+
+
 /**
  * Supprimer le nœud de clé \p key du sous-arbre binaire de recherche raciné au
  * nœud \p curr . La donnée du nœud supprimé est restituée, tandis que la
@@ -384,13 +387,61 @@ struct tree_node_t * tree_find_successor(struct tree_node_t * curr, const void *
 //Rudy
 static void * remove_tree_node(struct tree_node_t ** curr, void * key, int (*precedes)(const void *, const void *)) {
 	assert(curr);
-	// TODO
-}
+	struct tree_node_t *node = *curr;
+
+	if (precedes(key, get_tree_node_key(node))) {
+		struct tree_node_t *left=get_left(node);
+		void *data=remove_tree_node(&left, key, precedes);
+		set_left(node,left);
+		return data;
+	} else if (precedes(get_tree_node_key(node), key)) {
+		struct tree_node_t *right=get_right(node);
+		void * data= remove_tree_node(&right, key, precedes);
+		set_right(node,right);
+		return data;
+	} else {
+		// on est sur le noeud current
+		void *data = get_tree_node_data(node);
+		if (get_left(node) == NULL && get_right(node) == NULL) {
+			//cas 1: le noeud est une feuille
+			*curr = NULL;
+			free(node);
+		} else if (get_left(node) == NULL || get_right(node) == NULL) {
+			// cas 2 : le noeud a un seul fils
+			if(get_left(node) != NULL) {
+				//et il se trouve à gauche
+				*curr=get_left(node);
+				free(node);
+			} else {
+				//et il se trouve à droite
+				*curr=get_right(node);
+				free(node);
+			}
+		} else {
+			// cas 3 : le noeud a deux enfants
+			struct tree_node_t *successor = tree_find_successor(node, key, precedes);
+			set_tree_node_data(node, get_tree_node_data(successor));
+			set_tree_node_key(node, get_tree_node_key(successor));
+			struct tree_node_t *right=get_right(node);
+			remove_tree_node(&right, get_tree_node_key(successor), precedes);
+			set_right(node,right);
+		}
+		return data;
+		}
+	}
+
+
 
 // NB : Utiliser la fonction récursive remove_tree_node.
 
 //Rudy
 void * tree_remove(struct tree_t * T, void * key, int (*precedes)(const void * a, const void * b)) {
 	assert(T);
-	// TODO
+	struct tree_node_t * root = get_root(T);
+	struct tree_node_t ** curr= &root;
+	void *data=remove_tree_node(curr, key, precedes);
+	decrease_tree_size(T);
+
+	set_root(T, root);
+	return data;
 }
