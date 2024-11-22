@@ -1770,10 +1770,7 @@ void test_tree_find_predecessor () {
 	tree_insert(tree, i1,i1,intSmallerThan);
 
 	struct tree_node_t* actual = tree_find_predecessor(get_root(tree),i1,intSmallerThan);
-/*
-	int i = 1;
-	printf("test %d",i);
-	i++;
+
 	if(actual != NULL) {
 		printf("Problème 1\n");
 	}
@@ -1785,8 +1782,6 @@ void test_tree_find_predecessor () {
 	tree_insert(tree,i2,i2,intSmallerThan);
 
 	actual = tree_find_predecessor(get_root(tree), i1,intSmallerThan);
-	printf("test %d",i);
-	i++;
 	if(!intEqualTo(get_tree_node_key(actual), i2)) {
 		printf("Problème 2\n");
 	}
@@ -1795,8 +1790,6 @@ void test_tree_find_predecessor () {
 
 
 	actual = tree_find_predecessor(get_root(tree),i2,intSmallerThan);
-	printf("test %d",i);
-	i++;
 	if(actual != NULL) {
 
 		printf("Problème 3\n");
@@ -1810,8 +1803,6 @@ void test_tree_find_predecessor () {
 
 
 	actual = tree_find_predecessor(get_root(tree), i1, intSmallerThan);
-	printf("test %d",i);
-	i++;
 	if(actual != NULL) {
 		printf("Problème 4\n");
 	}
@@ -1819,9 +1810,7 @@ void test_tree_find_predecessor () {
 	//Prédecesseur de 22
 
 
-	actual = tree_find_predecessor(get_root(tree), i3, intSmallerThan);
-	printf("test + %d",i);
-	i++;
+	actual = tree_find_predecessor(get_root(tree), i3, intSmallerThan);;
 
 	if(!intEqualTo(i1, get_tree_node_key(actual))) {
 		printf("Problème 5\n");
@@ -1834,8 +1823,6 @@ void test_tree_find_predecessor () {
 
 
 	actual = tree_find_predecessor(get_root(tree), i1, intSmallerThan);
-	printf("test + %d",i);
-	i++;
 	if(!intEqualTo(i2, get_tree_node_key(actual))) {
 		printf("Problème 6\n");
 	}
@@ -1843,8 +1830,6 @@ void test_tree_find_predecessor () {
 	//Prédecessuer de 9
 
 	actual = tree_find_predecessor(get_root(tree), i2, intSmallerThan);
-	printf("test + %d",i);
-	i++;
 	if(actual != NULL) {
 		printf("Problème 7\n");
 	}
@@ -1852,12 +1837,10 @@ void test_tree_find_predecessor () {
 	//Prédecesseur de 22
 
 	actual = tree_find_predecessor(get_root(tree),i3,intSmallerThan);
-	printf("test + %d",i);
-	i++;
 	if(!intEqualTo(i1, get_tree_node_key(actual))) {
 		printf("Problème 8\n");
 	}
-*/
+
 	//Test avec arbre du cours complet
 
 	struct tree_t* arbreComplet = arbre_cours();
