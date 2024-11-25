@@ -110,6 +110,40 @@ int point_precedes(const void * p1, const void * p2) {
 	assert(p2);
 	return lt(get_x(p1), get_x(p2)) || (eq(get_x(p1),get_x(p2)) && gt(get_y(p1),get_y(p2)));
 }
+
+/*fonction rajoutée par Rudy qui permet de calculer le paramètre
+ *dans l'équation paramétrique du segment sachant l'abscisse du
+ *point d'intersection*/
+
+struct Rational find_parameter(const struct Segment * s, struct Rational x0) {
+	assert(s);
+	struct Point *p1=get_endpoint1(s);
+	struct Point *p2=get_endpoint2(s);
+	struct Rational x1=get_x(p1);
+	struct Rational x2=get_x(p2);
+
+	struct Rational num=rsub(x0,x1);
+	struct Rational den=rsub(x2,x1);
+
+	return rdiv(num,den);
+}
+/*fonction rajoutée par Rudy qui calcule l'ordonné du point d'intersection
+ *entre s et la droite x=x0. Cette fonction utlise find_parameter.
+ */
+struct Rational calculate_ordinate(const struct Segment * s, struct Rational x0) {
+	assert(s);
+	struct Point *p1=get_endpoint1(s);
+	struct Point *p2=get_endpoint2(s);
+	struct Rational y1=get_y(p1);
+	struct Rational y2=get_y(p2);
+
+	struct Rational t=find_parameter(s, x0);
+
+	struct Rational sub=rsub(y2,y1);
+	struct Rational mul=rmul(t,sub);
+
+	return radd(y1,mul);
+}
 //Rudy
 int segment_precedes(const struct Segment * s1, const struct Segment * s2, struct Rational x0) {
 	assert(s1);
@@ -118,8 +152,42 @@ int segment_precedes(const struct Segment * s1, const struct Segment * s2, struc
 		   lte(x0, rmax(get_x(get_endpoint1(s1)), get_x(get_endpoint2(s1)))));
 	assert(lte(rmin(get_x(get_endpoint1(s2)), get_x(get_endpoint2(s2))), x0) &&
 		   lte(x0, rmax(get_x(get_endpoint1(s2)), get_x(get_endpoint2(s2)))));
+	//calcul de y1=ordonné du point d'intersection entre s1 et la droite x=x0
 
-	// TODO
+	struct Rational y1=calculate_ordinate(s1,x0);
+
+
+	//calcul de y2=ordonné du point d'intersection entre s2 et la droite x=x0
+	struct Rational y2=calculate_ordinate(s2,x0);
+
+
+	//si y1==y2 alors x0+epsilon
+	if(eq(y1,y2)) {
+		struct Rational epsilon={1,10000000000000};
+		struct Rational new_x0=radd(x0,epsilon);
+
+
+		//calcul de y1=ordonné du point d'intersection entre s1 et la droite x=x0
+		y1=calculate_ordinate(s1,new_x0);
+
+		//calcul de y2=ordonné du point d'intersection entre s2 et la droite x=x0
+		y2=calculate_ordinate(s2,new_x0);
+
+		if(gt(y1,y2)) {
+			return 1;
+		}
+		else {
+			return 0;
+		}
+	}
+	else if(gt(y1,y2)) {
+		return 1;
+
+	}
+	else {
+		return 0;
+	}
+
 }
 
 /**

@@ -1101,6 +1101,92 @@ void test_point_precedes() {
 
 }
 
+void test_segment_precedes() {
+    //cas où les segments ne se croisent pas au point x0
+	struct Point *p1=new_point(new_entier(1),new_entier(1));
+	struct Point *p2=new_point(new_entier(3),new_entier(2));
+	struct Segment *s1=new_segment(p1,p2);
+
+	struct Point *p3=new_point(new_entier(1),new_entier(4));
+	struct Point *p4=new_point(new_entier(2),new_entier(2));
+	struct Segment *s2=new_segment(p3,p4);
+
+	struct Rational x0=new_fraction(3,2);
+
+	if(segment_precedes(s1,s2,x0)!=0) {
+		printf("problème 1\n");
+	}
+
+	if(segment_precedes(s2,s1,x0)!=1) {
+		printf("problème 2\n");
+	}
+
+	//cas où les segments se croisent au point d'abscisse x0
+	set_x(p1,new_entier(-1));
+	set_y(p1,new_entier(4));
+
+	set_x(p2,new_entier(3));
+	set_y(p2,new_entier(0));
+
+	set_x(p3,new_entier(8));
+	set_y(p3,new_entier(1));
+
+	set_x(p4,new_entier(0));
+	set_y(p4,new_fraction(5,2));
+
+
+	x0=new_fraction(8,13);
+
+	if(segment_precedes(s1,s2,x0)!=0) {
+		printf("problème 3\n");
+	}
+
+	if(segment_precedes(s2,s1,x0)!=1) {
+		printf("problème 4\n");
+	}
+
+	//ajout d'un test supplémentaire
+
+	set_x(p1,new_entier(1));
+	set_y(p1,new_entier(1));
+
+	set_x(p2,new_entier(4));
+	set_y(p2,new_entier(4));
+
+	set_x(p3,new_entier(-1));
+	set_y(p3,new_entier(3));
+
+	set_x(p4,new_entier(6));
+	set_y(p4,new_entier(0));
+
+	struct Point *inter=get_intersection_point(s1,s2);
+	//La droite passe au niveau de l'interection des 2 segments
+	x0=get_x(inter);
+
+	if(segment_precedes(s1,s2,x0)!=1) {
+		printf("problème 5\n");
+	}
+
+	if(segment_precedes(s2,s1,x0)!=0) {
+		printf("problème 6\n");
+	}
+	//La droite passe autre part
+
+	x0=new_fraction(3,2);
+	if(segment_precedes(s1,s2,x0)!=0) {
+		printf("problème 7\n");
+	}
+
+	if(segment_precedes(s2,s1,x0)!=1) {
+		printf("problème 8\n");
+	}
+
+
+
+
+
+}
+
 
 
 int compare_tree_node(struct tree_node_t *root1, struct tree_node_t *root2, int (*precedesKey)(const void *, const void *),  int (*precedesData)(const void *, const void *)) {
@@ -2039,8 +2125,8 @@ void test_remove_tree() {
 	set_right(node4, node8);
 
 	/*view_tree(tree_expected,viewInt, viewInt);
-	printf("\n");
-	*/
+	printf("\n");*/
+
 
 	tree_complet=arbre_cours();
 
@@ -2048,8 +2134,8 @@ void test_remove_tree() {
 	tree_remove(tree_complet, i2, intSmallerThan);
 
 	/*view_tree(tree_complet,viewInt, viewInt);
-	printf("\n");
-	*/
+	printf("\n");*/
+
 
 	if(!compare_tree(tree_complet, tree_expected,intSmallerThan,intSmallerThan)) {
 		printf("problème 2: suppression d'un noeud avec un seul fils. \n");
@@ -2118,6 +2204,8 @@ void test_geometry() {
 	test_get_intersection_point();
 	printf("Test point_precedes (affiche problème) : \n");
 	test_point_precedes();
+	printf("Test segment_precedes (affiche problème) : \n");
+	test_segment_precedes();
 }
 
 void test_fichier() {
