@@ -156,7 +156,9 @@ struct Segment * get_event_segment2(const struct Event * event) {
 //Rudy
 static struct tree_t * initialize_events(const struct list_t * segments) {
 	assert(segments);
-	// TODO
+	struct tree_t *tree=new_tree();
+	struct list_node_t *current=get_list_head(segments);
+
 }
 
 /**
