@@ -133,7 +133,7 @@ struct Point * get_event_point(const struct Event * event) {
 //Rudy
 struct Segment * get_event_segment1(const struct Event * event) {
 	assert(event);
-	// TODO
+	return event->s1;
 }
 
 //Thomas
