@@ -132,7 +132,7 @@ int get_event_type(const struct Event * event) {
 //Thomas
 struct Point * get_event_point(const struct Event * event) {
 	assert(event);
-	// TODO
+	return event->event_point;
 }
 
 //Rudy
