@@ -121,7 +121,7 @@ struct Event * new_event(int type, struct Point * event_point, struct Segment * 
 //Rudy
 int get_event_type(const struct Event * event) {
 	assert(event);
-	// TODO
+	return event->type;
 }
 
 //Thomas
