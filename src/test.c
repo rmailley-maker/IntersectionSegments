@@ -2164,6 +2164,72 @@ void test_remove_tree() {
 	}
 }
 
+struct list_t* list_segments() {
+	//construction d'une liste avec les 3 premiers sef=gments de input.txt
+	struct list_t *list=new_list();
+	//construction du segment 1
+	struct Point *A=new_point(new_entier(1),new_entier(1));
+	struct Point *B=new_point(new_entier(4),new_entier(4));
+	struct Segment *s1=new_segment(A,B);
+
+	//construction du segment 2
+	struct Point *C=new_point(new_entier(1),new_entier(5));
+	struct Point *D=new_point(new_entier(4),new_entier(2));
+	struct Segment *s2=new_segment(C,D);
+
+	//construction du segment 3
+	struct Point *E=new_point(new_entier(5),new_entier(5));
+	struct Point *F=new_point(new_entier(6),new_entier(0));
+	struct Segment *s3=new_segment(E,F);
+
+	list_insert_last(list,s1);
+	list_insert_last(list,s2);
+	list_insert_last(list,s3);
+
+	return list;
+
+}
+//fonction precedes_event donné à compare_tree pour comparer les data
+int precedes_event(struct Event*A,struct Event *B) {
+	return get_event_type(A)<get_event_type(B);
+}
+
+void test_initialize_events() {
+	struct list_t *segments=list_segments();
+	view_list(segments,print_segment);
+	//struct tree_t *tree_got=t_initialize_events(segments);
+	struct tree_t *tree_expected=new_tree();
+	struct Point *A=new_point(new_entier(1),new_entier(1));
+	struct Point *B=new_point(new_entier(4),new_entier(4));
+	struct Point *C=new_point(new_entier(1),new_entier(5));
+	struct Point *D=new_point(new_entier(4),new_entier(2));
+	struct Point *E=new_point(new_entier(5),new_entier(5));
+	struct Point *F=new_point(new_entier(6),new_entier(0));
+
+	//nodes s1
+	struct tree_node_t * nA=create_tree_node(A,new_event(1,A,NULL,NULL));
+	struct tree_node_t * nB=create_tree_node(B,new_event(2,B,NULL,NULL));
+	//nodes s2
+	struct tree_node_t * nC=create_tree_node(C,new_event(1,C,NULL,NULL));
+	struct tree_node_t* nD=create_tree_node(D,new_event(2,D,NULL,NULL));
+	//node s3
+	struct tree_node_t * nE=create_tree_node(E,new_event(1,E,NULL,NULL));
+	struct tree_node_t * nF=create_tree_node(F,new_event(2,F,NULL,NULL));
+
+
+	//création de l'arbre attendu
+	set_left(nA,nC);
+	set_right(nA,nB);
+	set_right(nB,nD);
+	set_right(nD,nE);
+	set_right(nE,nF);
+	set_root(tree_expected,nA);
+
+	/*if(compare_tree(tree_expected,tree_got,point_precedes,precedes_event)!=1) {
+		printf("problème");
+	}*/
+}
+
 
 void test_list() {
 	printf("\n");
@@ -2256,9 +2322,14 @@ void test_tree_t() {
 
 	printf("test de tree_remove (affiche problème) :\n");
 	test_remove_tree();
+}
 
-
-
+void test_algo_BentleyOttmann() {
+	printf("\n");
+	printf("==================================================== \n");
+	printf("------------------Bentley & Ottmann---------------- : \n");
+	printf("test de initialize_events (affiche problème): \n");
+	test_initialize_events();
 }
 
 
@@ -2270,5 +2341,6 @@ int main(){
 	test_fichier();
 	test_algo_glouton();
 	test_tree_t();
+	test_algo_BentleyOttmann();
 	return 0;
 }

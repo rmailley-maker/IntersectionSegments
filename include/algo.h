@@ -104,7 +104,10 @@ struct Segment * get_event_segment1(const struct Event * event);
  * @return le deuxième segment de l'événement \p event
  */
 struct Segment * get_event_segment2(const struct Event * event);
-
+/**
+* Fonction ajoutée par Rudy pour pouvoir tester initialize_events
+*/
+struct tree_t * t_initialize_events(const struct list_t * segments);
 /**
  * Exécute l'algorithme Bentley-Ottmann sur les segments de la liste
  * \p segments et restitue une liste avec les points d'intersection trouvés.
