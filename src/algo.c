@@ -115,7 +115,7 @@ struct list_t * all_pairs(const struct list_t * segments) {
 
 //Thomas
 struct Event * new_event(int type, struct Point * event_point, struct Segment * s1, struct Segment * s2) {
-	struct Event* event = malloc(sizeof(event));
+	struct Event* event = malloc(sizeof(struct Event));
 	event->type = type;
 	event->event_point = event_point;
 	event->s1 = s1;
