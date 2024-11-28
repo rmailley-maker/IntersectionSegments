@@ -167,10 +167,10 @@ static struct tree_t * initialize_events(const struct list_t * segments) {
 		//segment actuel
 		struct Segment* s_i = (struct Segment *)get_list_node_data(current);
 		//ajout du point de début de segment dans tree
-		struct Event *p1=new_event(1,get_endpoint1(s_i),NULL,NULL);
+		struct Event *p1=new_event(1,get_endpoint1(s_i),s_i,NULL);
 		tree_insert(tree,get_endpoint1(s_i),p1,point_precedes);
 		//ajout du point de fin de segment dans tree
-		struct Event *p2=new_event(2,get_endpoint2(s_i),NULL,NULL);
+		struct Event *p2=new_event(2,get_endpoint2(s_i),s_i,NULL);
 		tree_insert(tree,get_endpoint2(s_i),p2,point_precedes);
 		current=get_successor(current);
 	}

@@ -2214,15 +2214,19 @@ void test_initialize_events() {
 	struct Point *E=new_point(new_entier(5),new_entier(5));
 	struct Point *F=new_point(new_entier(6),new_entier(0));
 
+	struct Segment *s1=new_segment(A,B);
+	struct Segment *s2=new_segment(C,D);
+	struct Segment *s3=new_segment(E,F);
+
 	//nodes s1
-	struct tree_node_t * nA=create_tree_node(A,new_event(1,A,NULL,NULL));
-	struct tree_node_t * nB=create_tree_node(B,new_event(2,B,NULL,NULL));
+	struct tree_node_t * nA=create_tree_node(A,new_event(1,A,s1,NULL));
+	struct tree_node_t * nB=create_tree_node(B,new_event(2,B,s1,NULL));
 	//nodes s2
-	struct tree_node_t * nC=create_tree_node(C,new_event(1,C,NULL,NULL));
-	struct tree_node_t* nD=create_tree_node(D,new_event(2,D,NULL,NULL));
+	struct tree_node_t * nC=create_tree_node(C,new_event(1,C,s2,NULL));
+	struct tree_node_t* nD=create_tree_node(D,new_event(2,D,s2,NULL));
 	//node s3
-	struct tree_node_t * nE=create_tree_node(E,new_event(1,E,NULL,NULL));
-	struct tree_node_t * nF=create_tree_node(F,new_event(2,F,NULL,NULL));
+	struct tree_node_t * nE=create_tree_node(E,new_event(1,E,s3,NULL));
+	struct tree_node_t * nF=create_tree_node(F,new_event(2,F,s3,NULL));
 
 
 	//création de l'arbre attendu
