@@ -1206,10 +1206,12 @@ int compare_tree_node(struct tree_node_t *root1, struct tree_node_t *root2, int 
 		return 0;
 	}
 
-	if(precedesKey(get_tree_node_key(root1), get_tree_node_key(root2))) {
+	if(precedesData(get_tree_node_data(root2), get_tree_node_data(root1))) {
+		printf("1");
 		return 0;
 	}
 	if(precedesData(get_tree_node_data(root1), get_tree_node_data(root2))) {
+		printf("2");
 		return 0;
 	}
 
@@ -1236,6 +1238,7 @@ int compare_tree(struct tree_t *tree1, struct tree_t *tree2, int (*precedesKey)(
 	}
 
 	if(get_tree_size(tree1) != get_tree_size(tree2)) {
+		printf("3\n");
 		return 0;
 	}
 
@@ -2191,13 +2194,18 @@ struct list_t* list_segments() {
 }
 //fonction precedes_event donné à compare_tree pour comparer les data
 int precedes_event(struct Event*A,struct Event *B) {
-	return get_event_type(A)<get_event_type(B);
+	return get_event_type(A)<get_event_type(B)
+	&& point_precedes(get_event_point(A),get_event_point(B));
+}
+//fonction pour affichage event (on décide d'afficher juste le type)
+void print_event(struct Event *A) {
+	printf("%d",get_event_type(A));
 }
 
 void test_initialize_events() {
 	struct list_t *segments=list_segments();
-	view_list(segments,print_segment);
-	//struct tree_t *tree_got=t_initialize_events(segments);
+
+	struct tree_t *tree_got=t_initialize_events(segments);
 	struct tree_t *tree_expected=new_tree();
 	struct Point *A=new_point(new_entier(1),new_entier(1));
 	struct Point *B=new_point(new_entier(4),new_entier(4));
@@ -2224,10 +2232,17 @@ void test_initialize_events() {
 	set_right(nD,nE);
 	set_right(nE,nF);
 	set_root(tree_expected,nA);
+	tree_expected->size=6;
+	/*
+	view_tree(tree_expected,print_point,print_event);
+	printf("\n");
+	view_tree(tree_got,print_point,print_event)
+	printf("\n");
+	*/
 
-	/*if(compare_tree(tree_expected,tree_got,point_precedes,precedes_event)!=1) {
-		printf("problème");
-	}*/
+	if(compare_tree(tree_expected,tree_got,point_precedes,precedes_event)!=1) {
+		printf("problème \n");
+	}
 }
 
 
