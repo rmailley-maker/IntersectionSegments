@@ -232,12 +232,27 @@ void test_and_set_intersection_for_test(struct Segment * s1, struct Segment * s2
  */
 
 //Rudy
+
 static void handle_intersection_event(struct Event * event, struct list_t * status, struct tree_t * events, struct list_t * intersections) {
 	assert(event);
 	assert(status);
 	assert(events);
 	assert(intersections);
-	// TODO
+	
+	struct Segment *s1=get_event_segment1(event);
+	struct Segment *s2=get_event_segment2(event);
+
+	struct list_node_t *p_s1=list_find_node(status,s1);
+	struct list_node_t *p_s2=list_find_node(status,s2);
+	//swap des deux segments dans la liste status
+	list_swap_nodes_data(p_s1,p_s2);
+	//On récupère le segment du noeud qui précède maintenant le noeud qui contient s2
+	struct Segment *pred_s2=get_list_node_data(get_predecessor(p_s1));
+	//On récupère le segment du noeud qui succède maintenant le noeud avec s1
+	struct Segment *suc_s1=get_list_node_data(get_successor(p_s2));
+
+	test_and_set_intersection(s1,suc_s1,event,events,intersections);
+	test_and_set_intersection(s2,pred_s2,event,events,intersections);
 }
 
 /**
