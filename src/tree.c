@@ -307,7 +307,7 @@ struct tree_node_t * tree_find_predecessor(struct tree_node_t * curr, const void
 	}
 
 	/*
-	 Si la clé actuel est plus petite que la clé recherché, on essaye d'aller à gauche pour maximiser,
+	 Si la clé actuel est plus petite que la clé recherché, on essaye d'aller à droite pour maximiser,
 	 si on ne peut pas, on a trouvé notre clé
 	 */
 	if(precedes(rootKey, key)) {

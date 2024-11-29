@@ -202,7 +202,19 @@ static void test_and_set_intersection(struct Segment * s1, struct Segment * s2, 
 	assert(event);
 	assert(events);
 	assert(intersections);
-	// TODO
+
+	struct Point* intersection = get_intersection_point(s1,s2);
+	if(point_precedes(intersection, event->event_point))
+		return;
+
+	list_insert_last(intersections, intersection);
+	struct Event* intersection_event = new_event(0, intersection, s1,s2);
+	tree_insert(events, intersection, intersection_event, point_precedes);
+
+}
+
+void test_and_set_intersection_for_test(struct Segment * s1, struct Segment * s2, struct Event * event, struct tree_t * events, struct list_t * intersections) {
+	test_and_set_intersection(s1,s2,event,events,intersections);
 }
 
 /**

@@ -2249,6 +2249,32 @@ void test_initialize_events() {
 	}
 }
 
+void test_test_and_set_intersection() {
+	struct list_t* segments = list_segments();
+
+	struct tree_t* events = t_initialize_events(segments);
+
+	struct list_t* intersections = new_list();
+	struct Event* e1 = (struct Event*)tree_find_min(get_root(events))->data;
+
+	print_point(get_event_point(e1));
+
+	struct Event* e2 = (struct Event*)get_tree_node_data(tree_find_successor(get_root(events), get_event_point(e1), point_precedes));
+
+	/*test_and_set_intersection_for_test(e1->s1, e2->s1, e2, events,intersections);
+
+	struct Point* expectedIntersectionsPoint[1];
+
+	expectedIntersectionsPoint[0] = get_intersection_point(e1->s1,e2->s1);
+
+	if(!compare_list_point(intersections, expectedIntersectionsPoint, 1)) {
+		printf("Problème 1");
+	}*/
+
+
+
+}
+
 
 void test_list() {
 	printf("\n");
@@ -2349,6 +2375,8 @@ void test_algo_BentleyOttmann() {
 	printf("------------------Bentley & Ottmann---------------- : \n");
 	printf("test de initialize_events (affiche problème): \n");
 	test_initialize_events();
+	printf("test de test_and_set_intersection (afficeh problème) : \n");
+	test_test_and_set_intersection();
 }
 
 
