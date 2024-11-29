@@ -341,31 +341,39 @@ struct tree_node_t * tree_find_predecessor(struct tree_node_t * curr, const void
 //Rudy
 struct tree_node_t * tree_find_successor(struct tree_node_t * curr, const void * key, int (*precedes)(const void *, const void *)) {
 	assert(curr);
-	if(get_left(curr)==NULL && get_right(curr)==NULL) {
-		return NULL;
+
+	if(precedes(key,get_tree_node_key(curr))) {
+		struct tree_node_t* nextSuc =tree_find_successor(get_left(curr), key, precedes);
+		if(nextSuc == NULL) {
+			return curr;
+		}else {
+			return nextSuc;
+		}
+	}
+	else if(precedes(get_tree_node_key(curr),key)) {
+		if(get_right(curr) == NULL) {
+			return NULL;
+		}
+		return tree_find_successor(get_right(curr),key,precedes);
 	}
 	else {
-		if(precedes(key,get_tree_node_key(curr))) {
-			return tree_find_successor(get_left(curr),key,precedes);
-		}
-		else if(precedes(get_tree_node_key(curr),key)) {
-			return tree_find_successor(get_right(curr),key,precedes);
+		/**
+		* Si la clé du noeud n'est ni inférieur ni supérieur à
+		* la clé de la racine, cela signifie que la clé du noeud est
+		* égale à la clé de la racine. On est donc sur le noeud que l'on
+		* cherche.
+		*/
+		if(get_right(curr)!=NULL) {
+			return tree_find_min(get_right(curr));
 		}
 		else {
-			/**
-			 * Si la clé du noeud n'est ni inférieur ni supérieur à
-			 * la clé de la racine, cela signifie que la clé du noeud est
-			 * égale à la clé de la racine. On est donc sur le noeud que l'on
-			 * cherche.
-			 */
-			if(get_right(curr)!=NULL) {
-				//On utilise tree_find_min pour trouver le nœud qui contient la clé la plus petite
-				tree_find_min(get_right(curr));
-			}
-
+			return NULL;
 		}
 
+
 	}
+
+
 }
 
 

@@ -1582,7 +1582,7 @@ void test_tree_find_successor() {
 	*i8 = 6;
 
 	//cas où il n'y a pas de successeur
-	if(tree_find_successor(get_root(tree),i2,intSmallerThan)!=NULL) {
+	if(!intEqualTo(get_tree_node_key(tree_find_successor(get_root(tree),i2,intSmallerThan)),i1)) {
 		printf("probleme 1 \n");
 	}
 
@@ -1598,12 +1598,12 @@ void test_tree_find_successor() {
 
 	//cas avec key=i4
 	if(!intEqualTo(get_tree_node_key(tree_find_successor(get_root(tree),i4,intSmallerThan)),i8)) {
-		printf("probleme 3 \n");
+		printf("probleme 4 \n");
 	}
 
-	//cas supplémentaire avec key=i8 car il n'a pas de fils gauche ni de fils droit
-	if(tree_find_successor(get_root(tree),i8,intSmallerThan)!=NULL) {
-		printf("probleme 4 \n");
+	//cas supplémentaire avec key=i8
+	if(!intEqualTo(get_tree_node_key(tree_find_successor(get_root(tree),i8,intSmallerThan)),i2)) {
+		printf("probleme 5 \n");
 	}
 }
 
@@ -2237,16 +2237,20 @@ void test_initialize_events() {
 	set_right(nE,nF);
 	set_root(tree_expected,nA);
 	tree_expected->size=6;
-	/*
+
 	view_tree(tree_expected,print_point,print_event);
 	printf("\n");
-	view_tree(tree_got,print_point,print_event)
+	view_tree(tree_got,print_point,print_event);
 	printf("\n");
-	*/
+
 
 	if(compare_tree(tree_expected,tree_got,point_precedes,precedes_event)!=1) {
 		printf("problème \n");
 	}
+}
+
+void test_handle_intersection_event() {
+
 }
 
 
