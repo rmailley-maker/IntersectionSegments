@@ -108,6 +108,16 @@ struct Segment * get_event_segment2(const struct Event * event);
 * Fonction ajoutée par Rudy pour pouvoir tester initialize_events
 */
 struct tree_t * t_initialize_events(const struct list_t * segments);
+
+/**
+ *Fonction ajoutée par Rudy pour pouvoir tester handle_intersection_event
+ */
+void t_handle_intersection_event(struct Event * event, struct list_t *status,struct tree_t * events, struct list_t * intersections);
+/**
+* Fonction ajoutée par Rudy pour pouvoir tester handle_end_event
+*/
+
+void t_handle_end_event(struct Event * event, struct list_t * status, struct tree_t * events, struct list_t * intersections);
 /**
  * Exécute l'algorithme Bentley-Ottmann sur les segments de la liste
  * \p segments et restitue une liste avec les points d'intersection trouvés.

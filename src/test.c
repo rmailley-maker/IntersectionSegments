@@ -1581,7 +1581,7 @@ void test_tree_find_successor() {
 	*i7 = 1;
 	*i8 = 6;
 
-	//cas où il n'y a pas de successeur
+
 	if(!intEqualTo(get_tree_node_key(tree_find_successor(get_root(tree),i2,intSmallerThan)),i1)) {
 		printf("probleme 1 \n");
 	}
@@ -2250,7 +2250,98 @@ void test_initialize_events() {
 }
 
 void test_handle_intersection_event() {
+	struct Point *A=new_point(new_entier(1),new_entier(1));
+	struct Point *B=new_point(new_entier(4),new_entier(4));
+	struct Point *C=new_point(new_entier(1),new_entier(5));
+	struct Point *D=new_point(new_entier(4),new_entier(2));
+	struct Point *E=new_point(new_entier(5),new_entier(5));
+	struct Point *F=new_point(new_entier(6),new_entier(0));
 
+	struct Segment *s1=new_segment(A,B);
+	struct Segment *s2=new_segment(C,D);
+	struct Segment *s3=new_segment(E,F);
+
+	const struct list_t *segments=list_segments();
+	struct tree_t *tree_init=t_initialize_events(segments);
+	view_tree(tree_init,print_point,print_event);
+	printf("\n");
+
+	struct list_t *status=new_list();
+	list_insert_last(status,s2);
+	list_insert_last(status,s1);
+
+	tree_remove(tree_init,C,point_precedes);
+	tree_remove(tree_init,A,point_precedes);
+	view_tree(tree_init,print_point,print_event);
+
+	struct Event *event=new_event(0,new_point(new_entier(3), new_entier(3)),s1,s2);
+
+	struct list_t *intersections=new_list();
+	list_insert_last(intersections,new_point(new_entier(3),new_entier(3)));
+
+	t_handle_intersection_event(event, status, tree_init, intersections);
+
+	struct Segment *expected_status[2];
+	expected_status[0]=s1;
+	expected_status[1]=s2;
+
+	if(compare_lists(status,expected_status,2)!=1) {
+		printf("probleme 1\n");
+	}
+
+	struct Point *expected_intersections[1];
+	expected_intersections[0]=new_point(new_entier(3),new_entier(3));
+
+	if(compare_lists(intersections,expected_intersections,1)!=1) {
+		printf("probleme 2\n");
+	}
+}
+
+
+void test_handle_end_event() {
+	struct Point *A=new_point(new_entier(1),new_entier(1));
+	struct Point *B=new_point(new_entier(4),new_entier(4));
+	struct Point *C=new_point(new_entier(1),new_entier(5));
+	struct Point *D=new_point(new_entier(4),new_entier(2));
+	struct Point *E=new_point(new_entier(5),new_entier(5));
+	struct Point *F=new_point(new_entier(6),new_entier(0));
+
+	struct Segment *s1=new_segment(A,B);
+	struct Segment *s2=new_segment(C,D);
+	struct Segment *s3=new_segment(E,F);
+
+	const struct list_t *segments=list_segments();
+	struct tree_t *tree_init=t_initialize_events(segments);
+
+
+	struct list_t *status=new_list();
+	list_insert_last(status,s1);
+	list_insert_last(status,s2);
+
+	tree_remove(tree_init,C,point_precedes);
+	tree_remove(tree_init,A,point_precedes);
+	view_tree(tree_init,print_point,print_event);
+
+	struct Event *event=new_event(2,new_point(new_entier(4), new_entier(4)),s1,NULL);
+
+	struct list_t *intersections=new_list();
+	list_insert_last(intersections,new_point(new_entier(3),new_entier(3)));
+
+	t_handle_intersection_event(event, status, tree_init, intersections);
+
+	struct Segment *expected_status[1];
+	expected_status[0]=s1;
+
+	if(compare_lists(status,expected_status,1)!=1) {
+		printf("probleme 1\n");
+	}
+
+	struct Point *expected_intersections[1];
+	expected_intersections[0]=new_point(new_entier(3),new_entier(3));
+
+	if(compare_lists(intersections,expected_intersections,1)!=1) {
+		printf("probleme 2\n");
+	}
 }
 
 
@@ -2305,13 +2396,6 @@ void test_fichier() {
 	printf("Test save_intersections (affiche probleme) \n");
 	test_save_intersections();
 }
-
-
-void test_tree() {
-	// test de compare_tree
-	struct tree_t *tree1=new_tree();
-}
-
 void test_algo_glouton(){
 	printf("================================================== \n");
 	printf("------------------Test algorithme glouton---------------- : \n");
@@ -2353,6 +2437,8 @@ void test_algo_BentleyOttmann() {
 	printf("------------------Bentley & Ottmann---------------- : \n");
 	printf("test de initialize_events (affiche problème): \n");
 	test_initialize_events();
+	printf("test de handle_intersection_event (affiche problème): \n");
+	test_handle_intersection_event();
 }
 
 

@@ -243,6 +243,10 @@ static void handle_intersection_event(struct Event * event, struct list_t * stat
 	test_and_set_intersection(s2,pred_s2,event,events,intersections);
 }
 
+void t_handle_intersection_event(struct Event * event, struct list_t *status,struct tree_t * events, struct list_t * intersections) {
+	handle_intersection_event(event, status,  events,  intersections) ;
+}
+
 /**
  * Gestion de l'événement \p event de type begin.
  * L'état de la ligne de balayage décrite par la liste \p status doit être mis
@@ -285,6 +289,10 @@ static void handle_end_event(struct Event * event, struct list_t * status, struc
 	assert(events);
 	assert(intersections);
 	// TODO
+}
+
+void t_handle_end_event(struct Event * event, struct list_t * status, struct tree_t * events, struct list_t * intersections) {
+	handle_end_event(event, status,  events,  intersections) ;
 }
 
 //Thomas et Rudy
