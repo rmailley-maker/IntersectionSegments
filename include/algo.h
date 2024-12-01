@@ -125,4 +125,8 @@ void t_handle_end_event(struct Event * event, struct list_t * status, struct tre
  * @param[in] segments
  * @return une liste contenant les points d'intersection
  */
+
+//Fonction ajouté par Thomas pour tester test_and_set_intersection
+void test_and_set_intersection_for_test(struct Segment * s1, struct Segment * s2, struct Event * event, struct tree_t * events, struct list_t * intersections);
+void handle_begin_event_for_test(struct Event * event, struct list_t * status, struct tree_t * events, struct list_t * intersections);
 struct list_t * BentleyOttmann(const struct list_t * segments);

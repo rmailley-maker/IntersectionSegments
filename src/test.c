@@ -2249,6 +2249,36 @@ void test_initialize_events() {
 	}
 }
 
+
+
+void test_test_and_set_intersection() {
+	struct list_t* segments = list_segments();
+
+	struct tree_t* events = t_initialize_events(segments);
+	struct tree_t* expected_events = t_initialize_events(segments);
+
+
+
+	struct list_t* intersections = new_list();
+	struct Event* e1 = (struct Event*)tree_find_min(get_root(events))->data;
+	struct Event* e2 = (struct Event*)get_tree_node_data(tree_find_successor(get_root(events), get_event_point(e1), point_precedes));
+
+	test_and_set_intersection_for_test(e1->s1, e2->s1, e2, events,intersections);
+
+	struct Point* expectedIntersectionsPoint[1];
+
+	expectedIntersectionsPoint[0] = get_intersection_point(e1->s1,e2->s1);
+
+
+	struct Event* expectedIntersectionEvent = new_event(0,expectedIntersectionsPoint[0],get_event_segment1(e1), get_event_segment1(e2));
+
+	tree_insert(expected_events, expectedIntersectionsPoint[0],  expectedIntersectionEvent,point_precedes);
+
+	if(!compare_list_point(intersections, expectedIntersectionsPoint, 1) || !compare_tree(events,expected_events,point_precedes, precedes_event)) {
+		printf("Problème 1");
+	}
+}
+
 void test_handle_intersection_event() {
 	struct Point *A=new_point(new_entier(1),new_entier(1));
 	struct Point *B=new_point(new_entier(4),new_entier(4));
@@ -2344,6 +2374,90 @@ void test_handle_end_event() {
 	}
 }
 
+void test_handle_begin_event() {
+
+	struct list_t* segments = list_segments();
+	struct tree_t* events = t_initialize_events(segments);
+
+	struct list_t* status = new_list();
+	struct list_t* intersections = new_list();
+
+	//Evènement début s2
+	struct Event* e = (struct Event*)get_tree_node_data(tree_find_min(get_root(events)));
+	tree_remove(events,get_event_point(e), point_precedes);
+
+	handle_begin_event_for_test(e, status, events, intersections);
+
+	struct Segment* expectedStatus[2];
+	expectedStatus[0] = get_event_segment1(e);
+
+	struct Point* expectedIntersections[1];
+
+
+
+	int statusEgaux = compare_lists(status, expectedStatus, 1);
+	int intersectionsEgaux = compare_list_point(intersections,expectedIntersections, 0);
+
+	if(!statusEgaux || !intersectionsEgaux) {
+		printf("Problème 1\n");
+	}
+
+
+
+	//Evènement début s1
+
+	e = (struct Event*) get_tree_node_data(tree_find_min(get_root(events)));
+	tree_remove(events,get_event_point(e), point_precedes);
+	expectedStatus[1] = get_event_segment1(e);
+
+	expectedIntersections[0] = get_intersection_point(expectedStatus[0], expectedStatus[1]);
+
+	handle_begin_event_for_test(e, status, events, intersections);
+
+	statusEgaux = compare_lists(status, expectedStatus, 2);
+	intersectionsEgaux = compare_list_point(intersections,expectedIntersections, 1);
+
+	if(!statusEgaux || !intersectionsEgaux) {
+		printf("Problème 2\n");
+	}
+
+
+
+	//Cas intersection qu'on ne test pas
+	e = (struct Event*) get_tree_node_data(tree_find_min(get_root(events)));
+	tree_remove(events,get_event_point(e), point_precedes);
+
+	//Echange entre s2 et s1
+	list_swap_nodes_data(get_list_head(status), get_list_tail(status));
+
+	//Cas de fin s1 qu'on ne test pas
+	e = (struct Event*) get_tree_node_data(tree_find_min(get_root(events)));
+	tree_remove(events,get_event_point(e), point_precedes);
+
+	list_remove_first(status);
+
+	//Cas de fin de s2 qu'on ne teste pas
+	e = (struct Event*) get_tree_node_data(tree_find_min(get_root(events)));
+	tree_remove(events,get_event_point(e), point_precedes);
+
+	list_remove_first(status);
+
+	//début s3
+
+	e = (struct Event*) get_tree_node_data(tree_find_min(get_root(events)));
+	tree_remove(events,get_event_point(e), point_precedes);
+
+	expectedStatus[0] = get_event_segment1(e);
+
+	handle_begin_event_for_test(e, status, events, intersections);
+
+	statusEgaux = compare_lists(status, expectedStatus, 1);
+	intersectionsEgaux = compare_list_point(intersections,expectedIntersections, 1);
+
+	if(!statusEgaux || !intersectionsEgaux) {
+		printf("Problème 3\n");
+	}
+}
 
 void test_list() {
 	printf("\n");
@@ -2439,6 +2553,10 @@ void test_algo_BentleyOttmann() {
 	test_initialize_events();
 	printf("test de handle_intersection_event (affiche problème): \n");
 	test_handle_intersection_event();
+	printf("test de test_and_set_intersection (afficeh problème) : \n");
+	test_test_and_set_intersection();
+	printf("test de handle_begin_event (affiche problème) : \n");
+	test_handle_begin_event();
 }
 
 

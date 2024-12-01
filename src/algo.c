@@ -202,7 +202,19 @@ static void test_and_set_intersection(struct Segment * s1, struct Segment * s2, 
 	assert(event);
 	assert(events);
 	assert(intersections);
-	// TODO
+
+	struct Point* intersection = get_intersection_point(s1,s2);
+	if(point_precedes(intersection, event->event_point))
+		return;
+
+	list_insert_last(intersections, intersection);
+	struct Event* intersection_event = new_event(0, intersection, s1,s2);
+	tree_insert(events, intersection, intersection_event, point_precedes);
+
+}
+
+void test_and_set_intersection_for_test(struct Segment * s1, struct Segment * s2, struct Event * event, struct tree_t * events, struct list_t * intersections) {
+	test_and_set_intersection(s1,s2,event,events,intersections);
 }
 
 /**
@@ -266,7 +278,64 @@ static void handle_begin_event(struct Event * event, struct list_t * status, str
 	assert(status);
 	assert(events);
 	assert(intersections);
-	// TODO
+
+
+	struct Segment* segmentAInserer = get_event_segment1(event);
+	//On insère l'élément à la bonne position dans status, de sorte à ce qu'elle soit trié par précédence des segments
+
+
+	//Si la liste est vide, on insère simplement l'évènement
+	if(list_is_empty(status)) {
+		list_insert_first(status,segmentAInserer);
+		return;
+	}
+
+	struct list_node_t* currentNode = get_list_head(status);
+	struct Segment* currentSegment = NULL;
+	struct Rational x = get_x(get_event_point(event));
+
+	while(currentNode != NULL) {
+		currentSegment = (struct Segment*)get_list_node_data(currentNode);
+		if(segment_precedes(segmentAInserer,currentSegment,x))
+			break;
+		currentNode = get_successor(currentNode);
+	}
+
+	/*Si le segment ne précède aucun élément de la liste, on l'ajoute en dernier
+	 et on n'a alors à tester que l'intersection entre le nouvel élément et son prédecesseur, càd la queue et son prédecesseur
+	 */
+	if(currentNode == NULL) {
+		list_insert_last(status,segmentAInserer);
+		struct Segment* predQueue = (struct Segment*)get_list_node_data(get_predecessor(get_list_tail(status)));
+		test_and_set_intersection(segmentAInserer,  predQueue, event, events, intersections);
+		return;
+
+	}
+	/*Sinon, on l'insère à la bonne position, et là on a aussi un cas particulier à gérer, qui est le cas où il
+	 *précède le premier élément de la liste, auquel cas le premier élément n'a pas de prédecesseur
+	 */
+
+	if(get_predecessor(currentNode) == NULL) {
+		list_insert_first(status,segmentAInserer);
+		test_and_set_intersection(segmentAInserer,(struct Segment*)get_list_node_data(currentNode), event, events, intersections);
+		return;
+	}
+
+
+	list_insert_after(status, segmentAInserer,get_predecessor(currentNode));
+
+	struct list_node_t* predSegmentInsere = get_predecessor(get_predecessor(currentNode));
+
+	test_and_set_intersection(segmentAInserer,(struct Segment*)get_list_node_data(predSegmentInsere), event, events, intersections);
+	test_and_set_intersection(segmentAInserer,(struct Segment*)get_list_node_data(currentNode),event, events, intersections);
+
+
+
+}
+
+//Fonction ajouté par Thomas pour tester handle_begin_event
+void handle_begin_event_for_test(struct Event * event, struct list_t * status, struct tree_t * events, struct list_t * intersections) {
+	handle_begin_event(event,status,events,intersections);
 }
 
 /**
