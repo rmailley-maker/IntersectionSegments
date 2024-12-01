@@ -2238,10 +2238,10 @@ void test_initialize_events() {
 	set_root(tree_expected,nA);
 	tree_expected->size=6;
 
-	view_tree(tree_expected,print_point,print_event);
+	/*view_tree(tree_expected,print_point,print_event);
 	printf("\n");
 	view_tree(tree_got,print_point,print_event);
-	printf("\n");
+	printf("\n");*/
 
 
 	if(compare_tree(tree_expected,tree_got,point_precedes,precedes_event)!=1) {
@@ -2293,8 +2293,8 @@ void test_handle_intersection_event() {
 
 	const struct list_t *segments=list_segments();
 	struct tree_t *tree_init=t_initialize_events(segments);
-	view_tree(tree_init,print_point,print_event);
-	printf("\n");
+	/*view_tree(tree_init,print_point,print_event);
+	printf("\n");*/
 
 	struct list_t *status=new_list();
 	list_insert_last(status,s2);
@@ -2302,7 +2302,7 @@ void test_handle_intersection_event() {
 
 	tree_remove(tree_init,C,point_precedes);
 	tree_remove(tree_init,A,point_precedes);
-	view_tree(tree_init,print_point,print_event);
+	//view_tree(tree_init,print_point,print_event);
 
 	struct Event *event=new_event(0,new_point(new_entier(3), new_entier(3)),s1,s2);
 
@@ -2310,7 +2310,7 @@ void test_handle_intersection_event() {
 	list_insert_last(intersections,new_point(new_entier(3),new_entier(3)));
 
 	t_handle_intersection_event(event, status, tree_init, intersections);
-
+	//view_list(status, print_segment);
 	struct Segment *expected_status[2];
 	expected_status[0]=s1;
 	expected_status[1]=s2;
@@ -2322,7 +2322,8 @@ void test_handle_intersection_event() {
 	struct Point *expected_intersections[1];
 	expected_intersections[0]=new_point(new_entier(3),new_entier(3));
 
-	if(compare_lists(intersections,expected_intersections,1)!=1) {
+
+	if(compare_list_point(intersections,expected_intersections,1)!=1) {
 		printf("probleme 2\n");
 	}
 }
