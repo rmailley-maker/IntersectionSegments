@@ -239,22 +239,34 @@ static void handle_intersection_event(struct Event * event, struct list_t * stat
 	assert(events);
 	assert(intersections);
 
-	struct Segment *s1=get_event_segment1(event);
-	struct Segment *s2=get_event_segment2(event);
+	struct Segment *s1;
+	struct Segment *s2;
+
+	//Condition pour être sur que le segment s1 précède le segment s2
+	if(segment_precedes(get_event_segment1(event),get_event_segment2(event),get_x(get_event_point(event)))) {
+		s1=get_event_segment1(event);
+		s2=get_event_segment2(event);
+	}
+	else {
+		s1=get_event_segment2(event);
+		s2=get_event_segment1(event);
+	}
+
 
 	struct list_node_t *p_s1=list_find_node(status,s1);
 	struct list_node_t *p_s2=list_find_node(status,s2);
 	//swap des deux segments dans la liste status
 	list_swap_nodes_data(p_s1,p_s2);
+
 	//On récupère le segment du noeud qui précède maintenant le noeud qui contient s2
 	if(get_predecessor(p_s2)!=NULL) {
-		struct Segment *pred_s2=get_list_node_data(get_predecessor(p_s2));
+		struct Segment *pred_s2=get_list_node_data(get_successor(p_s2));
 		test_and_set_intersection(s2,pred_s2,event,events,intersections);
 	}
 
 	//On récupère le segment du noeud qui succède maintenant le noeud avec s1
 	if(get_successor(p_s1)!=NULL) {
-		struct Segment *suc_s1=get_list_node_data(get_successor(p_s1));
+		struct Segment *suc_s1=get_list_node_data(get_predecessor(p_s1));
 		test_and_set_intersection(s1,suc_s1,event,events,intersections);
 	}
 }
