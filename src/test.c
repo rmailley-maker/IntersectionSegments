@@ -2351,27 +2351,73 @@ void test_handle_end_event() {
 
 	tree_remove(tree_init,C,point_precedes);
 	tree_remove(tree_init,A,point_precedes);
-	view_tree(tree_init,print_point,print_event);
+	tree_remove(tree_init,B,point_precedes);
 
+	//test évènement fin de s1
 	struct Event *event=new_event(2,new_point(new_entier(4), new_entier(4)),s1,NULL);
 
 	struct list_t *intersections=new_list();
 	list_insert_last(intersections,new_point(new_entier(3),new_entier(3)));
 
-	t_handle_intersection_event(event, status, tree_init, intersections);
+	t_handle_end_event(event, status, tree_init, intersections);
 
-	struct Segment *expected_status[1];
-	expected_status[0]=s1;
 
-	if(compare_lists(status,expected_status,1)!=1) {
+	struct Segment *expected_status_1[1];
+	expected_status_1[0]=s2;
+
+
+	if(compare_lists(status,expected_status_1,1)!=1) {
 		printf("probleme 1\n");
 	}
 
 	struct Point *expected_intersections[1];
 	expected_intersections[0]=new_point(new_entier(3),new_entier(3));
 
-	if(compare_lists(intersections,expected_intersections,1)!=1) {
+	if(compare_list_point(intersections,expected_intersections,1)!=1) {
 		printf("probleme 2\n");
+	}
+
+	//test évènment fin de s2
+
+	event=new_event(2,new_point(new_entier(4), new_entier(2)),s2,NULL);
+
+	tree_remove(tree_init,D,point_precedes);
+
+	t_handle_end_event(event, status, tree_init, intersections);
+
+	struct Segment *expected_status_2[0];
+
+	if(compare_lists(status,expected_status_2,0)!=1) {
+		printf("probleme 3\n");
+	}
+
+
+	if(compare_list_point(intersections,expected_intersections,1)!=1) {
+		printf("probleme 4\n");
+	}
+
+	//test évènment fin de s3
+
+	list_insert_first(status, s3);
+
+	event=new_event(2,new_point(new_entier(6), new_entier(0)),s3,NULL);
+
+	tree_remove(tree_init,E,point_precedes);
+	tree_remove(tree_init,F, point_precedes);
+
+	t_handle_end_event(event, status, tree_init, intersections);
+
+
+	struct Segment *expected_status_3[0];
+
+
+	if(compare_lists(status,expected_status_3,0)!=1) {
+		printf("probleme 5\n");
+	}
+
+
+	if(compare_list_point(intersections,expected_intersections,1)!=1) {
+		printf("probleme 6\n");
 	}
 }
 
@@ -2558,6 +2604,8 @@ void test_algo_BentleyOttmann() {
 	test_test_and_set_intersection();
 	printf("test de handle_begin_event (affiche problème) : \n");
 	test_handle_begin_event();
+	printf("test de handle_end_event (affiche problème) : \n");
+	test_handle_end_event();
 }
 
 

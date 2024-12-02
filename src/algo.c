@@ -372,7 +372,19 @@ static void handle_end_event(struct Event * event, struct list_t * status, struc
 	assert(status);
 	assert(events);
 	assert(intersections);
-	// TODO
+	struct Segment *segmentASupprimer=get_event_segment1(event);
+
+	struct list_node_t *nodeSegmentASupprimer=list_find_node(status,segmentASupprimer);
+
+
+	if(get_predecessor(nodeSegmentASupprimer)!=NULL && get_successor(nodeSegmentASupprimer)!=NULL) {
+		struct Segment *predSegmentASupprimer=get_list_node_data(get_predecessor(nodeSegmentASupprimer));
+		struct Segment *succSegmentASupprimer=get_list_node_data(get_successor(nodeSegmentASupprimer));
+		test_and_set_intersection(predSegmentASupprimer,succSegmentASupprimer,event, events, intersections);
+	}
+
+	list_remove_node(status,nodeSegmentASupprimer);
+
 }
 
 void t_handle_end_event(struct Event * event, struct list_t * status, struct tree_t * events, struct list_t * intersections) {
