@@ -2505,6 +2505,26 @@ void test_handle_begin_event() {
 	}
 }
 
+void test_algo_bentley_ottmann() {
+	struct Point* expectedIntersections[6];
+
+	expectedIntersections[0] = new_point(new_fraction(-1,5),new_fraction(16,5));
+	expectedIntersections[1] = new_point(new_fraction(8,13),new_fraction(31,13));
+	expectedIntersections[2] = new_point(new_fraction(3,2),new_fraction(3,2));
+	expectedIntersections[3] = new_point(new_fraction(40,19),new_fraction(40,19));
+	expectedIntersections[4] = new_point(new_entier(3),new_entier(3));
+	expectedIntersections[5] = new_point(new_fraction(40,7), new_fraction(10,7));
+
+
+	struct list_t* segments = load_segments("./data/input");
+
+	struct list_t* actualIntersections = BentleyOttmann(segments);
+
+	if(!compare_list_point(actualIntersections,expectedIntersections,6)) {
+		printf("Problème\n");
+	}
+}
+
 void test_list() {
 	printf("\n");
 	printf("=============================================== \n");
@@ -2590,13 +2610,7 @@ void test_tree_t() {
 	printf("test de tree_remove (affiche problème) :\n");
 	test_remove_tree();
 }
-void testBentley() {
-	const struct list_t *segments=load_segments("./data/input");
 
-
-	view_list(BentleyOttmann(segments), print_point);
-
-}
 
 void test_algo_BentleyOttmann() {
 	printf("\n");
@@ -2612,7 +2626,8 @@ void test_algo_BentleyOttmann() {
 	test_handle_begin_event();
 	printf("test de handle_end_event (affiche problème) : \n");
 	test_handle_end_event();
-	testBentley();
+	printf("test de BentleyOttmann (affiche problème) : \n");
+	test_algo_bentley_ottmann();
 }
 
 
