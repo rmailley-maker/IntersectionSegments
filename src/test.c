@@ -2238,10 +2238,10 @@ void test_initialize_events() {
 	set_root(tree_expected,nA);
 	tree_expected->size=6;
 
-	/*view_tree(tree_expected,print_point,print_event);
+	view_tree(tree_expected,print_point,print_event);
 	printf("\n");
 	view_tree(tree_got,print_point,print_event);
-	printf("\n");*/
+	printf("\n");
 
 
 	if(compare_tree(tree_expected,tree_got,point_precedes,precedes_event)!=1) {
@@ -2360,7 +2360,6 @@ void test_handle_end_event() {
 	list_insert_last(intersections,new_point(new_entier(3),new_entier(3)));
 
 	t_handle_end_event(event, status, tree_init, intersections);
-
 
 	struct Segment *expected_status_1[1];
 	expected_status_1[0]=s2;
@@ -2591,6 +2590,13 @@ void test_tree_t() {
 	printf("test de tree_remove (affiche problème) :\n");
 	test_remove_tree();
 }
+void testBentley() {
+	const struct list_t *segments=load_segments("./data/input");
+
+
+	view_list(BentleyOttmann(segments), print_point);
+
+}
 
 void test_algo_BentleyOttmann() {
 	printf("\n");
@@ -2606,6 +2612,7 @@ void test_algo_BentleyOttmann() {
 	test_handle_begin_event();
 	printf("test de handle_end_event (affiche problème) : \n");
 	test_handle_end_event();
+	testBentley();
 }
 
 

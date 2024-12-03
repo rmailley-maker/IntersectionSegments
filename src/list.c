@@ -374,7 +374,7 @@ void list_swap_nodes_data(struct list_node_t * node1, struct list_node_t * node2
 	assert(node1);
 	assert(node2);
 	void* tmp = get_list_node_data(node1);
-	node1->data = node2->data;
+	//node1->data = node2->data;
 	set_list_node_data(node1,get_list_node_data(node2));
 	set_list_node_data(node2, tmp);
 }
