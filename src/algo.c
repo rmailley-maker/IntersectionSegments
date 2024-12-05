@@ -27,8 +27,8 @@ struct list_t * load_segments(const char * input_filename) {
 	}
 
 	while (fscanf(PtFichier, "%lld/%lld,%lld/%lld %lld/%lld,%lld/%lld",
-				  &tab[0], &tab[1], &tab[2], &tab[3],
-				  &tab[4], &tab[5], &tab[6], &tab[7]) == 8) {
+				  (long long *)&tab[0], (long long *)&tab[1], (long long *)&tab[2], (long long *)&tab[3],
+				  (long long *)&tab[4], (long long *)&tab[5], (long long *)&tab[6], (long long *)&tab[7]) == 8) {
 
 		struct Rational x1 = {tab[0], tab[1]};
 		simplify(&x1);

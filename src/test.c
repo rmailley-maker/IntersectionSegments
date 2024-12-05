@@ -2523,6 +2523,8 @@ void test_algo_bentley_ottmann() {
 	if(!compare_list_point(actualIntersections,expectedIntersections,6)) {
 		printf("Problème\n");
 	}
+
+
 }
 
 void test_list() {
