@@ -85,14 +85,45 @@ nb_instances=10
 # si l'utilisateur a choisi d'utiliser des valeurs différentes.
 #
 # Supprimez le # dans les deux lignes suivantes :
-#		usage
-#		exit 0
+#usage
+#exit 0
 # et ensuite enregistrez et exécutez le script avec la commande :
 # 	bash generate_collection.sh
 # afin d'avoir une idée des différents cas à traiter.
 # N'oubliez pas à remettre les # dans les deux lignes !
 
-# TODO
+while getopts "d:n:r:i:h" opt; do
+  case $opt in
+  d)
+    dir="$OPTARG"
+    ;;
+  n)
+    IFS=: read nb_segments_min nb_segments_max nb_segments_step <<<"$OPTARG"
+    ;;
+  r)
+    IFS=: read r_min r_max r_step <<<"$OPTARG"
+    ;;
+  i)
+    nb_instances="$OPTARG"
+    ;;
+  h) usage ;;
+  *)
+    echo "Option invalide : -$OPTARG"
+    usage
+    ;;
+  esac
+done
+
+if[[ -z "$nb_segments_min" || -z "$nb_segments_max" || -z "$nb_segments_step"]]; then
+  echo "Erreur pour le nombre de segments";
+  usage
+fi
+
+if[[ -z "$r_min" || -z "$r_max" || -z "&r_step"]]; then
+  echp "Erreur pour le paramètre de génération des abscisses/ordonnée"
+  usage
+fi
+
 
 
 # GÉNÉRATION DES INSTANCES ALÉATOIRES

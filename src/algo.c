@@ -69,7 +69,7 @@ void save_intersections(const char * output_filename, const struct list_t * inte
 		const struct Point *currentPoint = (struct Point *)current->data;
 		const struct Rational x=get_x(currentPoint);
 		const struct Rational y=get_y(currentPoint);
-		fprintf(PtFichier,"%lld/%lld,%lld/%lld \n", get_numerator(x), get_denominator(x), get_numerator(y), get_denominator(y) );
+		fprintf(PtFichier,"%lld/%lld,%lld/%lld\n", get_numerator(x), get_denominator(x), get_numerator(y), get_denominator(y) );
 		current=get_successor(current);
 	}
 	fclose(PtFichier);
