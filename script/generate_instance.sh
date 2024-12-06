@@ -38,7 +38,26 @@ getNormalDistributionSample () {
 # S'il n'y a pas d'erreur, affectez les paramètres aux variables globales
 # (filename, n, range).
 
-# TODO
+if [ $# -ne 3 ]; then
+    echo "Erreur : nombre de paramètre incorrect" >&2
+    exit 1
+
+elif [ -f "$1" ]; then
+    echo "Erreur : le fichier entré en paramètre existe déjà" >&2
+    exit 1
+
+
+elif [ "$3" -lt 100 ] || [ "$3" -gt 10000  ]; then
+    echo "Erreur : le troisième paramètre doit se trouver dans l'intervalle [100;10000]" >&2
+    exit 1
+
+elif [[ "$3" =~ ^-?[0-9]+$ ]]; then
+    echo "Erreur : le troisième paramètre doit être un entier" >&2
+    exit 1
+fi
+filename=$1
+n=$2
+range=$3
 
 
 # GÉNÉRATION DES SEGMENTS
