@@ -124,7 +124,10 @@ if[[ -z "$r_min" || -z "$r_max" || -z "&r_step"]]; then
   usage
 fi
 
+mkdir -p "$dir"
 
+for((n=$nb_segments_min; n<=$nb_segments_max; n+=$nb_segments_step)); do
+  for(())
 
 # GÉNÉRATION DES INSTANCES ALÉATOIRES
 #

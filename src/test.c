@@ -906,7 +906,7 @@ void test_save_intersections() {
 	PtFichier=fopen("./data_test/output.txt", "r");
 
 	while (fscanf(PtFichier, "%lld/%lld,%lld/%lld",
-				  &tab[0], &tab[1], &tab[2], &tab[3]) == 4) {
+				  (long long *)&tab[0], (long long *)&tab[1], (long long *)&tab[2], (long long *)&tab[3]) == 4) {
 
 		struct Rational x1 = {tab[0], tab[1]};
 		simplify(&x1);
@@ -934,6 +934,10 @@ void test_save_intersections() {
 			printf("probleme");
 		}
 	}
+	delete_list(L,free);
+	delete_list(listLecture,free);
+	free(currentL);
+	free(currentListLecture);
 
 
 
@@ -1238,7 +1242,6 @@ int compare_tree(struct tree_t *tree1, struct tree_t *tree2, int (*precedesKey)(
 	}
 
 	if(get_tree_size(tree1) != get_tree_size(tree2)) {
-		printf("3\n");
 		return 0;
 	}
 
@@ -2193,12 +2196,12 @@ struct list_t* list_segments() {
 
 }
 //fonction precedes_event donné à compare_tree pour comparer les data
-int precedes_event(struct Event*A,struct Event *B) {
+int precedes_event(const void *A,const void *B) {
 	return get_event_type(A)<get_event_type(B)
 	&& point_precedes(get_event_point(A),get_event_point(B));
 }
 //fonction pour affichage event (on décide d'afficher juste le type)
-void print_event(struct Event *A) {
+void print_event(const void *A) {
 	printf("%d",get_event_type(A));
 }
 
@@ -2284,12 +2287,9 @@ void test_handle_intersection_event() {
 	struct Point *B=new_point(new_entier(4),new_entier(4));
 	struct Point *C=new_point(new_entier(1),new_entier(5));
 	struct Point *D=new_point(new_entier(4),new_entier(2));
-	struct Point *E=new_point(new_entier(5),new_entier(5));
-	struct Point *F=new_point(new_entier(6),new_entier(0));
 
 	struct Segment *s1=new_segment(A,B);
 	struct Segment *s2=new_segment(C,D);
-	struct Segment *s3=new_segment(E,F);
 
 	const struct list_t *segments=list_segments();
 	struct tree_t *tree_init=t_initialize_events(segments);
@@ -2311,7 +2311,7 @@ void test_handle_intersection_event() {
 
 	t_handle_intersection_event(event, status, tree_init, intersections);
 	//view_list(status, print_segment);
-	struct Segment *expected_status[2];
+	void *expected_status[2];
 	expected_status[0]=s1;
 	expected_status[1]=s2;
 
@@ -2361,7 +2361,7 @@ void test_handle_end_event() {
 
 	t_handle_end_event(event, status, tree_init, intersections);
 
-	struct Segment *expected_status_1[1];
+	void *expected_status_1[1];
 	expected_status_1[0]=s2;
 
 
@@ -2384,7 +2384,7 @@ void test_handle_end_event() {
 
 	t_handle_end_event(event, status, tree_init, intersections);
 
-	struct Segment *expected_status_2[0];
+	void *expected_status_2[1];
 
 	if(compare_lists(status,expected_status_2,0)!=1) {
 		printf("probleme 3\n");
@@ -2407,7 +2407,7 @@ void test_handle_end_event() {
 	t_handle_end_event(event, status, tree_init, intersections);
 
 
-	struct Segment *expected_status_3[0];
+	void *expected_status_3[1];
 
 
 	if(compare_lists(status,expected_status_3,0)!=1) {
