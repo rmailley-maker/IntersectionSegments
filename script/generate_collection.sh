@@ -106,7 +106,8 @@ while getopts "d:n:r:i:h" opt; do
   i)
     nb_instances="$OPTARG"
     ;;
-  h) usage ;;
+  h) usage
+    ;;
   *)
     echo "Option invalide : -$OPTARG"
     usage
@@ -114,15 +115,10 @@ while getopts "d:n:r:i:h" opt; do
   esac
 done
 
-if[[ -z "$nb_segments_min" || -z "$nb_segments_max" || -z "$nb_segments_step"]]; then
-  echo "Erreur pour le nombre de segments";
-  usage
-fi
-
-if[[ -z "$r_min" || -z "$r_max" || -z "&r_step"]]; then
-  echp "Erreur pour le paramètre de génération des abscisses/ordonnée"
-  usage
-fi
+echo "répertoire de sortie : $dir"
+echo "nombre de segments : min=$nb_segments_min, max=$nb_segments_max, step=$nb_segments_step"
+echo "intervalle pour les abscisses et ordonées : min=$r_min, max=$r_max, step=$r_step"
+echo "nombre d'instances : $nb_instances"
 
 mkdir -p "$dir"
 

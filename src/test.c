@@ -802,7 +802,7 @@ int test_get_list_head() {
 	return get_list_head(L)==NULL;
 }
 int test_increase_list_size() {
-	const struct list_t * L=new_list();
+	struct list_t * L=new_list();
 	increase_list_size(L);
 	return get_list_size(L)==1;
 }
@@ -1184,11 +1184,8 @@ void test_segment_precedes() {
 	if(segment_precedes(s2,s1,x0)!=1) {
 		printf("problème 8\n");
 	}
-
-
-
-
-
+	free_segment(s1);
+	free_segment(s2);
 }
 
 
@@ -1373,6 +1370,24 @@ void test_compare_tree() {
 		printf("probleme 7 \n");
 	}
 
+	freeInt(i1);
+	freeInt(i2);
+	freeInt(i3);
+	freeInt(i4);
+	freeInt(i5);
+	freeInt(i6);
+
+	free(node1);
+	free(node2);
+	free(node3);
+	free(node4);
+	free(node5);
+	free(node6);
+
+	free(tree1);
+	free(tree2);
+	free(tree3);
+
 
 }
 
@@ -1498,6 +1513,25 @@ void test_view_tree() {
 	printf("{1;1} {4;4} {6;6} {9;9} {13;13} {17;17} {22;22} {31;31} => ");
 	view_tree(tree,viewInt,viewInt);
 	printf("\n");
+
+	delete_tree(tree,freeInt, NULL);
+}
+
+static void delete_tree_node(struct tree_node_t * curr, void (*freeKey)(void *), void (*freeData)(void *)) {
+	if(curr==NULL) {
+		return;
+	}
+	else {
+		delete_tree_node(get_left(curr), freeKey, freeData);
+		delete_tree_node(get_right(curr), freeKey, freeData);
+		if(freeKey != NULL) {
+			freeKey(get_tree_node_key(curr));
+		}
+		if(freeData != NULL) {
+			freeData(get_tree_node_data(curr));
+		}
+		free(curr);
+	}
 }
 
 
@@ -1561,6 +1595,13 @@ void test_find_max() {
 		printf("probleme 5 \n");
 	}
 
+	delete_tree(tree, freeInt, NULL);
+	delete_tree_node(node1, freeInt, NULL);
+	delete_tree_node(node3, freeInt, NULL);
+
+
+
+
 }
 
 void test_tree_find_successor() {
@@ -1608,6 +1649,17 @@ void test_tree_find_successor() {
 	if(!intEqualTo(get_tree_node_key(tree_find_successor(get_root(tree),i8,intSmallerThan)),i2)) {
 		printf("probleme 5 \n");
 	}
+
+	freeInt(i1);
+	freeInt(i2);
+	freeInt(i3);
+	freeInt(i4);
+	freeInt(i5);
+	freeInt(i6);
+	freeInt(i7);
+	freeInt(i8);
+
+	delete_tree(tree, freeInt, NULL);
 }
 
 
@@ -1700,6 +1752,9 @@ void test_insert_tree() {
 	if(!compare_tree(currentTree,expectedTree,intSmallerThan,intSmallerThan)) {
 		printf("Problème 8\n");
 	}
+
+	delete_tree(currentTree, freeInt, NULL);
+	delete_tree(expectedTree, freeInt, NULL);
 
 
 }
