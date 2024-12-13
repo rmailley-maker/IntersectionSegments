@@ -2496,7 +2496,7 @@ void test_handle_begin_event() {
 
 
 
-	int statusEgaux = compare_lists(status, expectedStatus, 1);
+	int statusEgaux = compare_lists(status, (void*)expectedStatus, 1);
 	int intersectionsEgaux = compare_list_point(intersections,expectedIntersections, 0);
 
 	if(!statusEgaux || !intersectionsEgaux) {
@@ -2515,7 +2515,7 @@ void test_handle_begin_event() {
 
 	handle_begin_event_for_test(e, status, events, intersections);
 
-	statusEgaux = compare_lists(status, expectedStatus, 2);
+	statusEgaux = compare_lists(status, (void*)expectedStatus, 2);
 	intersectionsEgaux = compare_list_point(intersections,expectedIntersections, 1);
 
 	if(!statusEgaux || !intersectionsEgaux) {
@@ -2552,7 +2552,7 @@ void test_handle_begin_event() {
 
 	handle_begin_event_for_test(e, status, events, intersections);
 
-	statusEgaux = compare_lists(status, expectedStatus, 1);
+	statusEgaux = compare_lists(status, (void*)expectedStatus, 1);
 	intersectionsEgaux = compare_list_point(intersections,expectedIntersections, 1);
 
 	if(!statusEgaux || !intersectionsEgaux) {
