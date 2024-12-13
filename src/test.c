@@ -127,18 +127,18 @@ void test_list_remove_first() {
 	int* currentData = list_remove_first(L);
 	if(compare_lists(L, (void*) tab, 2)==0 || currentData == NULL || *currentData != *i1) {
 		printf("Problème avec suppression de 1");
-		printf("List null : %d" + list_is_empty(L));
+		printf("List null : %d", list_is_empty(L));
 	}
 
 	currentData = list_remove_first(L);
 	tab[0] = i3;
 	if(compare_lists(L, (void*) tab, 1)==0 || currentData == NULL || *currentData != *i2) {
-		printf("Problème avec suppression de 2", *currentData);
+		printf("Problème avec suppression de 2 : %d", *currentData);
 	}
 
 	currentData = list_remove_first(L);
 	if(compare_lists(L, (void*) tab, 0)==0 || currentData == NULL || *currentData != *i3) {
-		printf("Problème avec suppression de 3", *currentData);
+		printf("Problème avec suppression de 3 : %d", *currentData);
 	}
 	delete_list(L,freeInt);
 
@@ -222,18 +222,18 @@ void test_list_remove_last() {
 	tab[1] = i2;
 	int* currentData = list_remove_last(L);
 	if(compare_lists(L, (void*) tab, 2)==0 || currentData == NULL || *currentData != *i3) {
-		printf("Problème avec suppression de 3", *currentData);
+		printf("Problème avec suppression de 3 : %d", *currentData);
 	}
 
 	currentData = list_remove_last(L);
 	tab[0] = i3;
 	if(compare_lists(L, (void*) tab, 1)==0 || currentData == NULL || *currentData != *i2) {
-		printf("Problème avec suppression de 2", *currentData);
+		printf("Problème avec suppression de 2 : %d", *currentData);
 	}
 
 	currentData = list_remove_last(L);
 	if(compare_lists(L, (void*) tab, 0)==0 || currentData == NULL || *currentData != *i1) {
-		printf("Problème avec suppression de 1", *currentData);
+		printf("Problème avec suppression de 1 : %d", *currentData);
 	}
 
 	currentData = list_remove_last(L);
@@ -1015,7 +1015,7 @@ int compare_list_point(struct list_t* L, struct Point* l2[], int size) {
 		return 0;
 	}
 
-	if(get_list_size(L) != size) {
+	if(get_list_size(L) != (unsigned int)size) {
 		return 0;
 	}
 
@@ -2525,7 +2525,7 @@ void test_handle_begin_event() {
 
 
 
-	int statusEgaux = compare_lists(status, expectedStatus, 1);
+	int statusEgaux = compare_lists(status, (void*)expectedStatus, 1);
 	int intersectionsEgaux = compare_list_point(intersections,expectedIntersections, 0);
 
 	if(!statusEgaux || !intersectionsEgaux) {
@@ -2544,7 +2544,7 @@ void test_handle_begin_event() {
 
 	handle_begin_event_for_test(e, status, events, intersections);
 
-	statusEgaux = compare_lists(status, expectedStatus, 2);
+	statusEgaux = compare_lists(status, (void*)expectedStatus, 2);
 	intersectionsEgaux = compare_list_point(intersections,expectedIntersections, 1);
 
 	if(!statusEgaux || !intersectionsEgaux) {
@@ -2581,7 +2581,7 @@ void test_handle_begin_event() {
 
 	handle_begin_event_for_test(e, status, events, intersections);
 
-	statusEgaux = compare_lists(status, expectedStatus, 1);
+	statusEgaux = compare_lists(status, (void*)expectedStatus, 1);
 	intersectionsEgaux = compare_list_point(intersections,expectedIntersections, 1);
 
 	if(!statusEgaux || !intersectionsEgaux) {
