@@ -87,11 +87,11 @@ struct list_t * all_pairs(const struct list_t * segments) {
 		return intersections;
 	}
 
-	for(int i = 0; i < get_list_size(segments)-1; i++) {
+	for(unsigned int i = 0; i < get_list_size(segments)-1; i++) {
 
 		struct list_node_t* beginNode = get_list_head(segments);
 		//On fait ce parcours pour se placer au bon point de départ dans la liste
-		for(int k=0;k<i;k++) {
+		for(unsigned int k=0;k<i;k++) {
 			beginNode = get_successor(beginNode);
 		}
 		struct Segment* s_i = (struct Segment *)get_list_node_data(beginNode);
