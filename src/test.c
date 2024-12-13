@@ -2331,7 +2331,7 @@ void test_initialize_events() {
 	free_segment(s2);
 	free_segment(s3);
 
-	delete_tree_node(nA,NULL, free)
+	delete_tree_node(nA,NULL, free);
 
 
 }
