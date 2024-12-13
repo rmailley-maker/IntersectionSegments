@@ -51,7 +51,7 @@ elif [ "$3" -lt 100 ] || [ "$3" -gt 10000  ]; then
     echo "Erreur : le troisième paramètre doit se trouver dans l'intervalle [100;10000]" >&2
     exit 1
 
-elif [[ "$3" =~ ^-?[0-9]+$ ]]; then
+elif [[ ! "$3" =~ ^-?[0-9]+$ ]]; then
     echo "Erreur : le troisième paramètre doit être un entier" >&2
     exit 1
 fi
@@ -83,4 +83,4 @@ range=$3
 # Attention ! Si le segment créé est parallèle à l'axe des ordonnées, vous
 # devez créer un nouveau segment. Cela est répété autant de fois que besoin.
 
-# TODO
+#TODO
