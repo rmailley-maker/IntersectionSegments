@@ -1052,6 +1052,9 @@ int test_all_pairs() {
 
 	return compare_list_point(intersections, supposedIntersectionsPoint, 6);
 
+	delete_list(segments, free_segment);
+	delete_list(intersections, free);
+
 
 }
 
@@ -1102,6 +1105,9 @@ void test_point_precedes() {
 	if(point_precedes(p2,p1) == 0) {
 		printf("Problème 8\n");
 	}
+
+	free(p1);
+	free(p2);
 
 }
 
@@ -1810,6 +1816,9 @@ void test_find_min() {
 		printf("Problème 5");
 	}
 
+	delete_tree(tree, freeInt, NULL);
+	delete_tree(arbreComplet, freeInt, NULL);
+
 }
 
 void test_tree_find_node() {
@@ -1953,11 +1962,8 @@ void test_tree_find_node() {
 	}
 
 
-
-
-
-
-
+	delete_tree(tree, freeInt, NULL);
+	delete_tree(arbreComplet, freeInt, NULL);
 }
 
 void test_tree_find_predecessor () {
@@ -2120,6 +2126,9 @@ void test_tree_find_predecessor () {
 		printf("Problème 16\n");
 	}
 
+	delete_tree(tree, freeInt, NULL);
+	delete_tree(arbreComplet, freeInt, NULL);
+
 }
 
 void test_remove_tree() {
@@ -2223,6 +2232,9 @@ void test_remove_tree() {
 	if(!compare_tree(tree_complet,tree_expected,intSmallerThan,intSmallerThan)) {
 		printf("problème 3:suppression d'un noeud avec 2 fils (racine) \n ");
 	}
+
+	delete_tree(tree_expected,freeInt, NULL);
+	delete_tree(tree_complet,freeInt, NULL);
 }
 
 struct list_t* list_segments() {
@@ -2260,6 +2272,15 @@ void print_event(const void *A) {
 	printf("%d",get_event_type(A));
 }
 
+void delete_event(struct Event *event) {
+	free(get_event_point(event));
+	if(get_event_segment1(event)!=NULL)
+		free_segment(get_event_segment1(event));
+	if(get_event_segment2(event)!=NULL)
+		free_segment(get_event_segment2(event));
+
+}
+
 void test_initialize_events() {
 	struct list_t *segments=list_segments();
 
@@ -2282,7 +2303,7 @@ void test_initialize_events() {
 	//nodes s2
 	struct tree_node_t * nC=create_tree_node(C,new_event(1,C,s2,NULL));
 	struct tree_node_t* nD=create_tree_node(D,new_event(2,D,s2,NULL));
-	//node s3
+	//nodes s3
 	struct tree_node_t * nE=create_tree_node(E,new_event(1,E,s3,NULL));
 	struct tree_node_t * nF=create_tree_node(F,new_event(2,F,s3,NULL));
 
@@ -2305,6 +2326,14 @@ void test_initialize_events() {
 	if(compare_tree(tree_expected,tree_got,point_precedes,precedes_event)!=1) {
 		printf("problème \n");
 	}
+
+	free_segment(s1);
+	free_segment(s2);
+	free_segment(s3);
+
+	delete_tree_node(nA,NULL, free);
+
+
 }
 
 
