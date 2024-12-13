@@ -40,7 +40,7 @@ static long long gcd(long long a, long long b) {
 		b=-b;
 
 	while(b!=0) {
-		long long r=b;
+		const long long r=b;
 		b=a%b;
 		a=r;
 	}

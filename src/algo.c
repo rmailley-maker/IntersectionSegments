@@ -214,9 +214,8 @@ static void test_and_set_intersection(struct Segment * s1, struct Segment * s2, 
 	assert(intersections);
 
 	struct Point* intersection = get_intersection_point(s1,s2);
-	if(intersection==NULL) {
+	if(intersection==NULL)
 		return;
-	}
 	if(point_precedes(intersection, event->event_point))
 		return;
 

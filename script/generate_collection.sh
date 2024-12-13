@@ -98,10 +98,10 @@ while getopts "d:n:r:i:h" opt; do
     dir="$OPTARG"
     ;;
   n)
-    IFS=: read nb_segments_min nb_segments_max nb_segments_step <<<"$OPTARG"
+    IFS=: read -r nb_segments_min nb_segments_max nb_segments_step <<<"$OPTARG"
     ;;
   r)
-    IFS=: read r_min r_max r_step <<<"$OPTARG"
+    IFS=: read -r r_min r_max r_step <<<"$OPTARG"
     ;;
   i)
     nb_instances="$OPTARG"
@@ -115,15 +115,13 @@ while getopts "d:n:r:i:h" opt; do
   esac
 done
 
-echo "répertoire de sortie : $dir"
-echo "nombre de segments : min=$nb_segments_min, max=$nb_segments_max, step=$nb_segments_step"
+echo "nom du répertoire de sortie : $dir"
+echo "nombre de segments générés : min=$nb_segments_min, max=$nb_segments_max, step=$nb_segments_step"
 echo "intervalle pour les abscisses et ordonées : min=$r_min, max=$r_max, step=$r_step"
 echo "nombre d'instances : $nb_instances"
 
 mkdir -p "$dir"
 
-for((n=$nb_segments_min; n<=$nb_segments_max; n+=$nb_segments_step)); do
-  for(())
 
 # GÉNÉRATION DES INSTANCES ALÉATOIRES
 #
@@ -141,3 +139,10 @@ for((n=$nb_segments_min; n<=$nb_segments_max; n+=$nb_segments_step)); do
 #		20_200_4
 
 # TODO
+
+for((n=$nb_segments_min; n<=$nb_segments_max; n+=$nb_segments_step)) do
+  for((r=$r_min; r<=$r_max; r+=$r_step)) do
+    echo""
+  done
+done
+
