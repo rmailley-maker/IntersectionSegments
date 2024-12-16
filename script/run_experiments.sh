@@ -16,11 +16,21 @@
 # le cas contraire.
 # Assurez vous que le premier paramètre correspond bien à un répertoire.
 
+if [ $# -ne 2 ]; then
+    echo "Erreur : le nombre de paramètre entrés est incorrect">&2
+    exit 1
+fi
 
+if ! test -d "$2"; then
+    echo "Erreur : le deuxième paramètre doit correspondre à un répertoire">&2
+    exit 1
+fi
 
 # Affectation des paramètres aux variables.
 
-# TODO
+instance_dir=$1
+out_filename=$2
+
 
 
 # EXÉCUTION DE L'EXPÉRIENCE
