@@ -16,7 +16,7 @@
 # le cas contraire.
 # Assurez vous que le premier paramètre correspond bien à un répertoire.
 
-# TODO
+
 
 # Affectation des paramètres aux variables.
 

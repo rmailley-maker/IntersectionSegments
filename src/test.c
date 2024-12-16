@@ -2398,7 +2398,7 @@ void test_handle_intersection_event() {
 	void *expected_status[2];
 	expected_status[0]=s1;
 	expected_status[1]=s2;
-
+	view_list(status, print_segment);
 	if(compare_lists(status,expected_status,2)!=1) {
 		printf("probleme 1\n");
 	}
@@ -2601,9 +2601,10 @@ void test_algo_bentley_ottmann() {
 
 
 	struct list_t* segments = load_segments("./data/input");
-
+	view_list(segments, print_segment);
+	printf("\n");
 	struct list_t* actualIntersections = BentleyOttmann(segments);
-
+	view_list(actualIntersections, print_point);
 	if(!compare_list_point(actualIntersections,expectedIntersections,6)) {
 		printf("Problème\n");
 	}
@@ -2715,7 +2716,12 @@ void test_algo_BentleyOttmann() {
 	printf("test de BentleyOttmann (affiche problème) : \n");
 	test_algo_bentley_ottmann();
 }
-
+int taille(struct tree_node_t *current) {
+	if(current==NULL)
+		return 0;
+	else
+		return 1+taille(current->left)+taille(current->right);
+}
 
 
 int main(){
@@ -2725,6 +2731,6 @@ int main(){
 	test_fichier();
 	test_algo_glouton();
 	test_tree_t();
-	test_algo_BentleyOttmann();
+	test_algo_bentley_ottmann();
 	return 0;
 }

@@ -59,7 +59,6 @@ filename=$1
 n=$2
 range=$3
 
-
 # GÉNÉRATION DES SEGMENTS
 #
 # Dans la suite, cherchez et utilisez la commande "seq".

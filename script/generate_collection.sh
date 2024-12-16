@@ -121,7 +121,7 @@ echo "intervalle pour les abscisses et ordonées : min=$r_min, max=$r_max, step=
 echo "nombre d'instances : $nb_instances"
 
 mkdir -p "$dir"
-
+cd $dir || exit
 
 # GÉNÉRATION DES INSTANCES ALÉATOIRES
 #
@@ -138,11 +138,12 @@ mkdir -p "$dir"
 # au fichier (sans suffixe, des espaces ou d'autres caractères) :
 #		20_200_4
 
-# TODO
-
-for((n=$nb_segments_min; n<=$nb_segments_max; n+=$nb_segments_step)) do
-  for((r=$r_min; r<=$r_max; r+=$r_step)) do
-    echo""
+for((n=nb_segments_min; n<nb_segments_max; n+=nb_segments_step)) do
+  for((r=r_min; r<=r_max; r+=r_step)) do
+     for((i=1; i<=nb_instances; i+=1)) do
+        filename="${n}_${r}_${i}"
+        bash ../generate_instance.sh $filename $n $r
+    done
   done
 done
 
