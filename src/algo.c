@@ -466,29 +466,29 @@ struct list_t * BentleyOttmann(const struct list_t * segments) {
 			struct Event *event_current=tree_remove(events,get_tree_node_key(node_event),point_precedes);
 			if(get_event_type(event_current)==1) {
 				//printf("begin \n");
-				print_segment(get_event_segment1(event_current));
+				//print_segment(get_event_segment1(event_current));
 				//printf("\n");
-				print_point(get_event_point(event_current));
+				//print_point(get_event_point(event_current));
 				//printf("La status est donc: \n");
 				handle_begin_event(event_current, status, events,  intersections);
-				view_list(status,print_segment);
+				//view_list(status,print_segment);
 				//printf("\n");
 			}
 			else if(get_event_type(event_current)==2) {
 				//printf("end \n");
-				print_segment(get_event_segment1(event_current));
+				//print_segment(get_event_segment1(event_current));
 				//printf("\n");
-				print_point(get_event_point(event_current));
+				//print_point(get_event_point(event_current));
 				//printf("La status est donc: \n");
 				handle_end_event(event_current, status, events,  intersections);
-				view_list(status, print_segment);
+				//view_list(status, print_segment);
 				//printf("\n");
 			}
 			else {
 				//printf("intersection \n");
 				handle_intersection_event(event_current, status, events,  intersections);
 				//printf("La status est donc : \n");
-				view_list(status, print_segment);
+				//view_list(status, print_segment);
 				//printf("\n");
 			}
 			//i++;
