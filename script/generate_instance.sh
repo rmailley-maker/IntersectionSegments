@@ -109,7 +109,7 @@ segment_aligne_avec_axe_ordonee() {
 
   IFS="/" read -r x2 y2 <<< "$point2"
 
-  if [ "$x1" == "$x2" ]; then
+  if [ "$x1" -eq "$x2" ]; then
     return 0
   fi
 
