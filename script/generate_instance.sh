@@ -90,7 +90,7 @@ tableau_point_contient() {
   local pointCherche=$1
   local trouve=0
 
-  for i in $(seq 1 "${#points[@]}"); do
+  for i in $(seq 0 "${#points[@]}"); do
     if [ "${points[$i]}" == "$pointCherche" ]; then
       return 0
     fi
@@ -142,14 +142,14 @@ for seg in $(seq 0 "$n"); do
 
     segmentCree=$(printf "%s %s" "$pointCree1" "$pointCree2")
 
-    if segment_aligne_avec_axe_ordonee "$segmentCree"; then
-      continue
-    fi
+      if ! segment_aligne_avec_axe_ordonee "$segmentCree"; then
 
-    points[seg*2]=pointCree1
-    points[seg*2+1]=pointCree2
-    segmentEstCorrecte=1
-    echo "$segmentCree" >> "$filename"
+        points[seg*2]="$pointCree1"
+        points[seg*2+1]="$pointCree2"
+        segmentEstCorrecte=1
+        echo "$segmentCree" >> "$filename"
+
+      fi
 
   done
 done
