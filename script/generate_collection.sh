@@ -138,7 +138,7 @@ cd $dir || exit
 # au fichier (sans suffixe, des espaces ou d'autres caractères) :
 #		20_200_4
 
-for((n=nb_segments_min; n<nb_segments_max; n+=nb_segments_step)) do
+for((n=nb_segments_min; n<=nb_segments_max; n+=nb_segments_step)) do
   for((r=r_min; r<=r_max; r+=r_step)) do
      for((i=1; i<=nb_instances; i+=1)) do
         filename="${n}_${r}_${i}"

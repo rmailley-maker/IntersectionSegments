@@ -163,7 +163,7 @@ int segment_precedes(const struct Segment * s1, const struct Segment * s2, struc
 
 	//si y1==y2 alors x0+epsilon
 	if(eq(y1,y2)) {
-		struct Rational epsilon={1,100000};
+		struct Rational epsilon={1,1000};
 		struct Rational new_x0=radd(x0,epsilon);
 
 

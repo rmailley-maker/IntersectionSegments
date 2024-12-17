@@ -15,14 +15,15 @@
 # Testez si le nombre de paramètres est correct et affichez un message dans
 # le cas contraire.
 # Assurez vous que le premier paramètre correspond bien à un répertoire.
+# TODO
 
 if [ $# -ne 2 ]; then
     echo "Erreur : le nombre de paramètre entrés est incorrect">&2
     exit 1
 fi
 
-if ! test -d "$2"; then
-    echo "Erreur : le deuxième paramètre doit correspondre à un répertoire">&2
+if ! test -d "$1"; then
+    echo "Erreur : le deuxième paramètre doit correspondre à un répertoire">&1
     exit 1
 fi
 
@@ -45,5 +46,15 @@ out_filename=$2
 # Colonne 3 : numéro de l'instance avec ces paramètres
 # Colonnes 4-5 : résultats obtenus par l'exécution du programme "./expe"
 # Les colonnes sont séparées par une espace.
+for instance in "$instance_dir"/*; do
+  nom_instance=$(basename "$instance")
+  if [[ "$nom_instance" =~ ^([0-9]+)_([0-9]+)_([0-9]+)$ ]]; then
+    nb_segments="${BASH_REMATCH[1]}"
+    range="${BASH_REMATCH[2]}"
+    num_instance="${BASH_REMATCH[3]}"
+    tps_glouton_BentleyOttmann=$(./expe "$instance_dir/$nom_instance")
+    echo "$nb_segments $range $num_instance $tps_glouton_BentleyOttmann" >> "$out_filename"
+  fi
+done
 
-# TODO
+
