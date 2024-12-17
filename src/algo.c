@@ -480,6 +480,7 @@ struct list_t * BentleyOttmann(const struct list_t * segments) {
 			}
 			else {
 				handle_intersection_event(event_current, status, events,  intersections);
+
 			}
 			//i++;
 
