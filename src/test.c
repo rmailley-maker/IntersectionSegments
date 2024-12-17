@@ -2716,12 +2716,6 @@ void test_algo_BentleyOttmann() {
 	printf("test de BentleyOttmann (affiche problème) : \n");
 	test_algo_bentley_ottmann();
 }
-int taille(struct tree_node_t *current) {
-	if(current==NULL)
-		return 0;
-	else
-		return 1+taille(current->left)+taille(current->right);
-}
 
 
 int main(){

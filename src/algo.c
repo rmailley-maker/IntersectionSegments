@@ -458,40 +458,40 @@ struct list_t * BentleyOttmann(const struct list_t * segments) {
 		//view_tree(events,print_point,NULL);
 		struct list_t *status=new_list();
 		struct list_t *intersections=new_list();
-		//int i=1;
+		int i=1;
 		while(!tree_is_empty(events) ){
-			//printf("--------Etape %d---------- \n", i);
+			printf("--------Etape %d---------- \n", i);
 			struct tree_node_t *node_current=get_root(events);
 			const struct tree_node_t *node_event=tree_find_min(node_current);
 			struct Event *event_current=tree_remove(events,get_tree_node_key(node_event),point_precedes);
 			if(get_event_type(event_current)==1) {
-				/*printf("begin \n");
+				printf("begin \n");
 				print_segment(get_event_segment1(event_current));
 				printf("\n");
 				print_point(get_event_point(event_current));
-				printf("La status est donc: \n");*/
+				printf("La status est donc: \n");
 				handle_begin_event(event_current, status, events,  intersections);
-				/*view_list(status,print_segment);
-				printf("\n");*/
+				view_list(status,print_segment);
+				printf("\n");
 			}
 			else if(get_event_type(event_current)==2) {
-				/*printf("end \n");
+				printf("end \n");
 				print_segment(get_event_segment1(event_current));
 				printf("\n");
 				print_point(get_event_point(event_current));
-				printf("La status est donc: \n");*/
+				printf("La status est donc: \n");
 				handle_end_event(event_current, status, events,  intersections);
-				/*view_list(status, print_segment);
-				printf("\n");*/
+				view_list(status, print_segment);
+				printf("\n");
 			}
 			else {
-				//printf("intersection \n");
+				printf("intersection \n");
 				handle_intersection_event(event_current, status, events,  intersections);
-				/*printf("La status est donc : \n");
+				printf("La status est donc : \n");
 				view_list(status, print_segment);
-				printf("\n");*/
+				printf("\n");
 			}
-			//i++;
+			i++;
 
 		}
 

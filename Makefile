@@ -12,7 +12,7 @@ TEST = runtest
 LIB = $(JAVA_DIR)/libintersections.so
 EXPE = $(SCRIPT_DIR)/expe
 
-JAVA_HOME = /usr/lib/jvm/java-8-openjdk-amd64
+JAVA_HOME = /usr/lib/jvm/java-21-openjdk-amd64
 JAVA_INCLUDES = -I$(JAVA_HOME)/include -I$(JAVA_HOME)/include/linux
 
 _DEPS = util.h rational.h list.h tree.h geometry.h algo.h
