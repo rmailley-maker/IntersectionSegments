@@ -50,9 +50,9 @@ static long long gcd(long long a, long long b) {
 
 void simplify(struct Rational * r) {
 	assert(r);
-	/*if(get_denominator(*r) == 0) {
+	if(get_denominator(*r) == 0) {
 		ShowMessage("Erreur : division par 0 interdite", 1);
-	}*/
+	}
 	const long long simplifier = gcd(get_numerator(*r), get_denominator(*r));
 	const long long new_numerator=get_numerator(*r)/simplifier;
 	const long long new_denominator=get_denominator(*r)/simplifier;

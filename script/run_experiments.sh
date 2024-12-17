@@ -32,8 +32,6 @@ fi
 instance_dir=$1
 out_filename=$2
 
-
-
 # EXÉCUTION DE L'EXPÉRIENCE
 #
 # Pour toutes les instances de la collection, exécutez le programme "./expe".
