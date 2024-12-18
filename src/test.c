@@ -2330,7 +2330,7 @@ void test_initialize_events() {
 	free_segment(s1);
 	free_segment(s2);
 	free_segment(s3);
-
+	delete_list(segments,free_segment);
 	delete_tree_node(nA,NULL, free);
 
 
@@ -2343,8 +2343,6 @@ void test_test_and_set_intersection() {
 
 	struct tree_t* events = t_initialize_events(segments);
 	struct tree_t* expected_events = t_initialize_events(segments);
-
-
 
 	struct list_t* intersections = new_list();
 	struct Event* e1 = (struct Event*)tree_find_min(get_root(events))->data;
@@ -2364,6 +2362,12 @@ void test_test_and_set_intersection() {
 	if(!compare_list_point(intersections, expectedIntersectionsPoint, 1) || !compare_tree(events,expected_events,point_precedes, precedes_event)) {
 		printf("Problème 1");
 	}
+
+	delete_list(segments,free_segment);
+	delete_tree(events,NULL, NULL);
+	delete_tree(expected_events,NULL, NULL);
+	free(e1);
+	free(e2);
 }
 
 void test_handle_intersection_event() {
@@ -2375,7 +2379,7 @@ void test_handle_intersection_event() {
 	struct Segment *s1=new_segment(A,B);
 	struct Segment *s2=new_segment(C,D);
 
-	const struct list_t *segments=list_segments();
+	struct list_t *segments=list_segments();
 	struct tree_t *tree_init=t_initialize_events(segments);
 	/*view_tree(tree_init,print_point,print_event);
 	printf("\n");*/
@@ -2398,7 +2402,7 @@ void test_handle_intersection_event() {
 	void *expected_status[2];
 	expected_status[0]=s1;
 	expected_status[1]=s2;
-	view_list(status, print_segment);
+	//view_list(status, print_segment);
 	if(compare_lists(status,expected_status,2)!=1) {
 		printf("probleme 1\n");
 	}
@@ -2410,6 +2414,13 @@ void test_handle_intersection_event() {
 	if(compare_list_point(intersections,expected_intersections,1)!=1) {
 		printf("probleme 2\n");
 	}
+
+	free_segment(s1);
+	free_segment(s2);
+	delete_list(segments,free_segment);
+	free(status);
+	delete_list(intersections,free);
+	free(event);
 }
 
 
@@ -2425,7 +2436,7 @@ void test_handle_end_event() {
 	struct Segment *s2=new_segment(C,D);
 	struct Segment *s3=new_segment(E,F);
 
-	const struct list_t *segments=list_segments();
+	struct list_t *segments=list_segments();
 	struct tree_t *tree_init=t_initialize_events(segments);
 
 
@@ -2502,6 +2513,13 @@ void test_handle_end_event() {
 	if(compare_list_point(intersections,expected_intersections,1)!=1) {
 		printf("probleme 6\n");
 	}
+
+	delete_list(segments,free_segment);
+	delete_tree(tree_init,free,NULL);
+	delete_list(intersections,free);
+	delete_list(status, free_segment);
+	free(event);
+
 }
 
 void test_handle_begin_event() {
@@ -2587,6 +2605,11 @@ void test_handle_begin_event() {
 	if(!statusEgaux || !intersectionsEgaux) {
 		printf("Problème 3\n");
 	}
+
+	delete_list(segments, free_segment);
+	free(events);
+	delete_list(intersections, free);
+	free(status);
 }
 
 void test_algo_bentley_ottmann() {
@@ -2601,13 +2624,16 @@ void test_algo_bentley_ottmann() {
 
 
 	struct list_t* segments = load_segments("./data/input");
-	view_list(segments, print_segment);
-	printf("\n");
+	/*view_list(segments, print_segment);
+	printf("\n");*/
 	struct list_t* actualIntersections = BentleyOttmann(segments);
-	view_list(actualIntersections, print_point);
+	//view_list(actualIntersections, print_point);
 	if(!compare_list_point(actualIntersections,expectedIntersections,6)) {
 		printf("Problème\n");
 	}
+
+	delete_list(segments, free_segment);
+	delete_list(actualIntersections, free);
 
 
 }
@@ -2725,6 +2751,6 @@ int main(){
 	test_fichier();
 	test_algo_glouton();
 	test_tree_t();
-	test_algo_bentley_ottmann();
+	test_algo_BentleyOttmann();
 	return 0;
 }
