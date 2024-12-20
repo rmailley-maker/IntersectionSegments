@@ -118,7 +118,7 @@ segment_aligne_avec_axe_ordonee() {
 }
 
 
-for seg in $(seq 0 "$n"); do
+for seg in $(seq 1 "$n"); do
 
   segmentEstCorrecte=0
   while [ "$segmentEstCorrecte" -eq 0 ]; do
@@ -144,8 +144,8 @@ for seg in $(seq 0 "$n"); do
 
       if ! segment_aligne_avec_axe_ordonee "$segmentCree"; then
 
-        points[seg*2]="$pointCree1"
-        points[seg*2+1]="$pointCree2"
+        points[(seg-1)*2]="$pointCree1"
+        points[(seg-1)*2+1]="$pointCree2"
         segmentEstCorrecte=1
         echo "$segmentCree" >> "$filename"
 

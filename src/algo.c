@@ -483,6 +483,7 @@ struct list_t * BentleyOttmann(const struct list_t * segments) {
 
 			}
 			//i++;
+			free(event_current);
 
 		}
 

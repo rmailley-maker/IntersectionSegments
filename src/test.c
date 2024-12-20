@@ -792,19 +792,31 @@ static void test_rational() {
 }
 
 int test_new_list() {
-	const struct list_t * L=new_list();
-	return get_list_size(L)==0;
+	struct list_t * L=new_list();
+	const unsigned int taille = get_list_size(L);
+	free(L);
+	return taille==0;
 
 }
 
 int test_get_list_head() {
-	const struct list_t * L=new_list();
-	return get_list_head(L)==NULL;
+	struct list_t * L=new_list();
+	struct list_node_t * head = get_list_head(L);
+	free(L);
+	if(head == NULL) {
+		free(head);
+		return 1;
+	} else {
+		free(head);
+		return 0;
+	}
 }
 int test_increase_list_size() {
 	struct list_t * L=new_list();
 	increase_list_size(L);
-	return get_list_size(L)==1;
+	const unsigned int taille = get_list_size(L);
+	free(L);
+	return taille==1;
 }
 
 int test_decrease_list_size() {
@@ -813,7 +825,9 @@ int test_decrease_list_size() {
 	*i1=0;
 	list_insert_last(L,i1);
 	decrease_list_size(L);
-	return get_list_size(L) == 0;
+	const unsigned int taille = get_list_size(L);
+	delete_list(L, freeInt);
+	return taille == 0;
 }
 
 int test_set_list_size() {
@@ -825,8 +839,9 @@ int test_set_list_size() {
 	list_insert_last(L,i1);
 	list_insert_last(L,i2);
 	set_list_size(L,100);
-	return get_list_size(L) == 100;
+	unsigned int taille = get_list_size(L);
 	delete_list(L,freeInt);
+	return taille == 100;
 }
 
 //procédures test geometry
@@ -1003,6 +1018,8 @@ void test_get_intersection_point() {
 
 	free_segment(s1);
 	free_segment(s2);
+	free(actualPoint);
+	free(expectedPoint);
 
 
 }
@@ -1054,6 +1071,9 @@ int test_all_pairs() {
 
 	delete_list(segments, free_segment);
 	delete_list(intersections, free);
+	for(int i=0;i<=5;i++) {
+		free(supposedIntersectionsPoint[i]);
+	}
 
 
 }
@@ -2725,6 +2745,6 @@ int main(){
 	test_fichier();
 	test_algo_glouton();
 	test_tree_t();
-	test_algo_bentley_ottmann();
+	test_algo_BentleyOttmann();
 	return 0;
 }
