@@ -214,11 +214,9 @@ static void test_and_set_intersection(struct Segment * s1, struct Segment * s2, 
 	assert(events);
 	assert(intersections);
 
-	//printf("Appel de test_and_set_intersection \n");
 
 	struct Point* intersection = get_intersection_point(s1,s2);
 	if(intersection != NULL) {
-		//print_point(intersection);
 		if(point_precedes(intersection,get_event_point(event)) || tree_find_node(get_root(events),intersection,point_precedes))
 			return;
 
@@ -264,63 +262,20 @@ static void handle_intersection_event(struct Event * event, struct list_t * stat
 
 	list_swap_nodes_data(node_s2, node_s1);
 
-	struct Segment *s1_swap=get_list_node_data(node_s1);
-	/*printf("Segment 1 après swap");
-	print_segment(s1_swap);
-	printf("\n");*/
-	struct Segment *s2_swap=get_list_node_data(node_s2);
-	/*printf("Segment 2 après swap");
-	print_segment(s2_swap);
-	printf("\n");*/
-
-	/*if(segment_precedes(s2_swap,s1_swap,get_x(get_event_point(event)))) {
-		printf("1er if: %d", segment_precedes(s2_swap,s1_swap,get_x(get_event_point(event))));
-		if(get_successor(node_s1)!=NULL) {
-			struct Segment *succ_nodes1=get_list_node_data(get_successor(node_s1));
-			test_and_set_intersection(s1_swap,succ_nodes1, event, events, intersections);
-		}
-		if(get_predecessor(node_s2)!=NULL) {
-			struct Segment *pred_nodes2=get_list_node_data(get_predecessor(node_s2));
-			test_and_set_intersection(s2_swap,pred_nodes2, event, events, intersections);
-		}
-	}
-	else {
-		printf("2 ème if : %d",segment_precedes(s2_swap,s1_swap,get_x(get_event_point(event))));
-		if(get_successor(node_s2)!=NULL) {
-			struct Segment *succ_nodes2=get_list_node_data(get_successor(node_s2));
-			print_segment(succ_nodes2);
-			printf("\n");
-			test_and_set_intersection(s2_swap,succ_nodes2, event, events, intersections);
-		}
-		if(get_predecessor(node_s1)!=NULL) {
-			struct Segment *pred_nodes1=get_list_node_data(get_predecessor(node_s1));
-			print_segment(pred_nodes1);
-			printf("\n");
-			test_and_set_intersection(s1_swap,pred_nodes1, event, events, intersections);
-		}
-	}*/
 	if(get_successor(node_s1)!=NULL && get_successor(node_s1)!=node_s2) {
 		struct Segment *succ_nodes1=get_list_node_data(get_successor(node_s1));
-		/*print_segment(succ_nodes1);
-		printf("\n");*/
 		test_and_set_intersection(get_list_node_data(node_s1),succ_nodes1, event, events, intersections);
 	}
 	if(get_predecessor(node_s2)!=NULL && get_predecessor(node_s2)!=node_s1) {
 		struct Segment *pred_nodes2=get_list_node_data(get_predecessor(node_s2));
-		/*print_segment(pred_nodes2);
-		printf("\n");*/
 		test_and_set_intersection(get_list_node_data(node_s2),pred_nodes2, event, events, intersections);
 	}
 	if(get_successor(node_s2)!=NULL && get_successor(node_s2)!=node_s1) {
 		struct Segment *succ_nodes2=get_list_node_data(get_successor(node_s2));
-		/*print_segment(succ_nodes2);
-		printf("\n");*/
 		test_and_set_intersection(get_list_node_data(node_s2),succ_nodes2, event, events, intersections);
 	}
 	if(get_predecessor(node_s1)!=NULL && get_predecessor(node_s1)!=node_s2) {
 		struct Segment *pred_nodes1=get_list_node_data(get_predecessor(node_s1));
-		/*print_segment(pred_nodes1);
-		printf("\n");*/
 		test_and_set_intersection(get_list_node_data(node_s1),pred_nodes1, event, events, intersections);
 	}
 
@@ -455,24 +410,14 @@ void t_handle_end_event(struct Event * event, struct list_t * status, struct tre
 struct list_t * BentleyOttmann(const struct list_t * segments) {
 		assert(segments);
 		struct tree_t *events=initialize_events(segments);
-		//view_tree(events,print_point,NULL);
 		struct list_t *status=new_list();
 		struct list_t *intersections=new_list();
-		//int i=1;
 		while(!tree_is_empty(events) ){
-			//printf("--------Etape %d---------- \n", i);
 			struct tree_node_t *node_current=get_root(events);
 			const struct tree_node_t *node_event=tree_find_min(node_current);
 			struct Event *event_current=tree_remove(events,get_tree_node_key(node_event),point_precedes);
 			if(get_event_type(event_current)==1) {
-				/*printf("begin \n");
-				print_segment(get_event_segment1(event_current));
-				printf("\n");
-				print_point(get_event_point(event_current));
-				printf("La status est donc: \n");*/
 				handle_begin_event(event_current, status, events,  intersections);
-				/*view_list(status,print_segment);
-				printf("\n");*/
 			}
 			else if(get_event_type(event_current)==2) {
 				handle_end_event(event_current, status, events,  intersections);
@@ -482,8 +427,9 @@ struct list_t * BentleyOttmann(const struct list_t * segments) {
 				handle_intersection_event(event_current, status, events,  intersections);
 
 			}
-			//i++;
+			
 			free(event_current);
+
 
 		}
 
