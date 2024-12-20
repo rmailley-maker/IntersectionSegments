@@ -100,7 +100,7 @@ struct list_t * all_pairs(const struct list_t * segments) {
 		while(currentNode != NULL) {
 			struct Segment* s_j = (struct Segment *)get_list_node_data(currentNode);
 			struct Point* intersectionPoint = get_intersection_point(s_i,s_j);
-			if(intersectionPoint != NULL) {
+			if(intersectionPoint != NULL && list_find_node(intersections,intersectionPoint) == NULL) {
 				list_insert_last(intersections, intersectionPoint);
 			}
 			currentNode = get_successor(currentNode);
